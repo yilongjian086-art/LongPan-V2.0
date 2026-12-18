@@ -68,3 +68,22 @@ python -m unittest discover -v
 校准对完整比分矩阵做温度变换，再从该矩阵推导胜平负，以保持概率一致性。每个评估赛季的校准参数只使用之前赛季的滚动样本外预测。
 
 本轮结果未显示校准带来整体改善，因此当前推荐继续使用未校准的 Poisson 基线。详细数据见 [ROLLING_BACKTEST_REPORT.md](ROLLING_BACKTEST_REPORT.md)。
+
+
+## V1.2 Dixon-Coles 对照实验
+
+执行：
+
+```bash
+python dixon_coles_compare.py
+```
+
+新增输出：
+- `outputs/dixon_coles_predictions.csv`
+- `outputs/dixon_coles_fold_details.csv`
+- `outputs/dixon_coles_summary_by_season.csv`
+- `outputs/dixon_coles_summary_overall.csv`
+
+Dixon-Coles 与独立 Poisson 使用相同的扩展窗口滚动切分。低比分相关参数 rho 与攻防参数联合拟合，低比分修正后重新归一化整张比分矩阵。
+
+当前六赛季样本中，Dixon-Coles 的评分改善极小，配对 Bootstrap 95% 区间跨 0，因此暂不替换独立 Poisson 主基线。详细结果见 [DIXON_COLES_REPORT.md](DIXON_COLES_REPORT.md)。

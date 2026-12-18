@@ -8,11 +8,40 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.special import gammaln
 
-from longpan_engine import fit_attack_defence, score_matrix
-from rolling_backtest import SEASONS, ALPHA, clean, lambdas, score_metrics, actual_class, wdl
+from longpan_engine import clean_matches, fit_attack_defence, score_matrix
 
 ROOT = Path(__file__).resolve().parent
 OUTPUTS = ROOT / "outputs"
+SEASONS = ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21"]
+ALPHA = 0.08
+
+
+def clean(matches):
+    return clean_matches(matches)
+
+
+def wdl(matrix):
+    return np.array([
+        np.tril(matrix, -1).sum(),
+        np.trace(matrix),
+        np.triu(matrix, 1).sum(),
+    ], dtype=float)
+
+
+def actual_class(home_goals, away_goals):
+    return 0 if home_goals > away_goals else (1 if home_goals == away_goals else 2)
+
+
+def score_metrics(probabilities, outcomes):
+    p = np.clip(np.asarray(probabilities, dtype=float), 1e-15, 1.0)
+    p = p / p.sum(axis=1, keepdims=True)
+    y = np.asarray(outcomes, dtype=int)
+    one_hot = np.eye(3)[y]
+    return (
+        float(-np.log(p[np.arange(len(y)), y]).mean()),
+        float(((p - one_hot) ** 2).sum(axis=1).mean()),
+        float((p.argmax(axis=1) == y).mean()),
+    )
 
 
 def fit_dixon_coles(train, alpha=ALPHA):

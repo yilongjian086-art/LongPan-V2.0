@@ -52,6 +52,8 @@ Dixon-Coles 的 Log Loss 改善 0.000285，Brier 改善 0.000302；但胜平负�
 
 两个区间都跨过 0，因此当前样本无法确认 Dixon-Coles 的微小改善具有统计稳健性。
 
+配对 Bootstrap 已纳入可重复执行的程序，输出文件为 `outputs/dixon_coles_bootstrap.csv`；固定随机种子为 20261218，重复抽样 20,000 次。
+
 ## 5. 自动化验证
 
 GitHub Actions 已成功完成六赛季数据流水线、滚动回测、Dixon-Coles 对照和 CSV 工件上传。自动化单元测试共 **10 项，全部通过**。

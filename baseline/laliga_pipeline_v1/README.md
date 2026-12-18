@@ -83,6 +83,7 @@ python dixon_coles_compare.py
 - `outputs/dixon_coles_fold_details.csv`
 - `outputs/dixon_coles_summary_by_season.csv`
 - `outputs/dixon_coles_summary_overall.csv`
+- `outputs/dixon_coles_bootstrap.csv`
 
 Dixon-Coles 与独立 Poisson 使用相同的扩展窗口滚动切分。低比分相关参数 rho 与攻防参数联合拟合，低比分修正后重新归一化整张比分矩阵。
 

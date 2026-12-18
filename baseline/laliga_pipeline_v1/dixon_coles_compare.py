@@ -162,8 +162,8 @@ def main():
                 "dc_matrix_sum": float(dc_matrix.sum()),
                 "base_wdl_sum": float(base_probs.sum()),
                 "dc_wdl_sum": float(dc_probs.sum()),
-                "base_actual_score_probability": float(base_matrix[int(row.home_goals), int(row.away_goals)]),
-                "dc_actual_score_probability": float(dc_matrix[int(row.home_goals), int(row.away_goals)]),
+                "base_actual_score_probability": float(base_matrix[int(row.home_goals), int(row.away_goals)]) if row.home_goals < base_matrix.shape[0] and row.away_goals < base_matrix.shape[1] else 1e-15,
+                "dc_actual_score_probability": float(dc_matrix[int(row.home_goals), int(row.away_goals)]) if row.home_goals < dc_matrix.shape[0] and row.away_goals < dc_matrix.shape[1] else 1e-15,
             })
 
     frame = pd.DataFrame(predictions)

@@ -232,18 +232,51 @@ def main():
             "mean_actual_score_probability": float(frame[score_column].mean()),
         })
 
+    # Paired bootstrap over per-match proper scores; negative deltas favor Dixon-Coles.
+    raw_probabilities = frame[["base_p_home", "base_p_draw", "base_p_away"]].to_numpy(dtype=float)
+    dc_probabilities = frame[["dc_p_home", "dc_p_draw", "dc_p_away"]].to_numpy(dtype=float)
+    row_indices = np.arange(len(outcomes))
+    raw_nll = -np.log(np.clip(raw_probabilities[row_indices, outcomes], 1e-15, 1.0))
+    dc_nll = -np.log(np.clip(dc_probabilities[row_indices, outcomes], 1e-15, 1.0))
+    one_hot = np.eye(3)[outcomes]
+    raw_brier = ((raw_probabilities - one_hot) ** 2).sum(axis=1)
+    dc_brier = ((dc_probabilities - one_hot) ** 2).sum(axis=1)
+    differences = {
+        "log_loss": dc_nll - raw_nll,
+        "brier": dc_brier - raw_brier,
+    }
+    rng = np.random.default_rng(20261218)
+    bootstrap_rows = []
+    bootstrap_replicates = 20000
+    for metric_name, values in differences.items():
+        samples = np.empty(bootstrap_replicates, dtype=float)
+        for b in range(bootstrap_replicates):
+            sample_indices = rng.integers(0, len(values), size=len(values))
+            samples[b] = values[sample_indices].mean()
+        bootstrap_rows.append({
+            "metric": metric_name,
+            "mean_delta_dc_minus_base": float(values.mean()),
+            "ci_2_5": float(np.quantile(samples, 0.025)),
+            "ci_97_5": float(np.quantile(samples, 0.975)),
+            "bootstrap_replicates": bootstrap_replicates,
+            "random_seed": 20261218,
+        })
+
     assert np.allclose(frame["dc_matrix_sum"], 1.0, atol=1e-10)
     assert np.allclose(frame["dc_wdl_sum"], 1.0, atol=1e-10)
     frame.to_csv(OUTPUTS / "dixon_coles_predictions.csv", index=False)
     pd.DataFrame(folds).to_csv(OUTPUTS / "dixon_coles_fold_details.csv", index=False)
     pd.DataFrame(summaries).to_csv(OUTPUTS / "dixon_coles_summary_by_season.csv", index=False)
     pd.DataFrame(overall).to_csv(OUTPUTS / "dixon_coles_summary_overall.csv", index=False)
+    pd.DataFrame(bootstrap_rows).to_csv(OUTPUTS / "dixon_coles_bootstrap.csv", index=False)
     print("FOLD DETAILS")
     print(pd.DataFrame(folds).to_string(index=False))
     print("\nBY SEASON")
     print(pd.DataFrame(summaries).to_string(index=False))
     print("\nOVERALL")
     print(pd.DataFrame(overall).to_string(index=False))
+    print("\\nPAIRED BOOTSTRAP")
+    print(pd.DataFrame(bootstrap_rows).to_string(index=False))
 
 
 if __name__ == "__main__":

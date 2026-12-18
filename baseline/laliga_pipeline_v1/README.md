@@ -46,3 +46,25 @@ python run_pipeline.py
 
 数据源：https://github.com/openfootball/football.json
 许可：https://github.com/openfootball/football.json/blob/master/LICENSE.md
+
+
+## V1.1 滚动回测与概率校准
+
+在完成基础六赛季回测后，可继续执行扩展窗口滚动回测：
+
+```bash
+python run_pipeline.py
+python rolling_backtest.py
+python -m unittest discover -v
+```
+
+新增输出：
+- `outputs/rolling_predictions.csv`
+- `outputs/rolling_fold_details.csv`
+- `outputs/rolling_summary_by_season.csv`
+- `outputs/rolling_summary_overall.csv`
+- `outputs/calibration_diagnostics.csv`
+
+校准对完整比分矩阵做温度变换，再从该矩阵推导胜平负，以保持概率一致性。每个评估赛季的校准参数只使用之前赛季的滚动样本外预测。
+
+本轮结果未显示校准带来整体改善，因此当前推荐继续使用未校准的 Poisson 基线。详细数据见 [ROLLING_BACKTEST_REPORT.md](ROLLING_BACKTEST_REPORT.md)。

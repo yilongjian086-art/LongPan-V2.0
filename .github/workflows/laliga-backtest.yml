@@ -1,4 +1,4 @@
-name: La Liga rolling backtest and calibration
+name: La Liga rolling backtest, calibration and Dixon-Coles comparison
 
 on:
   push:
@@ -24,10 +24,12 @@ jobs:
         run: python run_pipeline.py
       - name: Run expanding-window rolling backtest and calibration
         run: python rolling_backtest.py
-      - name: Upload baseline and rolling outputs
+      - name: Compare independent Poisson with Dixon-Coles
+        run: python dixon_coles_compare.py
+      - name: Upload all backtest outputs
         uses: actions/upload-artifact@v4
         with:
-          name: longpan-laliga-v1-rolling-backtest
+          name: longpan-laliga-v1.2-model-comparison
           path: |
             baseline/laliga_pipeline_v1/outputs/*.csv
           if-no-files-found: error

@@ -1,0 +1,10 @@
+{
+  "competition": "La Liga",
+  "seasons": ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21"],
+  "data_source": "openfootball/football.json",
+  "regularization_alpha": 0.08,
+  "probability_tail_tolerance": 1e-12,
+  "train_seasons": ["2015-16", "2016-17", "2017-18", "2018-19"],
+  "validation_seasons": ["2019-20"],
+  "test_seasons": ["2020-21"]
+}

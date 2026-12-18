@@ -16,10 +16,16 @@
 - 当前样本中，校准没有改善整体 Log Loss 与 Brier，因此生产基线保留未校准 Poisson 概率。
 - 4 项基础单元测试和 3 项滚动校准测试纳入自动化测试。
 
+### V1.2 Dixon-Coles 对照
+- 在相同四折时间滚动回测上完成 Dixon-Coles 联合参数拟合。
+- 对照 1,520 场样本外预测，Log Loss/Brier 仅有极小改善，Bootstrap 区间跨 0。
+- 暂不替换独立 Poisson 生产基线；10 项自动化测试全部通过。
+
 代码与报告：
 - [V1.0 / V1.1 代码与说明](baseline/laliga_pipeline_v1/)
 - [首轮六赛季回测报告](baseline/laliga_pipeline_v1/REPORT.md)
 - [滚动回测与概率校准报告](baseline/laliga_pipeline_v1/ROLLING_BACKTEST_REPORT.md)
+- [Dixon-Coles 对照实验报告](baseline/laliga_pipeline_v1/DIXON_COLES_REPORT.md)
 
 ## 当前原则
 
@@ -32,4 +38,4 @@
 
 ## 下一阶段
 
-开展 Dixon-Coles 与独立 Poisson 的滚动样本外对照，检验低比分相关性修正是否带来稳定改善。
+扩大到其他联赛和更长年份，复验独立 Poisson 与 Dixon-Coles 的差异；在样本外优势稳定之前，保留独立 Poisson 生产基线。

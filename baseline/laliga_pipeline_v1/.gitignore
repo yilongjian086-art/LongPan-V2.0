@@ -1,0 +1,6 @@
+# Local runtime files
+.venv/
+__pycache__/
+*.pyc
+data/*.json
+outputs/*.csv

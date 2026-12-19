@@ -141,8 +141,11 @@ def verify_archive(archive_root: Path) -> dict:
             raise ValueError(f"Manifest row {index}: invalid snapshot_id.")
         relative = Path(str(row["relative_path"]))
         relative_key = relative.as_posix()
-        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+        if (relative.is_absolute() or ".." in relative.parts or
+                len(relative.parts) != 3 or relative.parts[0] != "snapshots"):
             raise ValueError(f"Manifest row {index}: unsafe relative_path.")
+        if relative.parts[1] != snapshot_id or relative.parts[2] in {"", ".", ".."}:
+            raise ValueError(f"Manifest row {index}: relative_path does not match snapshot_id.")
         if relative_key in expected_paths:
             raise ValueError(f"Manifest row {index}: duplicate relative_path.")
         expected_paths.add(relative_key)

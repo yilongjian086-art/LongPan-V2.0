@@ -63,7 +63,7 @@ def pre_match_elo_features(matches: pd.DataFrame) -> pd.DataFrame:
             for row in day.itertuples(index=False):
                 rh = ratings.setdefault(row.home_team, INITIAL_RATING)
                 ra = ratings.setdefault(row.away_team, INITIAL_RATING)
-                diff = rh + HOME_ADVANTAGE_ELO - ra
+                diff = rh - ra
                 rows.append({
                     "match_id": row.match_id,
                     "elo_home_pre": rh,

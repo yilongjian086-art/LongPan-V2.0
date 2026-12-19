@@ -11,8 +11,6 @@ on:
       - "baseline/multileague_validation_v1/test_historical_similarity_engine_v21.py"
       - "baseline/multileague_validation_v1/historical_feature_builder_v21.py"
       - "baseline/multileague_validation_v1/test_historical_feature_builder_v21.py"
-      - "baseline/multileague_validation_v1/historical_feature_builder_v21.py"
-      - "baseline/multileague_validation_v1/test_historical_feature_builder_v21.py"
       - ".github/workflows/v21-ledger-tests.yml"
   pull_request:
     paths:
@@ -41,3 +39,8 @@ jobs:
           python -m unittest -v test_live_prediction_ledger_v21.py
           python -m unittest -v test_historical_similarity_engine_v21.py
           python -m unittest -v test_historical_feature_builder_v21.py
+      - name: Audit archived EPL and Bundesliga historical seasons
+        working-directory: baseline/multileague_validation_v1
+        run: |
+          python historical_feature_builder_v21.py --data-dir data --output /tmp/v21_historical_archive_audit.json
+          python -c "import json; r=json.load(open('/tmp/v21_historical_archive_audit.json')); assert r['season_files_audited']==20, r['season_files_audited']; assert r['totals']['matches']==6860, r['totals']; assert not r['errors'], r['errors']; assert r['totals']['eligible_timestamped_prematch_feature_rows']==0, r['totals']; print(json.dumps({'season_files':r['season_files_audited'],'totals':r['totals'],'strict_gate':r['strict_gate']}, ensure_ascii=False))"

@@ -276,7 +276,6 @@ def main() -> None:
     for league in config["leagues"]:
         matches, audit = load_league(config, league, aliases)
         all_matches.append(matches)
-        audit.insert(0, "league", league)
         all_audits.append(audit)
         predictions, folds, summary = run_league_backtest(matches, league, config)
         all_predictions.append(predictions)

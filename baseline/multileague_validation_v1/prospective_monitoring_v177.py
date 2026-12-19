@@ -15,7 +15,7 @@ BASELINE_ID = "2026-12-18-baseline"
 MODELS = {"policy_a_carry_forward", "policy_b_season_regression_10", "v16_independent_poisson"}
 REQUIRED = [
     "model", "league", "season", "match_id", "date", "home_team", "away_team",
-    "actual_score", "actual_class", "p_home_win", "p_draw", "p_away_win",
+    "actual_score", "actual_class", "score_matrix_json", "p_home_win", "p_draw", "p_away_win",
     "wdl_log_loss", "wdl_brier", "score_log_loss", "score_brier",
     "top_scoreline_correct", "matrix_sum", "wdl_sum",
 ]
@@ -65,11 +65,26 @@ def validate_predictions(frame: pd.DataFrame, cutoff: str, allow_empty: bool = F
         raise ValueError("Unknown model name in monitoring predictions.")
     if data.duplicated(["model", "match_id"]).any():
         raise ValueError("Duplicate (model, match_id) rows.")
+    identity_columns = ["league", "season", "date", "home_team", "away_team", "actual_score", "actual_class"]
     for match_id, group in data.groupby("match_id", sort=False):
         if len(group) != 3 or set(group.model) != MODELS:
             raise ValueError(f"{match_id}: exactly one A, B, and V1.6 row is required.")
-        if group.actual_score.astype(str).nunique() != 1 or group.actual_class.astype(str).nunique() != 1:
-            raise ValueError(f"{match_id}: actual result differs between model rows.")
+        for col in identity_columns:
+            if group[col].astype(str).nunique(dropna=False) != 1:
+                raise ValueError(f"{match_id}: cross-model {col} mismatch.")
+        score_parts = str(group.actual_score.iloc[0]).split("-")
+        if len(score_parts) != 2:
+            raise ValueError(f"{match_id}: actual_score must use HOME-AWAY format.")
+        try:
+            home_goals, away_goals = (int(part) for part in score_parts)
+            actual_class = int(group.actual_class.iloc[0])
+        except (TypeError, ValueError):
+            raise ValueError(f"{match_id}: invalid actual score/class.") from None
+        if home_goals < 0 or away_goals < 0:
+            raise ValueError(f"{match_id}: actual score cannot be negative.")
+        expected_class = 0 if home_goals > away_goals else 1 if home_goals == away_goals else 2
+        if actual_class != expected_class:
+            raise ValueError(f"{match_id}: actual_class does not match actual_score.")
     p = data[["p_home_win", "p_draw", "p_away_win"]].apply(pd.to_numeric, errors="coerce").to_numpy(float)
     if not np.isfinite(p).all() or (p < 0).any() or not np.allclose(p.sum(axis=1), 1, atol=1e-8, rtol=0):
         raise ValueError("W/D/L probabilities must be finite, non-negative, and sum to one.")
@@ -77,6 +92,25 @@ def validate_predictions(frame: pd.DataFrame, cutoff: str, allow_empty: bool = F
         values = pd.to_numeric(data[col], errors="coerce").to_numpy(float)
         if not np.isfinite(values).all() or not np.allclose(values, 1, atol=1e-8, rtol=0):
             raise ValueError(f"{col} probability integrity check failed.")
+    for index, raw_matrix in enumerate(data.score_matrix_json.astype(str)):
+        try:
+            matrix = np.asarray(__import__("json").loads(raw_matrix), dtype=float)
+        except (TypeError, ValueError):
+            raise ValueError(f"Invalid score_matrix_json at row {index}.") from None
+        if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.size == 0:
+            raise ValueError(f"Score matrix must be non-empty and square (row {index}).")
+        if not np.isfinite(matrix).all() or (matrix < 0).any():
+            raise ValueError(f"Score matrix contains invalid probabilities (row {index}).")
+        if not np.isclose(matrix.sum(), 1.0, atol=1e-8, rtol=0):
+            raise ValueError(f"Score matrix does not sum to one (row {index}).")
+        matrix_size = matrix.shape[0]
+        derived = np.array([
+            sum(matrix[h, a] for h in range(matrix_size) for a in range(matrix_size) if h > a),
+            sum(matrix[h, h] for h in range(matrix_size)),
+            sum(matrix[h, a] for h in range(matrix_size) for a in range(matrix_size) if h < a),
+        ])
+        if not np.allclose(derived, p[index], atol=1e-8, rtol=0):
+            raise ValueError(f"Score matrix W/D/L totals disagree with reported probabilities (row {index}).")
     for col in ["wdl_log_loss", "wdl_brier", "score_log_loss", "score_brier"]:
         if not np.isfinite(pd.to_numeric(data[col], errors="coerce").to_numpy(float)).all():
             raise ValueError(f"{col} contains non-finite values.")

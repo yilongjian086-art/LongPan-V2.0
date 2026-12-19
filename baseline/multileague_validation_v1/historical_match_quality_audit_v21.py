@@ -19,7 +19,7 @@ import re
 TEAM_RE = re.compile(r"^[\wÀ-ž][\wÀ-ž .&'’()/-]{0,79}$", re.UNICODE)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SCORE_FIELDS = ("half_time_score", "regulation_score", "extra_time_score", "penalties_score")
-STATUSES = {"played", "scheduled", "postponed", "abandoned", "cancelled", "unknown"}
+STATUSES = {"played", "awarded", "scheduled", "postponed", "abandoned", "cancelled", "unknown"}
 
 
 def valid_score(value, *, max_goals=30):
@@ -132,6 +132,8 @@ def audit_records(records, *, competition_id, season, max_goals=30):
 
         if status == "played" and record.get("regulation_score") is None:
             issues[index].append("played_without_regulation_score")
+        if status == "awarded" and record.get("awarded_result") is not True:
+            issues[index].append("awarded_status_missing_source_flag")
         if status in {"scheduled", "postponed", "cancelled", "abandoned"} and any_valid_score:
             issues[index].append("score_on_non_final_status")
         if record.get("extra_time_score") is not None and record.get("regulation_score") is None:

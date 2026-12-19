@@ -4,7 +4,7 @@
 
 - One executable command now connects the immutable GitHub raw-file adapter, strict CSV schema normalizer, source archive, and canonical output writer.
 - Source owner/repository, full commit SHA, and league-specific results paths are pinned in code; callers cannot silently switch to a mutable branch.
-- Each run requires league, season, inclusive cutoff, unique snapshot ID, archive root, and canonical output path.
+- Each run requires league, the source-verified `2026-27` season, inclusive cutoff, unique snapshot ID, archive root, and canonical output path. Other season labels are rejected until a separately reviewed source path and commit are pinned.
 - Rows after the cutoff are excluded. Accepted rows retain the exact source URL, SHA-256, provider ID, upstream feed label, and snapshot ID.
 - The raw source is archived only after semantic normalization succeeds. The canonical CSV and audit JSON are created without overwriting existing files.
 - The archive manifest remains append-only and snapshot IDs remain unique.

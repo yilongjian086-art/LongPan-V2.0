@@ -257,3 +257,4 @@ The append-only monitoring ledger is seeded from the immutable V1.7.5 snapshot: 
 - [V1.7.7 monitoring protocol](baseline/multileague_validation_v1/V1_7_7_PROSPECTIVE_MONITORING_PROTOCOL.md)
 - [V1.7.7 append-only ledger runner](baseline/multileague_validation_v1/prospective_monitoring_v177.py)
 - [V1.7.7 ledger tests](baseline/multileague_validation_v1/test_prospective_monitoring_v177.py)
+- [V1.7.7 seed report and CI result](baseline/multileague_validation_v1/V1_7_7_MONITORING_SEED_REPORT.md) · [GitHub Actions run](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50436772828)

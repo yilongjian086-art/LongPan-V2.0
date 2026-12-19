@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 from datetime import datetime, timezone
@@ -76,11 +77,17 @@ def archive_snapshot(
     relative_path = Path("snapshots") / snapshot_id / f"source{suffix}"
     destination = archive_root / relative_path
     destination.parent.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(source, destination)
-    if sha256_file(destination) != digest:
+    try:
+        shutil.copyfile(source, destination)
+        if sha256_file(destination) != digest:
+            raise IOError("Archived snapshot hash does not match source hash.")
+    except Exception:
         destination.unlink(missing_ok=True)
-        destination.parent.rmdir()
-        raise IOError("Archived snapshot hash does not match source hash.")
+        try:
+            destination.parent.rmdir()
+        except OSError:
+            pass
+        raise
 
     timestamp = retrieved_at_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
     record = {
@@ -94,9 +101,18 @@ def archive_snapshot(
         "relative_path": relative_path.as_posix(),
         "bytes": destination.stat().st_size,
     }
-    # O_APPEND + one encoded line: never rewrite existing manifest records.
-    with manifest_path.open("a", encoding="utf-8", newline="") as handle:
-        handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    # One O_APPEND write avoids interleaving records from concurrent ingesters.
+    # fsync makes a successful return durable; a short write fails closed and is
+    # detected as a malformed append-only ledger on the next read.
+    encoded_record = (json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+    descriptor = os.open(manifest_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        written = os.write(descriptor, encoded_record)
+        if written != len(encoded_record):
+            raise IOError("Manifest append was incomplete; archive integrity requires review.")
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
     return record
 
 

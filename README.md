@@ -155,19 +155,23 @@ V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo �
 - [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50427907643)
 
 
-## V1.7.1：德甲 Elo 稳定性诊断（进行中）
+## V1.7.1：德甲 Elo 稳定性诊断（已完成）
 
-本阶段只诊断 V1.7 德甲 Elo 系数随 expanding window 从负转正的现象，不根据已经使用过的 OOS 测试赛季反复调参，也不更改 V1.6/V1.7 模型。
+本阶段只用训练数据诊断 V1.7 德甲 Elo 系数随 expanding window 从负转正的现象，没有根据已经使用过的 OOS 测试赛季反复调参，也没有更改 V1.6/V1.7 模型。
 
-诊断内容：
-- 逐 expanding fold 记录训练期 Elo 系数与赛前评级差分布。
-- 检查 Elo 特征与独立 Poisson 攻防强度差的信息重叠。
-- 在每个训练窗口中留出最新训练赛季，用更早赛季拟合攻防基准，再检查 Elo 对留出赛季进球差残差的解释关系。
-- 输出只属于训练数据诊断，不用于正式预测。
+主要发现：
+- 英超 8/8 个 expanding folds 的 Elo 系数为正，均值 +0.2881、标准差 0.0745。
+- 德甲 4/8 个 expanding folds 系数为正、4/8 为负，均值 -0.0487、标准差 0.2188；系数在训练窗口纳入 2021-22 赛季后转正。
+- Elo 与基础攻防强度差的平均绝对相关在英超约 0.827、德甲约 0.855，说明两类变量的信息重叠明显。
+- 时间留出赛季中，德甲 Elo 与进球差残差的相关均值为 +0.0576（8 个窗口中 7 个为正），因此不能简单解释为德甲 Elo 评级方向错误；目前更像是增量信号较弱、联合拟合条件系数不稳定。该解释仍是待验证假设。
+- 不修改 K 因子、Elo 主场优势、休赛期处理、正则化或 beta 约束。
 
-文件：
-- [V1.7.1 诊断程序](baseline/multileague_validation_v1/diagnose_elo_stability_v171.py)
+代码与结果：
+- [V1.7.1 训练数据诊断程序](baseline/multileague_validation_v1/diagnose_elo_stability_v171.py)
 - [V1.7.1 诊断测试](baseline/multileague_validation_v1/test_elo_stability_diagnostics_v171.py)
-- [V1.7.1 实验协议](baseline/multileague_validation_v1/PLAN.md)
+- [V1.7.1 完整诊断报告](baseline/multileague_validation_v1/V1_7_1_TRAINING_DIAGNOSTICS_REPORT.md)
+- [V1.7.1 逐滚动窗口诊断数据](baseline/multileague_validation_v1/outputs/multileague_v171_training_diagnostics.csv)
+- [V1.7.1 实验计划](baseline/multileague_validation_v1/PLAN.md)
+- [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50429003778)
 
-当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。
+下一步：先审计 Elo 跨赛季评级延续和升班球队初始评级机制，只做训练数据诊断，不立即调参。当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。

@@ -3,6 +3,7 @@ import unittest
 import pandas as pd
 
 from audit_elo_season_boundaries_v172 import season_boundary_audit
+from elo_integrated_scoreline_v17 import update_elo
 
 
 class EloSeasonBoundaryAuditTests(unittest.TestCase):
@@ -25,7 +26,9 @@ class EloSeasonBoundaryAuditTests(unittest.TestCase):
         returned = audit[(audit.season == "2017-18") & (audit.team == "A")].iloc[0]
         self.assertEqual(returned.entry_status, "returning_after_gap")
         self.assertEqual(returned.seasons_since_last_appearance, 2)
-        self.assertAlmostEqual(returned.elo_rating_at_season_start, first.elo_rating_at_season_start + 10.0)
+        ratings = {"A": 1500.0, "B": 1500.0}
+        update_elo(ratings, "A", "B", 0)
+        self.assertAlmostEqual(returned.elo_rating_at_season_start, ratings["A"])
         self.assertEqual(returned.rating_policy, "carry_forward_without_offseason_decay")
 
     def test_continuous_team_is_marked_as_continuous(self):

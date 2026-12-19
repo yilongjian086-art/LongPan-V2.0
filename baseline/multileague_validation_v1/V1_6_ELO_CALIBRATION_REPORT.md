@@ -56,13 +56,13 @@
 | Scope | Challenger | Clusters | Matches | Poisson−challenger LL delta (95% CI) | Poisson−challenger Brier delta (95% CI) |
 |---|---|---:|---:|---:|---:|
 | ALL | elo | 16 | 5488 | +0.015983 [+0.004742, +0.029178] | +0.010900 [+0.003497, +0.019892] |
-| ALL | frequency | 16 | 5488 | -0.066318 [-0.082414, -0.049221] | -0.048615 [-0.059696, -0.036597] |
+| ALL | frequency | 16 | 5488 | -0.066318 [-0.082414, -0.049221] | -0.048616 [-0.059696, -0.036597] |
 | ALL | poisson_calibrated | 16 | 5488 | -0.001002 [-0.003313, +0.001128] | -0.000556 [-0.002040, +0.000790] |
-| bundesliga | elo | 8 | 2448 | +0.010224 [+0.002414, +0.018212] | +0.006918 [+0.001722, +0.012431] |
+| bundesliga | elo | 8 | 2448 | +0.010224 [+0.002414, +0.018212] | +0.006918 [+0.001722, +0.012430] |
 | bundesliga | frequency | 8 | 2448 | -0.058223 [-0.068334, -0.047538] | -0.042168 [-0.049410, -0.034350] |
 | bundesliga | poisson_calibrated | 8 | 2448 | +0.000112 [-0.003048, +0.002823] | +0.000065 [-0.002163, +0.001945] |
-| epl | elo | 8 | 3040 | +0.020621 [+0.001822, +0.043695] | +0.014106 [+0.001383, +0.029834] |
-| epl | frequency | 8 | 3040 | -0.072836 [-0.101072, -0.042505] | -0.053807 [-0.073027, -0.032712] |
+| epl | elo | 8 | 3040 | +0.020621 [+0.001822, +0.043694] | +0.014106 [+0.001383, +0.029834] |
+| epl | frequency | 8 | 3040 | -0.072837 [-0.101072, -0.042505] | -0.053807 [-0.073027, -0.032712] |
 | epl | poisson_calibrated | 8 | 3040 | -0.001899 [-0.005185, +0.001212] | -0.001057 [-0.003089, +0.000753] |
 
 Negative Poisson-minus-challenger values favor Poisson; positive values favor the challenger. These are the primary season-clustered intervals for V1.6. Match-level paired intervals in the comparison CSV are retained as descriptive secondary results.

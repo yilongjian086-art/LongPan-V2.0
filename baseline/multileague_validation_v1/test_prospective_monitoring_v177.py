@@ -5,6 +5,7 @@ import pandas as pd
 from prospective_monitoring_v177 import (
     append_only_predictions,
     append_snapshot_record,
+    cumulative_summary,
     validate_predictions,
 )
 
@@ -100,6 +101,16 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
         bad.loc[0, "p_home_win"] = 0.9
         with self.assertRaisesRegex(ValueError, "sum to one"):
             validate_predictions(bad, "2026-12-19")
+
+
+    def test_cumulative_summary_has_league_and_overall_rows(self):
+        frame = pd.concat([self.baseline, self.new], ignore_index=True)
+        summary = cumulative_summary(frame)
+        self.assertEqual(len(summary), 6)
+        self.assertEqual(set(summary.league), {"epl", "OVERALL"})
+        self.assertTrue(all(isinstance(value, str) for value in summary.model))
+        overall = summary[summary.league == "OVERALL"]
+        self.assertTrue((overall.matches == 2).all())
 
     def test_snapshot_id_is_immutable_and_cutoffs_are_monotonic(self):
         columns = [

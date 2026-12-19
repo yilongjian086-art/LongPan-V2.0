@@ -102,7 +102,7 @@ def append_only_predictions(
     new_cutoff: str,
 ) -> tuple[pd.DataFrame, int]:
     validate_predictions(baseline, previous_cutoff)
-    validate_predictions(incremental, previous_cutoff, allow_empty=True)
+    validate_predictions(incremental, new_cutoff, allow_empty=True)
     validate_predictions(incoming, new_cutoff)
     known = pd.concat([baseline, incremental], ignore_index=True)
     if known.duplicated(["model", "match_id"]).any():
@@ -156,17 +156,21 @@ def append_snapshot_record(manifest: pd.DataFrame, record: dict) -> pd.DataFrame
 
 def cumulative_summary(frame: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    groups = list(frame.groupby(["model", "league"], sort=True))
-    groups += [(model, block) for model, block in frame.groupby("model", sort=True)]
-    for item in groups:
-        if len(item) == 3:
-            model, league, block = item
-        else:
-            model, block = item
-            league = "OVERALL"
+    for (model, league), block in frame.groupby(["model", "league"], sort=True):
         rows.append({
-            "model": model,
-            "league": league,
+            "model": str(model),
+            "league": str(league),
+            "matches": int(block.match_id.nunique()),
+            "wdl_log_loss": float(block.wdl_log_loss.mean()),
+            "wdl_brier": float(block.wdl_brier.mean()),
+            "score_log_loss": float(block.score_log_loss.mean()),
+            "score_brier": float(block.score_brier.mean()),
+            "top_scoreline_accuracy": float(block.top_scoreline_correct.astype(float).mean()),
+        })
+    for model, block in frame.groupby("model", sort=True):
+        rows.append({
+            "model": str(model),
+            "league": "OVERALL",
             "matches": int(block.match_id.nunique()),
             "wdl_log_loss": float(block.wdl_log_loss.mean()),
             "wdl_brier": float(block.wdl_brier.mean()),

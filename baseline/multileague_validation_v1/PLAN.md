@@ -95,7 +95,7 @@
 本阶段不加入赔率、盘口、阵容、伤停、球员犯规率、脚下技术或教练战术变量。只有基础模型在不同联赛中完成可复现验证后，才进入这些信息层。
 
 
-## V1.5 Elo 基准与概率校准（实现中）
+## V1.5 Elo 基准与概率校准（已完成）
 
 ### 实验目标
 
@@ -131,3 +131,22 @@
 - `outputs/multileague_v15_reliability.csv`
 - `V1_5_ELO_CALIBRATION_REPORT.md`
 
+
+### V1.5 验收结果
+
+- [x] Elo 动态评级按日期推进；同日比赛先预测再更新，避免同日结果泄漏。
+- [x] Davidson 平局参数仅由每个滚动折的训练比赛拟合。
+- [x] 温度校准只使用本联赛更早的 OOS 赛季，首个 OOS 赛季保持 identity。
+- [x] 6 项新增 Elo/校准单元测试通过；原有严格审计、基准测试也通过。
+- [x] 完成 2,744 场 Poisson、Elo、频率基准与校准 Poisson 同场比较。
+- [x] 输出总体、联赛、赛季配对 Bootstrap 区间及 one-vs-rest 可靠性分箱。
+- [x] 生成 V1.5 报告、预测 CSV、比较 CSV、可靠性 CSV，并归档 GitHub。
+- [x] GitHub Actions run [50424706183](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50424706183) 全部成功。
+
+主要发现：
+- 总体 Poisson：Log Loss 0.997248、Brier 0.594472；Elo：0.990123、0.589305。
+- Poisson-Elo 的 Log Loss 差值 +0.007125，95% CI [-0.000165, 0.014474]，区间跨 0。
+- Poisson-Elo 的 Brier 差值 +0.005167，95% CI [0.000209, 0.010091]，整体 Brier 支持 Elo。
+- 分联赛结果并不一致；英超两项差异区间均跨 0，德甲 Brier 有利于 Elo，但不能据此宣布普遍替换。
+- Walk-forward 温度校准未改善整体 Log Loss/Brier，生产 Poisson 仍使用原始概率。
+- Elo 当前只提供胜平负概率，不提供比分矩阵；生产比分模型继续保留 Poisson。

@@ -58,7 +58,7 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
     def test_manifest_path_must_match_snapshot_id(self):
         row = json.loads(self.manifest.read_text(encoding="utf-8"))
         row["relative_path"] = "snapshots/other-id/source.csv"
-        self.manifest.write_text(json.dumps(row) + "\\n", encoding="utf-8")
+        self.manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "does not match snapshot_id"):
             verify_archive(self.archive)
 

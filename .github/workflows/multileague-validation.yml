@@ -1,0 +1,52 @@
+name: Cross-league validation
+
+on:
+  push:
+    paths:
+      - "baseline/multileague_validation_v1/**"
+      - "baseline/laliga_pipeline_v1/longpan_engine.py"
+      - ".github/workflows/multileague-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cross-league-backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install model dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r baseline/laliga_pipeline_v1/requirements.txt
+      - name: Run strict multi-league unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_multileague.py
+      - name: Run strict data audit and rolling backtest
+        working-directory: baseline/multileague_validation_v1
+        run: python run_multileague.py
+      - name: Archive generated audit and prediction outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add baseline/multileague_validation_v1/outputs/*.csv
+          if git diff --cached --quiet; then
+            echo "No generated output changes to archive."
+          else
+            git commit -m "data: archive cross-league audit and rolling backtest"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+      - name: Upload outputs as secondary backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longpan-multileague-validation
+          path: baseline/multileague_validation_v1/outputs/
+          if-no-files-found: warn

@@ -125,10 +125,10 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_rectangular_score_matrix_is_supported(self):
         bad = self.new.copy()
-        matrix = [[0.2, 0.1, 0.1], [0.1, 0.2, 0.3]]
+        matrix = [[0.2, 0.1, 0.1], [0.3, 0.2, 0.1]]
         bad["score_matrix_json"] = json.dumps(matrix)
-        bad["p_home_win"] = 0.4
-        bad["p_draw"] = 0.3
+        bad["p_home_win"] = 0.3
+        bad["p_draw"] = 0.4
         bad["p_away_win"] = 0.3
         validate_predictions(bad, "2026-12-19")
     def test_cumulative_summary_has_league_and_overall_rows(self):

@@ -41,6 +41,8 @@
 已完成英超与德甲 2015-16 至 2020-21 六赛季 OpenFootball 原始文件的可读取性及 FT 赛果完整数初审：英超每季 380 场，德甲每季 306 场。下一阶段将按相同时间切分、滚动回测和严格数据质量规则分别训练两个联赛，检验模型的跨联赛稳定性。
 
 - [跨联赛验证计划与数据审计](baseline/multileague_validation_v1/PLAN.md)
+- [通用多联赛清洗与滚动回测程序](baseline/multileague_validation_v1/run_multileague.py)
+- [自动化跨联赛验证工作流](.github/workflows/multileague-validation.yml)
 
 在完成跨联赛样本外验证前，继续保留独立 Poisson 生产基线，不加入赔率、阵容或伤停变量。
 

@@ -17,7 +17,7 @@ class EloIntegratedScorelineTests(unittest.TestCase):
     def make_matches(self):
         return pd.DataFrame([
             {"match_id": "m1", "league": "x", "date": "2020-01-01", "home_team": "A", "away_team": "B", "home_goals": 2, "away_goals": 0},
-            {"match_id": "m2", "league": "x", "date": "2020-01-01", "home_team": "A", "away_team": "C", "home_goals": 0, "away_goals": 1},
+            {"match_id": "m2", "league": "x", "date": "2020-01-01", "home_team": "C", "away_team": "D", "home_goals": 0, "away_goals": 1},
             {"match_id": "m3", "league": "x", "date": "2020-01-02", "home_team": "A", "away_team": "B", "home_goals": 1, "away_goals": 0},
             {"match_id": "m4", "league": "x", "date": "2020-01-03", "home_team": "B", "away_team": "C", "home_goals": 0, "away_goals": 0},
         ])

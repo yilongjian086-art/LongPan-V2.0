@@ -228,14 +228,27 @@ def load_prospective_test(aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
             "strict_audit": "PASS",
         })
 
-    # Independent aggregate check for the supplemented Bundesliga result set.
-    de = test[test.league == "bundesliga"]
-    goals = int((de.home_goals + de.away_goals).sum())
-    home_wins = int((de.home_goals > de.away_goals).sum())
-    draws = int((de.home_goals == de.away_goals).sum())
-    away_wins = int((de.home_goals < de.away_goals).sum())
-    if (goals, home_wins, draws, away_wins) != (411, 58, 25, 35):
-        raise AssertionError("Bundesliga aggregate cross-check failed against independent source.")
+    # Independent aggregate checks against current season result summaries.
+    for league, expected_totals in {
+        "epl": (419, 63, 45, 42),
+        "bundesliga": (411, 58, 25, 35),
+    }.items():
+        block = test[test.league == league]
+        goals = int((block.home_goals + block.away_goals).sum())
+        home_wins = int((block.home_goals > block.away_goals).sum())
+        draws = int((block.home_goals == block.away_goals).sum())
+        away_wins = int((block.home_goals < block.away_goals).sum())
+        observed = (goals, home_wins, draws, away_wins)
+        if observed != expected_totals:
+            raise AssertionError(f"{league} aggregate cross-check failed: expected {expected_totals}, got {observed}.")
+        audits.append({
+            "league": league,
+            "aggregate_goals": goals,
+            "home_wins": home_wins,
+            "draws": draws,
+            "away_wins": away_wins,
+            "independent_aggregate_cross_check": "PASS",
+        })
 
     return test, pd.DataFrame(audits)
 

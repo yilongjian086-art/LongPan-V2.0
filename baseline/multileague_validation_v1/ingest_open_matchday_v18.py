@@ -13,7 +13,8 @@ from provider_adapter_v18 import GitHubRawCommitAdapter, archive_payload
 
 SOURCE_OWNER = "oladeeayo"
 SOURCE_REPOSITORY = "open-matchday"
-SOURCE_COMMIT = "9e3b6654e343f8d41039a02fdbe2032e256a904d"\nSUPPORTED_SEASON = "2026-27"
+SOURCE_COMMIT = "9e3b6654e343f8d41039a02fdbe2032e256a904d"
+SUPPORTED_SEASON = "2026-27"
 SOURCE_PATHS = {
     "epl": "data/ENG_1_premier-league/results_2627.csv",
     "bundesliga": "data/GER_1_bundesliga/results_2627.csv",
@@ -33,6 +34,12 @@ def ingest_open_matchday(
     league = league.strip().lower()
     if league not in SOURCE_PATHS:
         raise ValueError(f"Unsupported league: {league}")
+    if season != SUPPORTED_SEASON:
+        raise ValueError(
+            f"Pinned source {SOURCE_COMMIT} supports season {SUPPORTED_SEASON} only; "
+            f"received {season!r}."
+        )
+
     canonical_output = Path(canonical_output)
     audit_output = canonical_output.with_suffix(canonical_output.suffix + ".audit.json")
     if canonical_output.exists() or audit_output.exists():
@@ -92,7 +99,7 @@ def ingest_open_matchday(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--league", choices=sorted(SOURCE_PATHS), required=True)
-    parser.add_argument("--season", required=True, help="Season label, e.g. 2026-27")
+    parser.add_argument("--season", required=True, help="Only 2026-27 is supported by the pinned source")
     parser.add_argument("--cutoff", required=True, help="Inclusive YYYY-MM-DD cutoff")
     parser.add_argument("--snapshot-id", required=True)
     parser.add_argument("--archive-root", required=True, type=Path)

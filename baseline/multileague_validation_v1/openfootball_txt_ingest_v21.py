@@ -24,7 +24,7 @@ RESULT_RE = re.compile(
     r"\s{2,}(?P<away>.+?)\s*$"
 )
 SCORE_RE = re.compile(r"(?P<score>\d{1,2}-\d{1,2})")
-DATE_RE = re.compile(r"^(?P<weekday>[A-Za-z]{3})\\s+(?P<month>[A-Za-z]{3})\\s+(?P<day>\\d{1,2})(?:\\s+(?P<year>\\d{4}))?$")
+DATE_RE = re.compile(r"^(?P<weekday>[A-Za-z]{3})\s+(?P<month>[A-Za-z]{3})\s+(?P<day>\d{1,2})(?:\s+(?P<year>\d{4}))?$")
 
 
 def _captured(value: str) -> str:

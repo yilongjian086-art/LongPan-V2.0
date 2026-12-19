@@ -44,10 +44,10 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
             verify_archive(self.archive)
 
     def test_unmanifested_snapshot_file_is_rejected(self):
-        orphan = self.archive / "snapshots" / "orphan-id"
-        orphan.mkdir()
-        (orphan / "source.csv").write_text("untracked", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Unmanifested snapshot (file|directory)"):
+        # Keep the directory itself valid so this test isolates the stray-file check.
+        registered_snapshot_dir = self.archive / "snapshots" / "epl-verify-001"
+        (registered_snapshot_dir / "unexpected.csv").write_text("untracked", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unmanifested snapshot file"):
             verify_archive(self.archive)
 
     def test_empty_orphan_snapshot_directory_is_rejected(self):

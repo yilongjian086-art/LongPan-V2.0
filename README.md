@@ -39,3 +39,25 @@
 ## 下一阶段
 
 扩大到其他联赛和更长年份，复验独立 Poisson 与 Dixon-Coles 的差异；在样本外优势稳定之前，保留独立 Poisson 生产基线。
+
+
+## GitHub 文件归档规则
+
+**本仓库是龙盘项目的唯一主档案库。** 代码、原始数据、清洗数据、预测结果、回测 CSV、配置、测试和报告统一在 GitHub 保存，不再以聊天附件或本地 ZIP 作为唯一交付。
+
+目录约定：
+
+```text
+LongPan-V2.0/
+├── .github/workflows/          # 自动测试、数据流水线和回测工作流
+├── baseline/
+│   └── laliga_pipeline_v1/
+│       ├── data/               # 原始赛季 JSON 数据
+│       ├── outputs/            # 清洗数据、预测 CSV、评分结果
+│       ├── *.py                # 模型、回测、校准、对照和测试代码
+│       ├── *.json              # 模型配置
+│       └── *_REPORT.md         # 各阶段实验报告
+└── README.md                   # 项目总说明和阶段状态
+```
+
+每次 GitHub Actions 完成数据下载与回测后，会自动把原始 JSON 和生成的 CSV 提交回仓库；Actions Artifact 只作为额外备份，不作为唯一存档。原始数据、模型输出和代码分别管理，避免文件混杂。

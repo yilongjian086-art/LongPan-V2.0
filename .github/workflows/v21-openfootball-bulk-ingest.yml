@@ -1,0 +1,30 @@
+name: V2.1 OpenFootball bulk historical ingest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bulk-ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout audited V2.1 ingestion code
+        uses: actions/checkout@v4
+        with:
+          ref: 52891b9448dcd4c78f34e5326e5dee7bec9c3437
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download and canonicalize pinned OpenFootball archives
+        working-directory: baseline/multileague_validation_v1
+        run: python openfootball_bulk_ingest_v21.py --output-dir "$RUNNER_TEMP/longpan-openfootball-v21"
+      - name: Upload immutable raw and canonical dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: longpan-openfootball-v21-${{ github.run_id }}
+          path: ${{ runner.temp }}/longpan-openfootball-v21/
+          if-no-files-found: error
+          retention-days: 30

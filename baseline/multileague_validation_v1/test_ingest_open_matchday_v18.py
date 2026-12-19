@@ -43,6 +43,8 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             )
             self.assertEqual(result["canonical_rows"], 1)
             self.assertEqual(result["excluded_after_cutoff"], 1)
+            self.assertEqual(result["archive_integrity"]["status"], "PASS")
+            self.assertEqual(result["archive_integrity"]["snapshots_checked"], 1)
             self.assertTrue(output.is_file())
             self.assertTrue(output.with_suffix(".csv.audit.json").is_file())
             manifest = root / "archive" / "snapshot_manifest.jsonl"

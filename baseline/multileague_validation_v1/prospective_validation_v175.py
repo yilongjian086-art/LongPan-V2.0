@@ -41,7 +41,11 @@ METRIC_COLUMNS = {
     "score_brier": "score_brier",
     "top_scoreline_accuracy": "top_scoreline_correct",
 }
-EXPECTED_MATCHDAYS = {
+PRIMARY_MATCHDAYS = {
+    "epl": {str(i): 10 for i in range(1, 16)},
+    "bundesliga": {str(i): 9 for i in range(1, 14)},
+}
+FINAL_MATCHDAYS = {
     "epl": {str(i): 10 for i in range(1, 16)},
     "bundesliga": {**{str(i): 9 for i in range(1, 14)}, "14": 1},
 }
@@ -146,7 +150,7 @@ def load_prospective_test(aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
                 "matchday": gw,
                 "source": "open-matchday_results",
             })
-        expected = EXPECTED_MATCHDAYS[league]
+        expected = PRIMARY_MATCHDAYS[league]
         if matchday_counts != expected:
             raise AssertionError(
                 f"{league}: matchday coverage mismatch; expected {expected}, got {matchday_counts}."
@@ -209,9 +213,10 @@ def load_prospective_test(aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
         block = test[test.league == league]
         team_set = set(block.home_team) | set(block.away_team)
         expected_matches = 150 if league == "epl" else 118
-        if len(block) != expected_matches or len(team_set) != expected_teams:
+        final_counts = {str(k): int(v) for k, v in block.groupby("matchday").size().to_dict().items()}
+        if len(block) != expected_matches or len(team_set) != expected_teams or final_counts != FINAL_MATCHDAYS[league]:
             raise AssertionError(
-                f"{league}: expected {expected_matches} matches/{expected_teams} teams, got {len(block)}/{len(team_set)}."
+                f"{league}: expected {expected_matches} matches/{expected_teams} teams and matchdays {FINAL_MATCHDAYS[league]}, got {len(block)}/{len(team_set)} and {final_counts}."
             )
         audits.append({
             "league": league,

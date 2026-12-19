@@ -91,7 +91,7 @@ def stratified_season_block_ci(
     return float(point), float(low), float(high), total_clusters
 
 
-def compare_scope(group: pd.DataFrame, scope_type: str, scope: str, seed: int) -> dict:
+def compare_scope(group: pd.DataFrame, scope_type: str, scope: str, seed: int, replicates: int) -> dict:
     row = {
         "scope_type": scope_type,
         "scope": scope,
@@ -99,12 +99,13 @@ def compare_scope(group: pd.DataFrame, scope_type: str, scope: str, seed: int) -
         "league_season_clusters": int(group[["league", "season"]].drop_duplicates().shape[0]),
         "resampling_unit": "whole_league_season",
         "stratification": "within_league",
+        "bootstrap_replicates": replicates,
     }
     for index, (model_name, columns) in enumerate(MODELS.items()):
         for metric_index, metric in enumerate(["log_loss", "brier"]):
             delta, low, high, clusters = stratified_season_block_ci(
                 group, columns, metric,
-                seed=seed + index * 100 + metric_index,
+                seed=seed + index * 100 + metric_index, replicates=replicates,
             )
             prefix = f"poisson_minus_{model_name}_{metric}"
             row[f"{prefix}_delta"] = delta
@@ -124,9 +125,9 @@ def build_block_comparisons(predictions: pd.DataFrame, replicates: int = 20000) 
         raise ValueError(f"Predictions missing required columns: {sorted(missing)}")
     if replicates < 1000:
         raise ValueError("Use at least 1,000 bootstrap replicates.")
-    rows = [compare_scope(predictions, "overall", "ALL", 20261229)]
+    rows = [compare_scope(predictions, "overall", "ALL", 20261229, replicates)]
     for index, (league, group) in enumerate(predictions.groupby("league", sort=True)):
-        rows.append(compare_scope(group, "league", league, 20261300 + index * 100))
+        rows.append(compare_scope(group, "league", league, 20261300 + index * 100, replicates))
     return pd.DataFrame(rows)
 
 
@@ -136,7 +137,33 @@ def main() -> None:
     path = OUT / "multileague_v16_season_block_bootstrap.csv"
     results.to_csv(path, index=False)
     print(results.to_string(index=False))
-    print(f"Saved season-block bootstrap results: {path}")
+    report_path = ROOT / "V1_6_ELO_CALIBRATION_REPORT.md"
+    report = report_path.read_text(encoding="utf-8") if report_path.exists() else "# LongPan V1.6\n"
+    report += [
+        "",
+        "## Season-block bootstrap (clustered inference)",
+        "",
+        f"- Resampling unit: complete league-season blocks; {replicates:,} paired bootstrap replicates.",
+        "- Seasons are sampled with replacement within each league. All matches in a sampled season remain together, and the overall estimate is pooled by match count.",
+        "- This addresses within-season match dependence better than treating every match as independent. There are only eight OOS season clusters per league, so cluster intervals remain an estimate with limited cluster count.",
+        "",
+        "| Scope | Clusters | Matches | Poisson−Elo LL delta (95% CI) | Poisson−Elo Brier delta (95% CI) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for row in results.itertuples(index=False):
+        report.append(
+            f"| {row.scope} | {row.league_season_clusters} | {row.matches} | "
+            f"{row.poisson_minus_elo_log_loss_delta:+.6f} "
+            f"[{row.poisson_minus_elo_log_loss_ci95_low:+.6f}, {row.poisson_minus_elo_log_loss_ci95_high:+.6f}] | "
+            f"{row.poisson_minus_elo_brier_delta:+.6f} "
+            f"[{row.poisson_minus_elo_brier_ci95_low:+.6f}, {row.poisson_minus_elo_brier_ci95_high:+.6f}] |"
+        )
+    report += [
+        "",
+        "Negative Poisson-minus-Elo values favor Poisson; positive values favor Elo. These are the primary season-clustered intervals for V1.6. Match-level paired intervals in the comparison CSV are retained as descriptive secondary results.",
+    ]
+    report_path.write_text("\\n".join(report) + "\\n", encoding="utf-8")
+    print(f"Saved season-block bootstrap results and updated report: {path}")
 
 
 if __name__ == "__main__":

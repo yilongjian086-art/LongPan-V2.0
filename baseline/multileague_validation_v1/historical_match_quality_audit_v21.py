@@ -16,8 +16,8 @@ import json
 from pathlib import Path
 import re
 
-TEAM_RE = re.compile(r"^[\\wÀ-ž][\\wÀ-ž .&'’()/-]{0,79}$", re.UNICODE)
-DATE_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+TEAM_RE = re.compile(r"^[\wÀ-ž][\wÀ-ž .&'’()/-]{0,79}$", re.UNICODE)
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SCORE_FIELDS = ("half_time_score", "regulation_score", "extra_time_score", "penalties_score")
 STATUSES = {"played", "scheduled", "postponed", "abandoned", "cancelled", "unknown"}
 
@@ -230,7 +230,7 @@ def main(argv=None):
     report["input_sha256"] = canonical_json_sha256(records)
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "output": str(output_path),
         "total_rows": report["total_rows"],

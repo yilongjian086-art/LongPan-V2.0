@@ -1,0 +1,18 @@
+{
+  "seasons": ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21"],
+  "regularization_alpha": 0.08,
+  "leagues": {
+    "epl": {
+      "display_name": "English Premier League",
+      "file_pattern": "epl_{season}.json",
+      "expected_matches_per_season": 380,
+      "expected_teams": 20
+    },
+    "bundesliga": {
+      "display_name": "German Bundesliga",
+      "file_pattern": "bundesliga_{season}.json",
+      "expected_matches_per_season": 306,
+      "expected_teams": 18
+    }
+  }
+}

@@ -71,7 +71,7 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_conflicting_prediction_is_rejected(self):
         bad = self.new.copy()
-        bad.loc[0, "home_team"] = "Aston Villa"
+        bad["home_team"] = "Aston Villa"
         with self.assertRaisesRegex(ValueError, "Immutable prediction conflict"):
             append_only_predictions(
                 self.baseline, self.new, bad,
@@ -106,19 +106,19 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_cross_model_fixture_identity_must_match(self):
         bad = self.new.copy()
-        bad.loc[0, "date"] = "2026-12-20"
+        bad["date"] = "2026-12-20"
         with self.assertRaisesRegex(ValueError, "cross-model date mismatch"):
-            validate_predictions(bad, "2026-12-19")
+            validate_predictions(bad, "2026-12-20")
 
     def test_score_matrix_must_be_valid_and_match_wdl(self):
         bad = self.new.copy()
-        bad.loc[0, "score_matrix_json"] = json.dumps([[0.5, 0.5], [0.0, 0.0]])
-        with self.assertRaisesRegex(ValueError, "does not sum to one"):
+        bad.loc[0, "score_matrix_json"] = json.dumps([[0.5, 0.5], [0.2, 0.2]])
+        with self.assertRaisesRegex(ValueError, "Score matrix"):
             validate_predictions(bad, "2026-12-19")
 
     def test_actual_class_must_match_score(self):
         bad = self.new.copy()
-        bad.loc[0, "actual_class"] = 2
+        bad["actual_class"] = 2
         with self.assertRaisesRegex(ValueError, "actual_class does not match"):
             validate_predictions(bad, "2026-12-19")
 

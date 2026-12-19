@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 MATCH_RE = re.compile(
@@ -127,6 +127,7 @@ def parse_football_txt(
     title = None
     current_round = None
     date_context = None
+    resolved_date = None
     fixtures = []
     seen = set()
     for line_number, line in enumerate(text.splitlines(), 1):
@@ -139,15 +140,35 @@ def parse_football_txt(
         if stripped.startswith("▪"):
             current_round = stripped.lstrip("▪").strip()
             continue
-        if DATE_RE.match(stripped):
+        date_match = DATE_RE.match(stripped)
+        if date_match:
             date_context = stripped
+            month = datetime.strptime(date_match.group("month"), "%b").month
+            season_start, season_end = (int(x) for x in season.split("-", 1))
+            end_year = season_end if season_end > 99 else 2000 + season_end
+            year = int(date_match.group("year")) if date_match.group("year") else (
+                season_start if month >= 7 else end_year
+            )
+            candidate = date(year, month, int(date_match.group("day")))
+            weekday = datetime.strptime(date_match.group("weekday"), "%a").weekday()
+            resolved_date = candidate.isoformat() if candidate.weekday() == weekday else None
             continue
-        match = RESULT_RE.match(line) or MATCH_RE.match(line)
+        awarded = "[awarded]" in line.lower()
+        parse_line = re.sub(r"\\s*\\[awarded\\]\\s*$", "", line, flags=re.I)
+        match = RESULT_RE.match(parse_line) or MATCH_RE.match(parse_line)
         if not match:
-            continue
+            no_score = re.match(
+                r"^\\s*(?:(?P<time>\\d{1,2}:\\d{2})\\s+)?(?P<home>.+?)\\s{2,}v\\s+(?P<away>.+?)\\s*$",
+                parse_line,
+            )
+            if not no_score:
+                continue
+            match = no_score
+            raw_score = "-"
+        else:
+            raw_score = match.group("score").strip()
         home = match.group("home").strip()
         away = match.group("away").strip()
-        raw_score = match.group("score").strip()
         if not home or not away:
             raise ValueError(f"invalid team identity at line {line_number}")
         score = _parse_score(raw_score)
@@ -170,14 +191,15 @@ def parse_football_txt(
             "season": season,
             "round_name": current_round,
             "kickoff_date_raw": date_context,
-            "kickoff_local_date": None,
-            "kickoff_local_time": match.group("time"),
+            "kickoff_local_date": resolved_date,
+            "kickoff_local_time": match.groupdict().get("time"),
             "kickoff_timezone": None,
             "kickoff_utc": None,
             "home_team": home,
             "away_team": away,
             **score,
-            "result_status": "finished" if score["score_status"] not in ("unparsed", "unknown") else "unknown",
+            "awarded_result": awarded,
+            "result_status": "awarded" if awarded else ("finished" if score["score_status"] not in ("unparsed", "unknown") else "unknown"),
             "source_provenance": {
                 "source_snapshot_id": source_snapshot_id,
                 "source_repository": source_repository,

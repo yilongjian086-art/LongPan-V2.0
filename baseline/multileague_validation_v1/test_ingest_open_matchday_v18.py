@@ -107,8 +107,8 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             root = Path(tmp)
             source = root / "source.csv"
             source.write_text(
-                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
-                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n",
                 encoding="utf-8",
             )
             output = root / "canonical.csv"

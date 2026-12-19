@@ -1,5 +1,7 @@
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from provider_adapter_v18 import LocalFileAdapter
@@ -69,6 +71,35 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
                     canonical_output=output,
                 )
             self.assertEqual(output.read_text(encoding="utf-8"), "preserve-me")
+
+
+    def test_audit_publish_failure_rolls_back_canonical_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            source.write_text(
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
+                encoding="utf-8",
+            )
+            output = root / "canonical.csv"
+            audit = output.with_suffix(".csv.audit.json")
+            real_replace = os.replace
+            with patch(
+                "ingest_open_matchday_v18.os.replace",
+                side_effect=[real_replace, OSError("simulated audit publish failure")],
+            ):
+                with self.assertRaisesRegex(OSError, "simulated audit publish failure"):
+                    ingest_open_matchday(
+                        LocalFileAdapter(source, source_name="local-fixture"),
+                        league="epl", season="2026-27", cutoff="2026-12-18",
+                        snapshot_id="epl-rollback-001", archive_root=root / "archive",
+                        canonical_output=output,
+                    )
+            self.assertFalse(output.exists())
+            self.assertFalse(audit.exists())
+            self.assertFalse(list(root.glob(".canonical-staging-*")))
+            self.assertFalse(list(root.glob(".audit-staging-*")))
 
 
 if __name__ == "__main__":

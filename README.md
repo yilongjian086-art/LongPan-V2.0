@@ -103,3 +103,25 @@ LongPan-V2.0/
 ```
 
 每次 GitHub Actions 完成数据下载与回测后，会自动把原始 JSON 和生成的 CSV 提交回仓库；Actions Artifact 只作为额外备份，不作为唯一存档。原始数据、模型输出和代码分别管理，避免文件混杂。
+
+
+## V1.6：扩展至 2024-25 与赛季区块 Bootstrap（验证中）
+
+本阶段把英超、德甲的历史范围从 2015-16 至 2020-21 延伸到 2024-25，并在同一批样本外比赛上加入按完整赛季分组的配对 Bootstrap。
+
+- 新增 8 份原始 JSON：英超与德甲 2021-22、2022-23、2023-24、2024-25。
+- 新增数据的初步检查全部符合赛制预期：英超每季 380 场/20 队，德甲每季 306 场/18 队。
+- 十赛季原始数据合计 6,860 场；预期扩展窗口 OOS 为 5,488 场（英超 3,040、德甲 2,448）。
+- 模型结构、Poisson 正则化 alpha、Elo 参数和温度校准协议冻结，不根据新增评估赛季调参。
+- 区块 Bootstrap 在各联赛内部有放回抽取完整赛季，保留赛季内比赛相关性；每联赛只有 8 个 OOS 赛季区块，因此仍需谨慎解释区间。
+- V1.6 使用独立输出文件名，保留 V1.3–V1.5 历史结果。
+
+新增程序：
+- [V1.6 实验协议与验收状态](baseline/multileague_validation_v1/PLAN.md)
+- [V1.6 严格审计与滚动回测](baseline/multileague_validation_v1/run_multileague_v16.py)
+- [V1.6 Elo 与校准对照](baseline/multileague_validation_v1/elo_calibration_v16.py)
+- [赛季区块 Bootstrap](baseline/multileague_validation_v1/season_block_bootstrap.py)
+- [新增原始赛季数据](baseline/multileague_validation_v1/data/)
+- [V1.6 自动化工作流](.github/workflows/multileague-validation.yml)
+
+**当前状态：** 新数据和代码已归档，等待 GitHub Actions 完成严格审计、5,488 场样本外回测和区块 Bootstrap。验收前不改变生产 Poisson 基线。

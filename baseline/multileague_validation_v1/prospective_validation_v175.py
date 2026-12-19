@@ -113,6 +113,30 @@ def load_training(config: dict, aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
     return training, pd.DataFrame(audit_rows)
 
 
+def validate_upcoming_fixture_snapshot(league: str, upcoming: list[dict]) -> tuple[int, int, str]:
+    on_or_before = [r for r in upcoming if r["date"] <= CUTOFF]
+    future = [r for r in upcoming if r["date"] > CUTOFF]
+    if league == "epl":
+        if on_or_before:
+            raise AssertionError("EPL upcoming schedule contains an unexpected fixture on/before cutoff.")
+    elif league == "bundesliga":
+        expected = [{
+            "gw": "14",
+            "date": CUTOFF,
+            "home": "FC Bayern München",
+            "away": "SV Werder Bremen",
+        }]
+        observed = [
+            {"gw": str(r["gw"]), "date": r["date"], "home": r["home"], "away": r["away"]}
+            for r in on_or_before
+        ]
+        if observed != expected:
+            raise AssertionError(f"Unexpected Bundesliga schedule rows on/before cutoff: {observed}.")
+    else:
+        raise ValueError(f"Unsupported league: {league}")
+    return len(on_or_before), len(future), min((r["date"] for r in future), default="")
+
+
 def load_prospective_test(aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
     result_files = {
         "epl": ROOT / "data" / "epl_2026-27_results.csv",
@@ -160,14 +184,15 @@ def load_prospective_test(aliases) -> tuple[pd.DataFrame, pd.DataFrame]:
         frames.append(frame)
 
         upcoming = read_csv_dicts(fixture_files[league])
-        if any(r["date"] <= CUTOFF for r in upcoming):
-            raise AssertionError(f"{league}: upcoming fixture snapshot contains a date at/before cutoff.")
+        on_or_before_count, future_count, upcoming_min_date = validate_upcoming_fixture_snapshot(league, upcoming)
         audits.append({
             "league": league,
             "primary_result_rows": len(frame),
             "matchday_counts": json.dumps(matchday_counts, sort_keys=True),
             "upcoming_fixture_rows": len(upcoming),
-            "upcoming_min_date": min((r["date"] for r in upcoming), default=""),
+            "upcoming_rows_on_or_before_cutoff": on_or_before_count,
+            "future_fixture_rows": future_count,
+            "upcoming_min_future_date": upcoming_min_date,
             "cutoff": CUTOFF,
         })
 

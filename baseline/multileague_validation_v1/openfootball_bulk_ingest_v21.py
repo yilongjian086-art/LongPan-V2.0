@@ -89,7 +89,8 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
  manifest_path=output/"ingestion_manifest.json"
  _atomic_write(manifest_path,(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode("utf-8"))
  if manifest["errors"] or manifest["completed_count"]!=len(plan):
-  raise RuntimeError(f"Bulk ingest incomplete: {manifest['completed_count']}/{len(plan)} files; {len(manifest['errors'])} errors. See {manifest_path}")
+  details="; ".join(f"{row['competition_id']} {row['season']} {row['path']}: {row['error_type']} {row['error']}" for row in manifest["errors"])
+  raise RuntimeError(f"Bulk ingest incomplete: {manifest['completed_count']}/{len(plan)} files; {len(manifest['errors'])} errors. {details}. See {manifest_path}")
  return manifest
 
 def main() -> None:

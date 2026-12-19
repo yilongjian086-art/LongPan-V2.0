@@ -148,6 +148,7 @@ def verify_archive(archive_root: Path) -> dict:
     root = archive_root.resolve()
     verified = []
     expected_paths: set[str] = set()
+    expected_directories: set[str] = set()
     for index, row in enumerate(rows, start=1):
         snapshot_id = str(row["snapshot_id"])
         if not SNAPSHOT_ID_RE.fullmatch(snapshot_id):
@@ -162,6 +163,7 @@ def verify_archive(archive_root: Path) -> dict:
         if relative_key in expected_paths:
             raise ValueError(f"Manifest row {index}: duplicate relative_path.")
         expected_paths.add(relative_key)
+        expected_directories.add(relative.parent.as_posix())
         target = (archive_root / relative).resolve()
         if not target.is_relative_to(root):
             raise ValueError(f"Manifest row {index}: snapshot path escapes archive root.")
@@ -183,10 +185,11 @@ def verify_archive(archive_root: Path) -> dict:
         for candidate in snapshots_root.rglob("*"):
             if candidate.is_symlink():
                 raise ValueError(f"Untracked symlink in snapshot archive: {candidate.relative_to(archive_root)}")
-            if candidate.is_file():
-                relative_key = candidate.relative_to(archive_root).as_posix()
-                if relative_key not in expected_paths:
-                    raise ValueError(f"Unmanifested snapshot file: {relative_key}")
+            relative_key = candidate.relative_to(archive_root).as_posix()
+            if candidate.is_dir() and relative_key not in expected_directories:
+                raise ValueError(f"Unmanifested snapshot directory: {relative_key}")
+            if candidate.is_file() and relative_key not in expected_paths:
+                raise ValueError(f"Unmanifested snapshot file: {relative_key}")
     return {"status": "PASS", "snapshots_checked": len(verified), "snapshot_ids": verified}
 
 

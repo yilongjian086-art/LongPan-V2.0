@@ -80,7 +80,19 @@ def parse_football_json(
             raise ValueError(f"matches[{index}].time must be a string when present")
         if "round" in row and row["round"] is not None and not isinstance(row["round"], str):
             raise ValueError(f"matches[{index}].round must be a string when present")
-        score = row.get("score") or {}
+        score = row.get("score")
+        # Current-season OpenFootball feeds use [0, 0] as an unplayed fixture
+        # placeholder. Never convert that placeholder into a real 0-0 result.
+        if score is None:
+            score = {}
+        elif isinstance(score, list):
+            if score == [0, 0]:
+                score = {}
+            else:
+                raise ValueError(
+                    f"matches[{index}].score uses an unsupported legacy array; "
+                    "quarantined rather than guessed"
+                )
         if not isinstance(score, dict):
             raise ValueError(f"matches[{index}].score must be an object")
         ht = _score(score.get("ht"), f"matches[{index}].score.ht")

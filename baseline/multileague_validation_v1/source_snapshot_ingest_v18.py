@@ -144,7 +144,22 @@ def verify_archive(archive_root: Path) -> dict:
     """Verify every manifest entry resolves inside the archive and matches its hash/size."""
     archive_root = Path(archive_root)
     manifest_path = archive_root / MANIFEST_NAME
+    # An absent, empty, or symlinked manifest is not a valid archive. Returning
+    # PASS for zero records would silently turn missing evidence into success.
+    if manifest_path.is_symlink():
+        raise ValueError("Archive manifest must not be a symlink.")
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Archive manifest is missing: {manifest_path}")
+    if not manifest_path.is_file():
+        raise ValueError("Archive manifest must be a regular file.")
     rows = read_manifest(manifest_path)
+    if not rows:
+        raise ValueError("Archive manifest is empty; no snapshots can be verified.")
+    snapshots_root = archive_root / "snapshots"
+    if snapshots_root.is_symlink():
+        raise ValueError("Snapshots directory must not be a symlink.")
+    if not snapshots_root.is_dir():
+        raise FileNotFoundError(f"Snapshots directory is missing: {snapshots_root}")
     root = archive_root.resolve()
     verified = []
     expected_paths: set[str] = set()
@@ -180,7 +195,6 @@ def verify_archive(archive_root: Path) -> dict:
             raise IOError(f"Manifest row {index}: snapshot byte-size mismatch.")
         verified.append(row["snapshot_id"])
 
-    snapshots_root = archive_root / "snapshots"
     if snapshots_root.exists():
         for candidate in snapshots_root.rglob("*"):
             if candidate.is_symlink():

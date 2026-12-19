@@ -70,7 +70,7 @@ class OpenFootballTxtIngestV21Tests(unittest.TestCase):
 """
         row = parse_football_txt(source, **META)["fixtures"][0]
         self.assertEqual(row["kickoff_date_raw"], "Sat Nov 2 2024")
-        self.assertIsNone(row["kickoff_local_date"])
+        self.assertEqual(row["kickoff_local_date"], "2024-11-02")
         self.assertIsNone(row["kickoff_utc"])
         self.assertIsNone(row["source_provenance"]["observed_at_utc"])
         self.assertFalse(row["pre_match_feature_eligible"])

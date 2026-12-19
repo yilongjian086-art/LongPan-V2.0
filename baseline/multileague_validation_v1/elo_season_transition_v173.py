@@ -312,13 +312,16 @@ def main() -> None:
                     ("vs_carry_forward", ref_league, cand_col),
                     ("vs_v16_poisson", cand_league, base_col),
                 ]:
-                    point, low, high = cluster_bootstrap_delta(
-                        cand_league,
-                        ref_frame,
-                        cand_col,
-                        ref_col,
-                        seed=BOOTSTRAP_SEED + policy_index * 1000 + league_index * 100 + metric_index * 10 + (0 if comparison_name == "vs_carry_forward" else 1),
-                    )
+                    if comparison_name == "vs_carry_forward" and policy == "carry_forward":
+                        point, low, high = 0.0, 0.0, 0.0
+                    else:
+                        point, low, high = cluster_bootstrap_delta(
+                            cand_league,
+                            ref_frame,
+                            cand_col,
+                            ref_col,
+                            seed=BOOTSTRAP_SEED + policy_index * 1000 + league_index * 100 + metric_index * 10 + (0 if comparison_name == "vs_carry_forward" else 1),
+                        )
                     bootstrap_rows.append({
                         "league": league,
                         "policy": policy,

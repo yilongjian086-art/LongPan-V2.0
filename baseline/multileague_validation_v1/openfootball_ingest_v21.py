@@ -116,7 +116,7 @@ def parse_football_json(
             "full_time_score": ft,
             "extra_time_score": None,
             "penalties_score": None,
-            "result_status": "finished" if ft is not None else "scheduled",
+            "result_status": "finished" if ft is not None else "unknown",
             "source_provenance": {
                 "source_snapshot_id": source_snapshot_id,
                 "source_repository": source_repository,

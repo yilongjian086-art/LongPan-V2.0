@@ -97,17 +97,17 @@ def validate_predictions(frame: pd.DataFrame, cutoff: str, allow_empty: bool = F
             matrix = np.asarray(__import__("json").loads(raw_matrix), dtype=float)
         except (TypeError, ValueError):
             raise ValueError(f"Invalid score_matrix_json at row {index}.") from None
-        if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.size == 0:
+        if matrix.ndim != 2 or matrix.shape[0] == 0 or matrix.shape[1] == 0:
             raise ValueError(f"Score matrix must be non-empty and square (row {index}).")
         if not np.isfinite(matrix).all() or (matrix < 0).any():
             raise ValueError(f"Score matrix contains invalid probabilities (row {index}).")
         if not np.isclose(matrix.sum(), 1.0, atol=1e-8, rtol=0):
             raise ValueError(f"Score matrix does not sum to one (row {index}).")
-        matrix_size = matrix.shape[0]
+        home_size, away_size = matrix.shape
         derived = np.array([
-            sum(matrix[h, a] for h in range(matrix_size) for a in range(matrix_size) if h > a),
-            sum(matrix[h, h] for h in range(matrix_size)),
-            sum(matrix[h, a] for h in range(matrix_size) for a in range(matrix_size) if h < a),
+            sum(matrix[h, a] for h in range(home_size) for a in range(away_size) if h > a),
+            sum(matrix[h, a] for h in range(home_size) for a in range(away_size) if h == a),
+            sum(matrix[h, a] for h in range(home_size) for a in range(away_size) if h < a),
         ])
         if not np.allclose(derived, p[index], atol=1e-8, rtol=0):
             raise ValueError(f"Score matrix W/D/L totals disagree with reported probabilities (row {index}).")

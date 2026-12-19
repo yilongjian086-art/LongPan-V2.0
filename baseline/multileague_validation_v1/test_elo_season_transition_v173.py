@@ -2,7 +2,7 @@ import unittest
 
 import pandas as pd
 
-from elo_season_transition_v173 import pre_match_elo_features_policy
+from elo_season_transition_v173 import cluster_bootstrap_delta, pre_match_elo_features_policy
 
 
 class EloSeasonTransitionPolicyTests(unittest.TestCase):
@@ -69,6 +69,22 @@ class EloSeasonTransitionPolicyTests(unittest.TestCase):
         }
         features = self.build(frame, 0.10, 0.10)
         self.assertAlmostEqual(features.loc["m6", "elo_home_pre"], 1500.0)
+
+    def test_paired_bootstrap_supports_same_metric_column_names(self):
+        candidate = pd.DataFrame([
+            {"league": "x", "season": "s1", "match_id": "1", "loss": 0.8},
+            {"league": "x", "season": "s2", "match_id": "2", "loss": 0.7},
+        ])
+        reference = pd.DataFrame([
+            {"league": "x", "season": "s1", "match_id": "1", "loss": 1.0},
+            {"league": "x", "season": "s2", "match_id": "2", "loss": 0.9},
+        ])
+        point, low, high = cluster_bootstrap_delta(
+            candidate, reference, "loss", "loss", seed=7, replicates=100
+        )
+        self.assertAlmostEqual(point, 0.2, places=10)
+        self.assertAlmostEqual(low, 0.2, places=10)
+        self.assertAlmostEqual(high, 0.2, places=10)
 
 
 if __name__ == "__main__":

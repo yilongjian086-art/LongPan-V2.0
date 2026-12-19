@@ -16,8 +16,8 @@ class ElevenfootyAuditTests(unittest.TestCase):
                           "match_team_sheets", "match_team_statistics", "match_events",
                           "shots", "player_absences"):
                 db.execute(f'CREATE TABLE "{table}" (id INTEGER)')
+            db.execute("CREATE TABLE matches (id INTEGER, competition_code TEXT, status TEXT)")
             if include_matches:
-                db.execute("CREATE TABLE matches (id INTEGER, competition_code TEXT, status TEXT)")
                 db.execute("INSERT INTO matches VALUES (1, 'PL', 'played')")
         return path
 

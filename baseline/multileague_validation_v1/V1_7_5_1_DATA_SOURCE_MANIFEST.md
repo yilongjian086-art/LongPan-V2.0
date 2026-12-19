@@ -30,11 +30,15 @@ The reproducible SHA-256 values are computed from the archived bytes by the V1.7
 - The 2026-12-19 and later fixtures are excluded.
 - The archived upcoming-fixture CSVs begin at Matchday 16; they are schedule context, not the historical played-match ledger. The completed-results CSVs and the explicit matchday counts form the primary played-match ledger.
 
-## Independent Bundesliga supplement cross-check
+## Independent league-level cross-checks
 
-The 2026-12-18 result Bayern Munich 2-0 Werder Bremen is independently listed by:
-- https://footballedgelab.com/bundesliga/seasons/2026-27 (updated 2026-12-18 22:22 UTC; reports 118 completed matches and 411 goals)
-- https://www.footballwebpages.co.uk/german-bundesliga/german-bundesliga/fixtures-results/archives (December 2026 archive, 18 Dec FT row)
+- EPL: 150 completed matches through 2026-12-14, 419 goals, 63 home wins, 45 draws, and 42 away wins. These aggregates match the independent 2026/27 season summary, which also states 150 matches after Matchday 15 and Matchday 16 beginning on 2026-12-19:
+  - https://www.footballtransfers.com/en/leagues-cups/national/uk/premier-league/matches
+  - https://gidstats.com/football/premier-league/results/
+  - https://footypulse.org/leagues/england/premier-league/results
+- Bundesliga: the 2026-12-18 result Bayern Munich 2-0 Werder Bremen is independently listed by:
+  - https://footballedgelab.com/bundesliga/seasons/2026-27 (updated 2026-12-18 22:22 UTC; reports 118 completed matches and 411 goals)
+  - https://www.footballwebpages.co.uk/german-bundesliga/german-bundesliga/fixtures-results/archives (December 2026 archive, 18 Dec FT row)
 
 After adding the supplement, the 118-match Bundesliga totals are 411 goals, 58 home wins, 25 draws, and 35 away wins. The corresponding percentages (49.2%, 21.2%, 29.7%) match the independent season page.
 

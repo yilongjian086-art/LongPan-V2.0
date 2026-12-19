@@ -36,6 +36,9 @@ jobs:
       - name: Run V1.8 provider adapter contract tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_provider_adapter_v18.py
+      - name: Run V1.8 canonical schema and source reconciliation tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_match_schema_v18.py
       - name: Run strict multi-league unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_multileague.py

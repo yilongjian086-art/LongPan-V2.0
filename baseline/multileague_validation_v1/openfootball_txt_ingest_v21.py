@@ -177,7 +177,7 @@ def parse_football_txt(
             "home_team": home,
             "away_team": away,
             **score,
-            "result_status": "finished" if score["score_status"] != "unparsed" else "unknown",
+            "result_status": "finished" if score["score_status"] not in ("unparsed", "unknown") else "unknown",
             "source_provenance": {
                 "source_snapshot_id": source_snapshot_id,
                 "source_repository": source_repository,

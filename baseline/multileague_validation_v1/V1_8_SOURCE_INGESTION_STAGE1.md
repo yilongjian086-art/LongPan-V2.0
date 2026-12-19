@@ -31,6 +31,10 @@ python source_snapshot_ingest_v18.py \
 
 ## Validation
 
+The CI suite also exercises the V1.7.8 cross-model ledger integrity checks; regression fixtures are constructed so each negative case reaches the intended validation layer.
+
+
+
 Run:
 
 ```bash

@@ -1,0 +1,55 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from provider_adapter_v18 import LocalFileAdapter
+from ingest_open_matchday_v18 import ingest_open_matchday
+
+
+class IngestOpenMatchdayV18Tests(unittest.TestCase):
+    def test_end_to_end_fixture_ingestion_archives_and_writes_canonical_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            source.write_text(
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n"
+                "2,2026-12-20,Spurs,Newcastle,1,1,D,fixturedl\n",
+                encoding="utf-8",
+            )
+            output = root / "canonical" / "epl_2026-27.csv"
+            result = ingest_open_matchday(
+                LocalFileAdapter(source, source_name="local-fixture"),
+                league="epl", season="2026-27", cutoff="2026-12-18",
+                snapshot_id="epl-stage4-001", archive_root=root / "archive",
+                canonical_output=output,
+            )
+            self.assertEqual(result["canonical_rows"], 1)
+            self.assertEqual(result["excluded_after_cutoff"], 1)
+            self.assertTrue(output.is_file())
+            self.assertTrue(output.with_suffix(".csv.audit.json").is_file())
+            self.assertEqual(len((root / "archive" / "snapshot_manifest.jsonl").read_text().splitlines()), 1)
+
+    def test_existing_canonical_output_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            source.write_text(
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n",
+                encoding="utf-8",
+            )
+            output = root / "canonical.csv"
+            output.write_text("preserve-me", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                ingest_open_matchday(
+                    LocalFileAdapter(source, source_name="local-fixture"),
+                    league="epl", season="2026-27", cutoff="2026-12-18",
+                    snapshot_id="epl-stage4-002", archive_root=root / "archive",
+                    canonical_output=output,
+                )
+            self.assertEqual(output.read_text(encoding="utf-8"), "preserve-me")
+
+
+if __name__ == "__main__":
+    unittest.main()

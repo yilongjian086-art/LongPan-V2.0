@@ -147,22 +147,27 @@ def main() -> None:
         "- Seasons are sampled with replacement within each league. All matches in a sampled season remain together, and the overall estimate is pooled by match count.",
         "- This addresses within-season match dependence better than treating every match as independent. There are only eight OOS season clusters per league, so cluster intervals remain an estimate with limited cluster count.",
         "",
-        "| Scope | Clusters | Matches | Poisson−Elo LL delta (95% CI) | Poisson−Elo Brier delta (95% CI) |",
-        "|---|---:|---:|---:|---:|",
+        "| Scope | Challenger | Clusters | Matches | Poisson−challenger LL delta (95% CI) | Poisson−challenger Brier delta (95% CI) |",
+        "|---|---|---:|---:|---:|---:|",
     ]
     for row in results.itertuples(index=False):
-        report.append(
-            f"| {row.scope} | {row.league_season_clusters} | {row.matches} | "
-            f"{row.poisson_minus_elo_log_loss_delta:+.6f} "
-            f"[{row.poisson_minus_elo_log_loss_ci95_low:+.6f}, {row.poisson_minus_elo_log_loss_ci95_high:+.6f}] | "
-            f"{row.poisson_minus_elo_brier_delta:+.6f} "
-            f"[{row.poisson_minus_elo_brier_ci95_low:+.6f}, {row.poisson_minus_elo_brier_ci95_high:+.6f}] |"
-        )
+        for challenger in ["elo", "frequency", "poisson_calibrated"]:
+            ll = getattr(row, f"poisson_minus_{challenger}_log_loss_delta")
+            ll_low = getattr(row, f"poisson_minus_{challenger}_log_loss_ci95_low")
+            ll_high = getattr(row, f"poisson_minus_{challenger}_log_loss_ci95_high")
+            br = getattr(row, f"poisson_minus_{challenger}_brier_delta")
+            br_low = getattr(row, f"poisson_minus_{challenger}_brier_ci95_low")
+            br_high = getattr(row, f"poisson_minus_{challenger}_brier_ci95_high")
+            report.append(
+                f"| {row.scope} | {challenger} | {row.league_season_clusters} | {row.matches} | "
+                f"{ll:+.6f} [{ll_low:+.6f}, {ll_high:+.6f}] | "
+                f"{br:+.6f} [{br_low:+.6f}, {br_high:+.6f}] |"
+            )
     report += [
         "",
         "Negative Poisson-minus-Elo values favor Poisson; positive values favor Elo. These are the primary season-clustered intervals for V1.6. Match-level paired intervals in the comparison CSV are retained as descriptive secondary results.",
     ]
-    report_path.write_text("\\n".join(report) + "\\n", encoding="utf-8")
+    report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
     print(f"Saved season-block bootstrap results and updated report: {path}")
 
 

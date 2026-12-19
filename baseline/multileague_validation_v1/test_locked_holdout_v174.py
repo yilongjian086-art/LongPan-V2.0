@@ -37,8 +37,8 @@ class LockedHoldoutV174Tests(unittest.TestCase):
         )
         self.assertAlmostEqual(point, 0.2)
         self.assertEqual(clusters, 2)
-        self.assertGreaterEqual(low, 0.2)
-        self.assertLessEqual(high, 0.2)
+        self.assertAlmostEqual(low, 0.2)
+        self.assertAlmostEqual(high, 0.2)
 
     def test_accuracy_delta_sign_favors_higher_candidate_accuracy(self):
         candidate = pd.DataFrame([

@@ -1,0 +1,86 @@
+{
+  "report_schema": "longpan.openfootball.bulk_ingest_audit.v21.1",
+  "audit_date_utc": "2026-12-19",
+  "workflow_run_id": 50469233819,
+  "artifact_id": 17302421336,
+  "artifact_sha256": "d7d48ff96e813c89090c307567d6d3f2b87aae0bb0a6c18aa8833cde11937b58",
+  "source_plan_count": 113,
+  "completed_count": 113,
+  "manifest_errors": 0,
+  "raw_sha256_errors": 0,
+  "canonical_metadata_or_rowcount_errors": 0,
+  "total_fixture_rows": 27067,
+  "clean_rows": 21935,
+  "quarantined_rows": 5132,
+  "finished_with_valid_score": 25198,
+  "unresolved_or_unknown_rows": 1750,
+  "finished_without_valid_score": 119,
+  "pre_match_feature_eligible_rows": 0,
+  "observed_at_utc_populated_rows": 0,
+  "duplicate_fixture_ids": 0,
+  "issue_counts": {
+    "missing_or_unparseable_kickoff_date": 5130,
+    "finished_without_valid_score": 119,
+    "invalid_team_name": 11
+  },
+  "strict_policy": {
+    "no_score_imputation": true,
+    "no_inferred_timezone_or_utc_kickoff": true,
+    "no_capture_time_promoted_to_observed_at": true,
+    "no_post_match_result_used_as_pre_match_feature": true,
+    "cup_txt_date_without_full_year_quarantined": true,
+    "awarded_or_nonstandard_team_labels_quarantined_for_review": true
+  },
+  "five_major_leagues": {
+    "ENG-PL": {
+      "seasons": 12,
+      "rows": 4560,
+      "finished_with_valid_score": 4198,
+      "quarantined": 0
+    },
+    "ESP-LL": {
+      "seasons": 12,
+      "rows": 4560,
+      "finished_with_valid_score": 4229,
+      "quarantined": 0
+    },
+    "GER-BUN": {
+      "seasons": 12,
+      "rows": 3672,
+      "finished_with_valid_score": 3387,
+      "quarantined": 0
+    },
+    "ITA-SA": {
+      "seasons": 12,
+      "rows": 4560,
+      "finished_with_valid_score": 4184,
+      "quarantined": 0
+    },
+    "FRA-L1": {
+      "seasons": 12,
+      "rows": 4264,
+      "finished_with_valid_score": 3874,
+      "quarantined": 0
+    }
+  },
+  "priority_season_2024_25": {
+    "ENG-PL": {
+      "rows": 380,
+      "finished": 380,
+      "valid_scores": 380,
+      "quarantined": 0
+    },
+    "GER-BUN": {
+      "rows": 306,
+      "finished": 306,
+      "valid_scores": 306,
+      "quarantined": 0
+    }
+  },
+  "limitations": [
+    "Clean outcome rows are not point-in-time pre-match feature rows.",
+    "No historical odds, injuries, lineups, tactical snapshots, player statistics or xG were supplied by this archive.",
+    "Cup TXT source dates frequently omit year; no year was inferred. Those rows remain quarantined until date provenance is resolved.",
+    "This audit validates the downloaded pinned archive internally; it is not an independent second-provider reconciliation."
+  ]
+}

@@ -1,0 +1,949 @@
+{
+  "schema_version": "longpan.second_source_coverage_audit.v21.0",
+  "status": "not_yet_audited",
+  "policy": {
+    "no_provider_is_assumed_complete": true,
+    "coverage_must_be_verified_per_competition_season_and_field": true,
+    "fixture_presence_does_not_guarantee_lineup_injury_odds_or_xg_coverage": true,
+    "unavailable_data_must_remain_null": true,
+    "no_backfill_of_historical_prematch_snapshots": true
+  },
+  "required_fields": [
+    "fixtures",
+    "final_scores",
+    "competition_stage",
+    "round",
+    "kickoff_timestamp",
+    "lineups",
+    "injuries_suspensions",
+    "pre_match_odds",
+    "in_match_statistics",
+    "xg"
+  ],
+  "providers": [
+    {
+      "provider": "football-data.org",
+      "documentation_reviewed": false,
+      "credentials_configured": false,
+      "license_reviewed": false,
+      "competitions": [
+        {
+          "competition_id": "ENG-PL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-LL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-BUN",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-L1",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-FA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-EFL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-CS",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-CDR",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-DFB",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-CI",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-CDF",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-TDC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UCL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UEL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UECL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        }
+      ]
+    },
+    {
+      "provider": "API-Football",
+      "documentation_reviewed": false,
+      "credentials_configured": false,
+      "license_reviewed": false,
+      "competitions": [
+        {
+          "competition_id": "ENG-PL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-LL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-BUN",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-L1",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-FA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-EFL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-CS",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-CDR",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-DFB",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-CI",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-CDF",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-TDC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UCL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UEL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UECL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        }
+      ]
+    },
+    {
+      "provider": "Sportmonks",
+      "documentation_reviewed": false,
+      "credentials_configured": false,
+      "license_reviewed": false,
+      "competitions": [
+        {
+          "competition_id": "ENG-PL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-LL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-BUN",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-L1",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-FA",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-EFL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ENG-CS",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-CDR",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ESP-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-DFB",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "GER-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-CI",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "ITA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-CDF",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "FRA-TDC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UCL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UEL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-UECL",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        },
+        {
+          "competition_id": "UEFA-SC",
+          "coverage_status": "not_verified",
+          "seasons_verified": [],
+          "fields": {
+            "fixtures": "not_verified",
+            "final_scores": "not_verified",
+            "lineups": "not_verified",
+            "injuries_suspensions": "not_verified",
+            "pre_match_odds": "not_verified",
+            "statistics": "not_verified",
+            "xg": "not_verified"
+          },
+          "notes": "Requires live API/provider coverage verification; do not infer from global marketing totals."
+        }
+      ]
+    }
+  ]
+}

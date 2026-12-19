@@ -1,0 +1,214 @@
+{
+  "schema_version": "longpan.competition_registry.v21.0",
+  "scope": {
+    "historical_target_start_season": "2015-16",
+    "continuous_current_season_ingestion": true,
+    "national_team_competitions_in_scope": false,
+    "coverage_status": "registry_only_provider_audit_pending"
+  },
+  "competition_classes": [
+    "league",
+    "domestic_cup",
+    "domestic_super_cup",
+    "continental_cup",
+    "continental_super_cup"
+  ],
+  "competitions": [
+    {
+      "competition_id": "ENG-PL",
+      "name": "Premier League",
+      "country": "England",
+      "region": "UEFA",
+      "competition_class": "league",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ESP-LL",
+      "name": "La Liga",
+      "country": "Spain",
+      "region": "UEFA",
+      "competition_class": "league",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "GER-BUN",
+      "name": "Bundesliga",
+      "country": "Germany",
+      "region": "UEFA",
+      "competition_class": "league",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ITA-SA",
+      "name": "Serie A",
+      "country": "Italy",
+      "region": "UEFA",
+      "competition_class": "league",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "FRA-L1",
+      "name": "Ligue 1",
+      "country": "France",
+      "region": "UEFA",
+      "competition_class": "league",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ENG-FA",
+      "name": "FA Cup",
+      "country": "England",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ENG-EFL",
+      "name": "EFL Cup",
+      "country": "England",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ENG-CS",
+      "name": "FA Community Shield",
+      "country": "England",
+      "region": "UEFA",
+      "competition_class": "domestic_super_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ESP-CDR",
+      "name": "Copa del Rey",
+      "country": "Spain",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ESP-SC",
+      "name": "Supercopa de España",
+      "country": "Spain",
+      "region": "UEFA",
+      "competition_class": "domestic_super_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "GER-DFB",
+      "name": "DFB-Pokal",
+      "country": "Germany",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "GER-SC",
+      "name": "DFL-Supercup",
+      "country": "Germany",
+      "region": "UEFA",
+      "competition_class": "domestic_super_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ITA-CI",
+      "name": "Coppa Italia",
+      "country": "Italy",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "ITA-SC",
+      "name": "Supercoppa Italiana",
+      "country": "Italy",
+      "region": "UEFA",
+      "competition_class": "domestic_super_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "FRA-CDF",
+      "name": "Coupe de France",
+      "country": "France",
+      "region": "UEFA",
+      "competition_class": "domestic_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "FRA-TDC",
+      "name": "Trophée des Champions",
+      "country": "France",
+      "region": "UEFA",
+      "competition_class": "domestic_super_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "UEFA-UCL",
+      "name": "UEFA Champions League",
+      "country": null,
+      "region": "Europe",
+      "competition_class": "continental_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "UEFA-UEL",
+      "name": "UEFA Europa League",
+      "country": null,
+      "region": "Europe",
+      "competition_class": "continental_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "UEFA-UECL",
+      "name": "UEFA Conference League",
+      "country": null,
+      "region": "Europe",
+      "competition_class": "continental_cup",
+      "provider_aliases": {}
+    },
+    {
+      "competition_id": "UEFA-SC",
+      "name": "UEFA Super Cup",
+      "country": null,
+      "region": "Europe",
+      "competition_class": "continental_super_cup",
+      "provider_aliases": {}
+    }
+  ],
+  "fixture_format_fields": [
+    "stage_code",
+    "stage_name",
+    "round_name",
+    "leg_number",
+    "tie_id",
+    "is_neutral_venue",
+    "is_two_leg_tie",
+    "aggregate_home_goals",
+    "aggregate_away_goals",
+    "regulation_home_goals",
+    "regulation_away_goals",
+    "extra_time_played",
+    "extra_time_home_goals",
+    "extra_time_away_goals",
+    "penalties_played",
+    "penalties_home_score",
+    "penalties_away_score",
+    "result_status"
+  ],
+  "result_status_values": [
+    "scheduled",
+    "live",
+    "finished",
+    "awarded",
+    "abandoned",
+    "postponed",
+    "cancelled"
+  ],
+  "provider_policy": {
+    "provider_ids_are_aliases_only": true,
+    "coverage_must_be_audited_by_competition_season_field": true,
+    "unknown_observation_timestamp_is_pre_match_eligible": false,
+    "critical_source_conflict_policy": "fail_closed",
+    "missing_values_must_not_be_coerced_to_zero": true
+  }
+}

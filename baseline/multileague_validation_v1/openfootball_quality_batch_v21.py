@@ -66,7 +66,7 @@ def audit_canonical_file(input_path: Path, output_path: Path, *, competition_id:
         "A clean result row is outcome-label eligible only; it is not a pre-match feature row."
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 
 

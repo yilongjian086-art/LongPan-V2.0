@@ -308,7 +308,7 @@ def build_bootstrap(predictions: pd.DataFrame) -> pd.DataFrame:
                     "candidate": candidate_name,
                     "reference": reference_name,
                     "metric": metric_name,
-                    "delta_reference_minus_candidate": point if not is_accuracy else point,
+                    "delta_favors_candidate": point,
                     "ci95_low": low,
                     "ci95_high": high,
                     "positive_favors_candidate": True,
@@ -324,6 +324,15 @@ def main() -> None:
     training = pd.read_csv(OUT / "multileague_v16_matches_clean.csv", parse_dates=["date"])
     training["match_id"] = training["match_id"].astype(str)
     training = training[training.season <= TRAIN_LAST_SEASON].copy()
+    if set(training.season.astype(str)) != set(config["seasons"]):
+        raise AssertionError("Training seasons do not exactly match the frozen 2015-16 through 2024-25 window.")
+    for league, league_cfg in config["leagues"].items():
+        expected_training_rows = int(league_cfg["expected_matches_per_season"]) * len(config["seasons"])
+        actual_training_rows = int((training.league == league).sum())
+        if actual_training_rows != expected_training_rows:
+            raise AssertionError(
+                f"{league}: expected {expected_training_rows} training matches, got {actual_training_rows}."
+            )
     test, audit = load_locked_test(config)
     validate_temporal_split(training, test)
 

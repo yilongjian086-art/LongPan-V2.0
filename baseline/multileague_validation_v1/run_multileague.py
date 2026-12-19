@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parent.parent
-LALIGA_ENGINE = REPO_ROOT / "laliga_pipeline_v1"
+LALIGA_ENGINE = REPO_ROOT / "baseline" / "laliga_pipeline_v1"
 sys.path.insert(0, str(LALIGA_ENGINE))
 
 from longpan_engine import fit_attack_defence, score_matrix  # noqa: E402

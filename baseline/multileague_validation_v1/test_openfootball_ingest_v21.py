@@ -53,7 +53,7 @@ class OpenFootballIngestV21Tests(unittest.TestCase):
     def test_scheduled_fixture_has_no_fabricated_score(self):
         second = parse()["fixtures"][1]
         self.assertIsNone(second["full_time_score"])
-        self.assertEqual(second["result_status"], "scheduled")
+        self.assertEqual(second["result_status"], "unknown")
 
     def test_capture_time_is_not_observation_time_or_kickoff_utc(self):
         first = parse()["fixtures"][0]

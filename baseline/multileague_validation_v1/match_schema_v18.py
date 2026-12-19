@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Iterable
@@ -76,10 +77,12 @@ def normalize_open_matchday_results(
         raise ValueError("Provider CSV SHA-256 mismatch.")
     if not league.strip() or not season.strip() or not snapshot_id.strip() or not source_url.strip():
         raise ValueError("League, season, snapshot_id, and source_url are required.")
+    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", cutoff):
+        raise ValueError("cutoff must use canonical ISO YYYY-MM-DD format.")
     try:
         cutoff_date = date.fromisoformat(cutoff)
     except ValueError:
-        raise ValueError("cutoff must be an ISO YYYY-MM-DD date.") from None
+        raise ValueError("cutoff must be a valid ISO YYYY-MM-DD date.") from None
     try:
         text = content.decode("utf-8-sig")
         reader = csv.DictReader(io.StringIO(text))
@@ -101,12 +104,13 @@ def normalize_open_matchday_results(
         raw_rows += 1
         if None in row:
             raise ValueError(f"Row {row_number}: CSV contains unexpected extra fields.")
+        date_text = _required_text(row.get("date", ""), "date", row_number)
+        if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", date_text):
+            raise ValueError(f"Row {row_number}: date must use canonical ISO YYYY-MM-DD format.")
         try:
-            match_date = date.fromisoformat(_required_text(row.get("date", ""), "date", row_number))
-        except ValueError as exc:
-            if str(exc).startswith("Row "):
-                raise
-            raise ValueError(f"Row {row_number}: date must be ISO YYYY-MM-DD.") from None
+            match_date = date.fromisoformat(date_text)
+        except ValueError:
+            raise ValueError(f"Row {row_number}: date must be a valid ISO YYYY-MM-DD date.") from None
         if match_date > cutoff_date:
             excluded += 1
             continue

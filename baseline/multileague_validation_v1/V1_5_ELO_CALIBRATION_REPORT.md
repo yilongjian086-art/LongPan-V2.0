@@ -15,14 +15,24 @@
 - Poisson Log Loss / Brier: 0.997248 / 0.594472
 - Elo Log Loss / Brier: 0.990123 / 0.589305
 - Frequency baseline Log Loss / Brier: 1.070523 / 0.647987
-- Walk-forward calibrated Poisson Log Loss / Brier: 0.999595 / 0.595829
+- Walk-forward calibrated Poisson Log Loss / Brier: 0.999594 / 0.595829
 
 ## League comparison
 
 | League | Matches | Poisson LL | Elo LL | Frequency LL | Calibrated Poisson LL |
 |---|---:|---:|---:|---:|---:|
 | bundesliga | 1224 | 1.017890 | 1.007295 | 1.075185 | 1.019002 |
-| epl | 1520 | 0.980627 | 0.976295 | 1.066769 | 0.983966 |
+| epl | 1520 | 0.980626 | 0.976295 | 1.066769 | 0.983966 |
+
+## Statistical interpretation
+
+- Poisson minus Elo Log Loss delta: +0.007125 (95% CI -0.000165 to +0.014474). The interval crosses zero, so the Log Loss difference is not conclusive.
+- Poisson minus Elo Brier delta: +0.005167 (95% CI +0.000209 to +0.010091). The interval is above zero, favoring Elo on overall Brier.
+- Poisson minus calibrated-Poisson Log Loss delta: -0.002346 (95% CI -0.005312 to +0.000603).
+- Poisson minus calibrated-Poisson Brier delta: -0.001358 (95% CI -0.003214 to +0.000540).
+- Walk-forward temperature calibration did not improve the aggregate scores in this experiment; keep raw Poisson probabilities.
+- Elo predicts W/D/L only and does not provide a scoreline matrix. It is therefore a benchmark, not a drop-in replacement for the scoreline model.
+- League-level results differ: inspect the comparison CSV before drawing a cross-league conclusion.
 
 ## Interpretation guardrails
 

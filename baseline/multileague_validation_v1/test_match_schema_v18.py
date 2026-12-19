@@ -34,6 +34,15 @@ class MatchSchemaV18Tests(unittest.TestCase):
         self.assertEqual(rows[0]["provider_id"], "open-matchday")
         self.assertEqual(rows[0]["snapshot_id"], "epl-2026-27-001")
 
+    def test_valid_canonical_dates_are_accepted(self):
+        rows, audit = normalize(cutoff="2026-12-20")
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(audit.last_match_date, "2026-12-20")
+
+    def test_invalid_calendar_date_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "valid ISO"):
+            normalize(cutoff="2026-02-30")
+
     def test_cutoff_requires_canonical_iso_date(self):
         with self.assertRaisesRegex(ValueError, "canonical ISO"):
             normalize(cutoff="2026-8-1")

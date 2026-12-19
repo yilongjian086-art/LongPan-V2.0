@@ -1,0 +1,3 @@
+league,beta_std_A,beta_std_B,beta_std_delta_B_minus_A,sign_switches_A,sign_switches_B,sign_switches_delta_B_minus_A,mean_abs_beta_A,mean_abs_beta_B,final_beta_A,final_beta_B,interpretation
+bundesliga,0.20163108640892405,0.20682287414908967,0.0051917877401656265,1,1,0,0.18709965917253965,0.19810274585089643,0.2559652660828912,0.28132433053995837,descriptive_only_no_policy_selection
+epl,0.10618647431388956,0.12046747119203674,0.014280996878147184,0,0,0,0.33301536352392713,0.3711667731581232,0.4700230581813871,0.5352952416077228,descriptive_only_no_policy_selection

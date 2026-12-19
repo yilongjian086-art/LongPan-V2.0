@@ -1,0 +1,3 @@
+league,season,source_rows,valid_ft_rows,issue_count,issues,strict_audit,training_season
+epl,2025-26,380,380,0,,PASS,2025-26
+bundesliga,2025-26,306,306,0,,PASS,2025-26

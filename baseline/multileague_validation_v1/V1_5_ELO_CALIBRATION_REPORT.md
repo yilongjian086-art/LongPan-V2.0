@@ -15,14 +15,14 @@
 - Poisson Log Loss / Brier: 0.997248 / 0.594472
 - Elo Log Loss / Brier: 0.990123 / 0.589305
 - Frequency baseline Log Loss / Brier: 1.070523 / 0.647987
-- Walk-forward calibrated Poisson Log Loss / Brier: 0.999594 / 0.595829
+- Walk-forward calibrated Poisson Log Loss / Brier: 0.999595 / 0.595829
 
 ## League comparison
 
 | League | Matches | Poisson LL | Elo LL | Frequency LL | Calibrated Poisson LL |
 |---|---:|---:|---:|---:|---:|
 | bundesliga | 1224 | 1.017890 | 1.007295 | 1.075185 | 1.019002 |
-| epl | 1520 | 0.980626 | 0.976295 | 1.066769 | 0.983966 |
+| epl | 1520 | 0.980627 | 0.976295 | 1.066769 | 0.983966 |
 
 ## Interpretation guardrails
 

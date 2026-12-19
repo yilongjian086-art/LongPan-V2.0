@@ -19,6 +19,15 @@ SNAPSHOT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$")
 MANIFEST_NAME = "snapshot_manifest.jsonl"
 
 
+def fsync_directory(path: Path) -> None:
+    """Persist directory-entry changes on filesystems that support directory fsync."""
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -93,6 +102,9 @@ def archive_snapshot(
         shutil.copyfile(source, destination)
         if sha256_file(destination) != digest:
             raise IOError("Archived snapshot hash does not match source hash.")
+        with destination.open("rb") as archived_handle:
+            os.fsync(archived_handle.fileno())
+        fsync_directory(destination.parent)
     except Exception:
         destination.unlink(missing_ok=True)
         try:
@@ -124,6 +136,7 @@ def archive_snapshot(
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
+    fsync_directory(archive_root)
     return record
 
 

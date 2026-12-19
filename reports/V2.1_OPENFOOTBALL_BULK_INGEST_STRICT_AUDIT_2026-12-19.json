@@ -82,6 +82,5 @@
     "No historical odds, injuries, lineups, tactical snapshots, player statistics or xG were supplied by this archive.",
     "Cup TXT source dates frequently omit year; no year was inferred. Those rows remain quarantined until date provenance is resolved.",
     "This audit validates the downloaded pinned archive internally; it is not an independent second-provider reconciliation."
-  ],
-  "season_audits": []
+  ]
 }

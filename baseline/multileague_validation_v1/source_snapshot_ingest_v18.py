@@ -74,6 +74,9 @@ def archive_snapshot(
         raise ValueError("retrieved_at_utc must be a valid ISO-8601 timestamp.") from exc
     if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
         raise ValueError("retrieved_at_utc must include a timezone offset.")
+    if parsed_timestamp.utcoffset().total_seconds() != 0:
+        raise ValueError("retrieved_at_utc must be expressed in UTC (+00:00).")
+    timestamp = parsed_timestamp.astimezone(timezone.utc).isoformat(timespec="seconds")
 
     archive_root.mkdir(parents=True, exist_ok=True)
     manifest_path = archive_root / MANIFEST_NAME

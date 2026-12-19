@@ -28,6 +28,17 @@ class OpenFootballTxtIngestV21Tests(unittest.TestCase):
         self.assertEqual(row["half_time_score"], [0, 2])
         self.assertEqual(row["score_status"], "regulation")
 
+    def test_accepts_source_format_with_single_space_after_v(self):
+        source = """= FA Cup 2024/25
+▪ Round 1
+  Fri Nov 1 2024
+    19:45  Tamworth FC             v Huddersfield Town        1-0 (1-0)
+"""
+        row = parse_football_txt(source, **META)["fixtures"][0]
+        self.assertEqual(row["home_team"], "Tamworth FC")
+        self.assertEqual(row["away_team"], "Huddersfield Town")
+        self.assertEqual(row["regulation_score"], [1, 0])
+
     def test_parses_extra_time_and_regulation_when_unambiguous(self):
         source = """= DFB Pokal 2024/25
 ▪ Round 1

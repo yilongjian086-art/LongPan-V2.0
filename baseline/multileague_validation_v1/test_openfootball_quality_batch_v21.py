@@ -11,7 +11,7 @@ def fixture(**overrides):
         "fixture_id": "of:abc123", "competition_id": "ENG-PL", "season": "2024-25",
         "kickoff_local_date": "2024-08-16", "home_team": "Manchester United",
         "away_team": "Fulham", "half_time_score": [0, 0],
-        "regulation_score": [1, 0], "full_time_score": [1, 0],
+        "regulation_score": None, "full_time_score": [1, 0],
         "extra_time_score": None, "penalties_score": None, "result_status": "finished",
         "source_format": "openfootball_json",
         "source_provenance": {"captured_at_utc": "2026-12-19T09:00:00+00:00", "observed_at_utc": None},

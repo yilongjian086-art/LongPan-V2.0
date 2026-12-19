@@ -177,12 +177,25 @@ V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo �
 下一步：先审计 Elo 跨赛季评级延续和升班球队初始评级机制，只做训练数据诊断，不立即调参。当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。
 
 
-## V1.7.2：Elo 跨赛季评级与球队进入机制审计（进行中）
+## V1.7.2：Elo 跨赛季评级与球队进入机制审计（已完成）
 
-继续沿着 V1.7.1 的诊断结论，审计现有 Elo 评级在赛季边界的处理方式。当前实现跨赛季延续球队评级，不做休赛期回归；首次进入该联赛历史数据集的球队从 1500 开始。本阶段只建立季前评级账本，量化连续参赛、缺席后回归和新进入数据集球队的评级分布，不修改模型参数。
+本阶段只审计现有 Elo 评级在赛季边界的处理方式，没有改变 Elo 参数或生产模型。
 
+主要发现：
+- 休赛期评级不做回归，直接延续上赛季最后评级；样本中的赛季间隔约 48–104 天。
+- 首次进入该联赛历史数据集的球队从 1500 中性评级开始；这不等同于真实升班球队实力，因为当前数据没有次级联赛评级。
+- 缺席后回归球队会沿用旧评级。例：Sheffield United 在 2020-21 后缺席，2023-24 回归仍带着 1415.37；Leicester City 和 Southampton 在 2024-25 回归时仍沿用 2022-23 的评级。
+- 季前参赛球队均值从 2016-17 到 2024-25 上升：英超 1514.86 → 1573.30，德甲 1509.49 → 1557.14。参赛球队每季更替，因此不能直接将该现象认定为 Elo 通胀。
+
+代码与结果：
 - [V1.7.2 赛季边界审计程序](baseline/multileague_validation_v1/audit_elo_season_boundaries_v172.py)
-- [V1.7.2 赛季边界审计测试](baseline/multileague_validation_v1/test_elo_season_boundaries_v172.py)
-- [V1.7.2 实验协议](baseline/multileague_validation_v1/PLAN.md)
+- [V1.7.2 审计测试](baseline/multileague_validation_v1/test_elo_season_boundaries_v172.py)
+- [V1.7.2 完整审计报告](baseline/multileague_validation_v1/V1_7_2_ELO_SEASON_BOUNDARY_AUDIT_REPORT.md)
+- [V1.7.2 逐队季前评级账本](baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_audit.csv)
+- [V1.7.2 联赛/赛季汇总](baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_summary.csv)
+- [V1.7.2 实验计划](baseline/multileague_validation_v1/PLAN.md)
+- [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50429429050)
+
+下一步建议 V1.7.3 预注册少量赛季转换方案：当前评级延续、固定幅度休赛期回归、缺席多季回归球队评级衰减。方案只能通过训练期内部时间滚动验证选择；2025-26 若作为最终时间外测试集，必须保持锁定，不参与调参。
 
 当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。

@@ -213,3 +213,13 @@ V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo �
 - [V1.7.3 实验程序](baseline/multileague_validation_v1/elo_season_transition_v173.py)
 - [V1.7.3 实验测试](baseline/multileague_validation_v1/test_elo_season_transition_v173.py)
 - [V1.7.3 实验协议](baseline/multileague_validation_v1/PLAN.md)
+
+## V1.7.3 / V1.7.4: Elo season-transition research
+
+V1.7.3 compared carry-forward, 10% offseason regression toward Elo 1500, and additional absence-based regression on 4,802 inner rolling-validation matches through 2024-25. The 10% regression policy is the only candidate frozen for the locked 2025-26 test; the extra absence shrinkage policy is excluded. V1.6 independent Poisson remains the production baseline.
+
+- [V1.7.3 season-transition report](baseline/multileague_validation_v1/V1_7_3_SEASON_TRANSITION_REPORT.md)
+- [V1.7.3.1 direct B/C diagnostic](baseline/multileague_validation_v1/policy_pairwise_diagnostics_v1731.py)
+- [V1.7.4 frozen 2025-26 test protocol](baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md)
+- [V1.7.4 source manifest and strict audit](baseline/multileague_validation_v1/V1_7_4_SOURCE_MANIFEST.md)
+- [V1.7.4 locked holdout runner](baseline/multileague_validation_v1/locked_holdout_v174.py)

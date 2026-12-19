@@ -1,0 +1,381 @@
+league,season,season_index,season_start,season_end,offseason_gap_days_from_previous_season,team,elo_rating_at_season_start,rating_offset_from_neutral,last_seen_season,seasons_since_last_appearance,entry_status,team_played_in_previous_season,rating_policy
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,1. FC Köln,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,1. FSV Mainz 05,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,1899 Hoffenheim,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Bayer Leverkusen,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Bayern München,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Borussia Dortmund,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Borussia Mönchengladbach,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Eintracht Frankfurt,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,FC Augsburg,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,FC Ingolstadt 04,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,FC Schalke 04,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Hamburger SV,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Hannover 96,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Hertha BSC,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,SV Darmstadt 98,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,VfB Stuttgart,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,VfL Wolfsburg,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2015-16,0,2015-08-14,2016-05-14,,Werder Bremen,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,1. FC Köln,1494.101821819056,-5.898178180943887,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,1. FSV Mainz 05,1510.3111788739923,10.311178873992276,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,1899 Hoffenheim,1469.6128888190974,-30.387111180902593,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Bayer Leverkusen,1561.7408100376413,61.74081003764127,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Bayern München,1667.649775278431,167.64977527843098,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Borussia Dortmund,1624.7064438638743,124.70644386387426,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Borussia Mönchengladbach,1535.4460602972854,35.446060297285385,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Eintracht Frankfurt,1458.9008007980076,-41.099199201992406,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,FC Augsburg,1475.6176284464466,-24.382371553553412,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,FC Ingolstadt 04,1466.2876062640444,-33.71239373595563,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,FC Schalke 04,1520.3153515506372,20.31535155063716,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Hamburger SV,1469.9073286479781,-30.092671352021853,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Hertha BSC,1500.4800425908047,0.48004259080471456,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,RB Leipzig,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,SC Freiburg,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,SV Darmstadt 98,1466.5074711094292,-33.49252889057084,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,VfL Wolfsburg,1482.5131724224943,-17.486827577505665,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2016-17,1,2016-08-26,2017-05-20,104.0,Werder Bremen,1466.7995129877381,-33.200487012261874,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,1. FC Köln,1517.3184302534435,17.318430253443466,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,1. FSV Mainz 05,1454.0906747601948,-45.909325239805185,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,1899 Hoffenheim,1574.3639586308043,74.36395863080429,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Bayer Leverkusen,1500.7690880601863,0.7690880601862773,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Bayern München,1727.4463427131298,227.44634271312975,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Borussia Dortmund,1638.4253789034547,138.42537890345466,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Borussia Mönchengladbach,1514.099244905526,14.099244905525893,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Eintracht Frankfurt,1450.072936068186,-49.92706393181402,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,FC Augsburg,1468.175041380557,-31.824958619442896,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,FC Schalke 04,1503.7315974683925,3.731597468392465,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Hamburger SV,1466.6174639782375,-33.38253602176246,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Hannover 96,1398.4710034817438,-101.52899651825624,2015-16,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Hertha BSC,1486.5285726066545,-13.471427393345493,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,RB Leipzig,1578.361701613282,78.3617016132821,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,SC Freiburg,1506.4220594921364,6.422059492136441,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,VfB Stuttgart,1430.6311027112986,-69.36889728870142,2015-16,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,VfL Wolfsburg,1454.563965994032,-45.43603400596794,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2017-18,2,2017-08-18,2018-05-12,90.0,Werder Bremen,1497.5177448037969,-2.482255196203141,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,1. FC Nürnberg,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,1. FSV Mainz 05,1445.1873849000292,-54.8126150999708,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,1899 Hoffenheim,1576.2515832395268,76.25158323952678,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Bayer Leverkusen,1543.163538178565,43.16353817856498,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Bayern München,1755.5530446432829,255.55304464328287,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Borussia Dortmund,1592.6527424570975,92.65274245709747,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Borussia Mönchengladbach,1504.998087257086,4.998087257085899,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Eintracht Frankfurt,1486.0589589506183,-13.941041049381738,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,FC Augsburg,1465.0366959280075,-34.963304071992525,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,FC Schalke 04,1582.5372877878522,82.53728778785216,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Fortuna Düsseldorf,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Hannover 96,1423.8838431869146,-76.11615681308535,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Hertha BSC,1485.2545480938836,-14.745451906116386,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,RB Leipzig,1556.2740790446308,56.27407904463075,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,SC Freiburg,1463.3548998693893,-36.64510013061067,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,VfB Stuttgart,1515.5164326821694,15.516432682169352,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,VfL Wolfsburg,1431.492809791367,-68.50719020863289,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2018-19,3,2018-08-24,2019-05-18,104.0,Werder Bremen,1504.729367890205,4.729367890204912,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,1. FC Köln,1407.0058362801842,-92.99416371981579,2017-18,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,1. FC Union Berlin,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,1. FSV Mainz 05,1475.6445269225735,-24.355473077426495,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,1899 Hoffenheim,1561.2769381787807,61.27693817878071,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Bayer Leverkusen,1578.9951351828493,78.99513518284925,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Bayern München,1760.9708093779582,260.9708093779582,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Borussia Dortmund,1665.090776981274,165.09077698127408,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Borussia Mönchengladbach,1527.9088682231961,27.908868223196123,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Eintracht Frankfurt,1529.7130653332867,29.71306533328675,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,FC Augsburg,1428.178590055067,-71.82140994493307,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,FC Schalke 04,1486.3186410542612,-13.681358945738793,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Fortuna Düsseldorf,1502.787707279952,2.7877072799519738,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Hertha BSC,1480.9291678518484,-19.070832148151567,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,RB Leipzig,1621.628443286627,121.62844328662709,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,SC Freiburg,1452.2746825649683,-47.725317435031684,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,SC Paderborn 07,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,VfL Wolfsburg,1521.774531648022,21.774531648022048,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Werder Bremen,1557.371401190291,57.37140119029095,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FC Köln,1425.254732042996,-74.74526795700399,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FC Union Berlin,1487.0146276574992,-12.985372342500796,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FSV Mainz 05,1463.5795420206719,-36.42045797932815,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1899 Hoffenheim,1567.883411502252,67.8834115022521,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Arminia Bielefeld,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Bayer Leverkusen,1617.0659152365124,117.06591523651241,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Bayern München,1793.8449232485175,293.8449232485175,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Borussia Dortmund,1677.5925224577604,177.59252245776042,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Borussia Mönchengladbach,1597.8329717237239,97.83297172372386,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Eintracht Frankfurt,1519.972268670876,19.97226867087602,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,FC Augsburg,1437.8419149625156,-62.1580850374844,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,FC Schalke 04,1460.0491377035646,-39.95086229643539,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Hertha BSC,1488.710180197304,-11.289819802696002,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,RB Leipzig,1652.8750947961018,152.87509479610185,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,SC Freiburg,1503.6921985917859,3.692198591785882,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,VfB Stuttgart,1436.0126206919374,-63.9873793080626,2018-19,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,VfL Wolfsburg,1540.1630689435133,40.16306894351328,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Werder Bremen,1469.8090125979506,-30.19098740204936,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FC Köln,1437.978155087184,-62.02184491281605,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FC Union Berlin,1543.7802095647407,43.780209564740744,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FSV Mainz 05,1501.8304764585055,1.8304764585054727,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1899 Hoffenheim,1539.9934058514916,39.993405851491616,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Arminia Bielefeld,1479.6864367898522,-20.313563210147777,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Bayer Leverkusen,1577.9340640291937,77.93406402919368,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Bayern München,1786.4233387435568,286.42333874355677,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Borussia Dortmund,1671.6260609442147,171.62606094421471,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Borussia Mönchengladbach,1564.9802641914243,64.98026419142434,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Eintracht Frankfurt,1593.9290271898485,93.92902718984851,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,FC Augsburg,1430.5582051402428,-69.44179485975724,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Hertha BSC,1471.834253969927,-28.165746030073024,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,RB Leipzig,1648.9455239224208,148.94552392242076,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,SC Freiburg,1511.2813468632883,11.281346863288263,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,SpVgg Greuther Fürth 1903,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,VfB Stuttgart,1484.7629524013364,-15.237047598663594,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,VfL Bochum 1848,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,VfL Wolfsburg,1599.0488151273448,99.04881512734482,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FC Köln,1528.6296253193048,28.62962531930475,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FC Union Berlin,1597.9521210015048,97.95212100150479,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FSV Mainz 05,1520.3879548108491,20.387954810849124,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1899 Hoffenheim,1523.0902891723467,23.09028917234673,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Bayer Leverkusen,1635.4867452035307,135.48674520353075,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Bayern München,1771.71174310958,271.7117431095801,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Borussia Dortmund,1677.1923798871637,177.19237988716372,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Borussia Mönchengladbach,1554.2045371903416,54.204537190341625,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Eintracht Frankfurt,1544.2608147405808,44.26081474058083,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,FC Augsburg,1464.1146015763647,-35.88539842363525,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,FC Schalke 04,1364.3056670345322,-135.69433296546777,2020-21,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Hertha BSC,1445.4983304791458,-54.50166952085419,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,RB Leipzig,1638.8328796247765,138.83287962477652,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,SC Freiburg,1567.0728201056925,67.07282010569247,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfB Stuttgart,1474.4011594688131,-25.598840531186852,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfL Bochum 1848,1504.215181389693,4.2151813896930435,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfL Wolfsburg,1542.1932716971962,42.193271697196224,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Werder Bremen,1430.2959397363784,-69.70406026362161,2020-21,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Heidenheim 1846,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Köln,1523.3165742584893,23.316574258489254,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Union Berlin,1619.5554458861998,119.55544588619978,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FSV Mainz 05,1529.099980426735,29.0999804267351,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1899 Hoffenheim,1484.3211256127981,-15.678874387201859,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Bayer Leverkusen,1599.417007968056,99.41700796805594,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Bayern München,1745.4556508581527,245.4556508581527,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Borussia Dortmund,1701.9714126886574,201.97141268865744,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Borussia Mönchengladbach,1531.0464935048533,31.046493504853288,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Eintracht Frankfurt,1555.6435278006948,55.643527800694756,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,FC Augsburg,1447.2527899184172,-52.74721008158281,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,RB Leipzig,1670.589971727324,170.58997172732393,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,SC Freiburg,1596.6839178336006,96.68391783360062,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,SV Darmstadt 98,1394.6229624202754,-105.37703757972463,2016-17,7.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfB Stuttgart,1469.3792977913092,-30.620702208690773,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfL Bochum 1848,1481.3950950268747,-18.604904973125258,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfL Wolfsburg,1553.5250794889398,53.52507948893981,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Werder Bremen,1432.7727928337806,-67.22720716621939,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FC Heidenheim 1846,1522.1077421463922,22.107742146392184,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FC Union Berlin,1510.4851997510425,10.4851997510425,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FSV Mainz 05,1519.7015509773105,19.70155097731049,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1899 Hoffenheim,1516.8963590147048,16.896359014704785,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Bayer Leverkusen,1755.3341734938704,255.33417349387037,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Bayern München,1714.5941589572801,214.59415895728011,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Borussia Dortmund,1681.1103005960167,181.1103005960167,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Borussia Mönchengladbach,1489.2501379174766,-10.74986208252335,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Eintracht Frankfurt,1561.324405094888,61.32440509488811,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,FC Augsburg,1470.0185833434552,-29.981416656544752,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,FC St. Pauli 1910,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Holstein Kiel,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,RB Leipzig,1674.351004788831,174.351004788831,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,SC Freiburg,1532.1529254204388,32.152925420438805,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfB Stuttgart,1628.7785389524863,128.77853895248631,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfL Bochum 1848,1460.7166694360167,-39.28333056398333,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfL Wolfsburg,1497.6413507408806,-2.3586492591193746,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Werder Bremen,1494.0659190114873,-5.934080988512733,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2015-16,0,2015-08-08,2016-05-17,,AFC Bournemouth,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Arsenal,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Aston Villa,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Chelsea,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Crystal Palace,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Everton,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Leicester City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Liverpool,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Manchester City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Manchester United,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Newcastle United,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Norwich City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Southampton,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Stoke City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Sunderland AFC,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Swansea City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Tottenham Hotspur,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,Watford,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,West Bromwich Albion,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2015-16,0,2015-08-08,2016-05-17,,West Ham United,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,AFC Bournemouth,1454.735747692802,-45.26425230719792,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Arsenal,1575.5690922766996,75.56909227669962,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Burnley,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Chelsea,1513.228117005364,13.228117005364084,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Crystal Palace,1443.6309369407375,-56.369063059262544,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Everton,1477.1609277980626,-22.83907220193737,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Hull City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Leicester City,1627.6401037675687,127.64010376756869,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Liverpool,1538.6366644353634,38.6366644353634,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Manchester City,1548.5574311420712,48.55743114207121,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Manchester United,1554.9925610103576,54.992561010357576,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Middlesbrough FC,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Southampton,1561.2476353202958,61.247635320295785,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Stoke City,1489.6785158872794,-10.321484112720555,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Sunderland AFC,1471.1948016720169,-28.805198327983135,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Swansea City,1495.3829795133138,-4.617020486686215,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Tottenham Hotspur,1576.379427127258,76.37942712725794,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,Watford,1454.5684153130544,-45.4315846869456,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,West Bromwich Albion,1464.409137051111,-35.590862948889026,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2016-17,1,2016-08-13,2017-05-21,88.0,West Ham United,1550.2166606827773,50.216660682777274,2015-16,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,AFC Bournemouth,1476.6329818056959,-23.367018194304137,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Arsenal,1622.3398090811966,122.33980908119656,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Brighton & Hove Albion,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Burnley,1450.051380965175,-49.948619034825015,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Chelsea,1675.9535188718921,175.95351887189213,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Crystal Palace,1443.7034263359021,-56.29657366409788,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Everton,1535.6668034388754,35.66680343887538,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Huddersfield Town,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Leicester City,1522.9329438135708,22.932943813570773,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Liverpool,1617.6545761485897,117.65457614858974,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Manchester City,1634.2089056434218,134.20890564342176,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Manchester United,1609.1478797472664,109.14787974726642,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Newcastle United,1447.8211347623715,-52.17886523762854,2015-16,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Southampton,1502.0702836557828,2.0702836557827595,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Stoke City,1474.0573632148125,-25.94263678518746,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Swansea City,1468.1943728518204,-31.80562714817961,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Tottenham Hotspur,1681.770279909434,181.77027990943407,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,Watford,1426.4794262304715,-73.52057376952848,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,West Bromwich Albion,1451.9173205013471,-48.08267949865285,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2017-18,2,2017-08-11,2018-05-13,82.0,West Ham United,1500.3690065030532,0.36900650305324234,2016-17,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,AFC Bournemouth,1486.933386528473,-13.066613471527035,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Arsenal,1591.6436834536348,91.64368345363482,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Brighton & Hove Albion,1475.9961970338338,-24.003802966166177,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Burnley,1498.266014427164,-1.7339855728359908,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Cardiff City,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Chelsea,1642.1651934325425,142.16519343254254,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Crystal Palace,1486.3688217040283,-13.631178295971722,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Everton,1517.9943241948633,17.99432419486334,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Fulham,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Huddersfield Town,1449.2448309378867,-50.75516906211328,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Leicester City,1496.3024663685019,-3.6975336314981178,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Liverpool,1657.0190481526088,157.01904815260878,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Manchester City,1755.809722961751,255.80972296175105,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Manchester United,1667.6498086495872,167.64980864958716,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Newcastle United,1469.30094128468,-30.699058715320007,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Southampton,1464.1450308689548,-35.85496913104521,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Tottenham Hotspur,1689.4652361375613,189.4652361375613,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Watford,1428.5440789367335,-71.45592106326649,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,West Ham United,1488.8557652179682,-11.144234782031845,2017-18,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2018-19,3,2018-08-10,2019-05-12,89.0,Wolverhampton Wanderers,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,AFC Bournemouth,1471.6683588008514,-28.331641199148635,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Arsenal,1614.7046960671478,114.70469606714778,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Aston Villa,1344.545814039633,-155.4541859603671,2015-16,4.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Brighton & Hove Albion,1432.5896981381723,-67.41030186182775,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Burnley,1477.1853572175528,-22.81464278244721,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Chelsea,1648.1677569919595,148.16775699195955,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Crystal Palace,1519.7621730540325,19.762173054032473,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Everton,1545.786104598748,45.7861045987479,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Leicester City,1516.1632334407416,16.16323344074158,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Liverpool,1771.147427399631,271.14742739963094,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Manchester City,1812.6802239898368,312.6802239898368,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Manchester United,1632.2947137564609,132.29471375646085,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Newcastle United,1496.96846137523,-3.0315386247700644,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Norwich City,1410.4038965618622,-89.59610343813779,2015-16,4.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Sheffield United,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Southampton,1466.262888117467,-33.7371118825331,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Tottenham Hotspur,1634.4703877861425,134.4703877861425,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Watford,1473.8278139267281,-26.17218607327186,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,West Ham United,1519.6420320786785,19.64203207867854,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2019-20,4,2019-08-09,2020-07-26,89.0,Wolverhampton Wanderers,1546.9606096781517,46.96060967815174,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Arsenal,1595.38437648224,95.38437648223999,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Aston Villa,1397.29223194524,-102.70776805475998,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Brighton & Hove Albion,1469.1449123487255,-30.855087651274516,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Burnley,1532.7892429600145,32.78924296001446,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Chelsea,1627.752126408551,127.75212640855102,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Crystal Palace,1481.8901191894586,-18.109880810541426,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Everton,1532.0302295699487,32.03022956994869,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Fulham,1407.5097586983227,-92.49024130167732,2018-19,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Leeds United,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Leicester City,1545.9557754414827,45.95577544148273,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Liverpool,1815.0396642185653,315.03966421856535,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Manchester City,1764.0408238608668,264.0408238608668,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Manchester United,1649.3865232754063,149.38652327540626,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Newcastle United,1487.2258231252338,-12.774176874766226,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Sheffield United,1533.0387922382572,33.0387922382572,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Southampton,1522.244782035511,22.24478203551098,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Tottenham Hotspur,1611.10958312855,111.10958312854996,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,West Bromwich Albion,1423.185265060266,-76.81473493973408,2017-18,3.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,West Ham United,1479.6618556088085,-20.338144391191463,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2020-21,5,2020-09-12,2021-05-23,48.0,Wolverhampton Wanderers,1582.2285234327342,82.22852343273416,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Arsenal,1610.8581121693117,110.85811216931165,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Aston Villa,1498.069897565418,-1.9301024345820679,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Brentford,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Brighton & Hove Albion,1487.2693064084974,-12.730693591502586,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Burnley,1479.713281059106,-20.286718940893934,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Chelsea,1641.98322594583,141.9832259458301,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Crystal Palace,1478.0285309073288,-21.971469092671214,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Everton,1555.4257627270274,55.425762727027404,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Leeds United,1564.519722106205,64.51972210620511,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Leicester City,1586.8271158306025,86.82711583060245,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Liverpool,1725.1355376176878,225.13553761768776,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Manchester City,1768.8868119148553,268.88681191485534,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Manchester United,1679.8784240820648,179.87842408206484,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Newcastle United,1502.4906603318257,2.4906603318256657,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Norwich City,1338.4744548876213,-161.52554511237872,2019-20,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Southampton,1477.2242258835063,-22.77577411649372,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Tottenham Hotspur,1599.193815039178,99.19381503917793,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Watford,1442.1664792109045,-57.83352078909547,2019-20,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,West Ham United,1573.6622799871384,73.66227998713839,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2021-22,6,2021-08-13,2022-05-22,82.0,Wolverhampton Wanderers,1517.6405215140146,17.64052151401461,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,AFC Bournemouth,1428.3753276509074,-71.62467234909263,2019-20,3.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Arsenal,1630.6559552667495,130.65595526674952,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Aston Villa,1496.7375424103543,-3.2624575896456918,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Brentford,1503.6767412254972,3.676741225497153,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Brighton & Hove Albion,1537.5899044102139,37.589904410213876,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Chelsea,1663.8767051929221,163.87670519292215,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Crystal Palace,1522.357546425641,22.357546425640976,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Everton,1491.3458156220813,-8.654184377918682,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Fulham,1398.738423101726,-101.26157689827392,2020-21,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Leeds United,1502.6283302910524,2.628330291052407,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Leicester City,1564.4646376358169,64.46463763581687,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Liverpool,1795.7947480839396,295.79474808393957,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Manchester City,1808.952055101498,308.952055101498,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Manchester United,1611.0504703565596,111.05047035655957,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Newcastle United,1549.3988417593177,49.39884175931775,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Nottingham Forest,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Southampton,1467.7982721215471,-32.20172787845286,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Tottenham Hotspur,1646.945185837576,146.945185837576,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,West Ham United,1559.0850694990368,59.08506949903676,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2022-23,7,2022-08-05,2023-05-28,75.0,Wolverhampton Wanderers,1515.1996248948833,15.1996248948833,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,AFC Bournemouth,1444.3020119159885,-55.69798808401151,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Arsenal,1696.459467124917,196.45946712491696,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Aston Villa,1587.903736553324,87.90373655332405,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Brentford,1586.4774199215253,86.47741992152532,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Brighton & Hove Albion,1586.3294257111686,86.3294257111686,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Burnley,1464.7387549841662,-35.261245015833765,2021-22,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Chelsea,1549.784158971103,49.7841589711029,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Crystal Palace,1521.5981934942208,21.598193494220823,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Everton,1480.2240288531684,-19.77597114683158,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Fulham,1488.882117737012,-11.117882262987905,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Liverpool,1719.5660461402467,219.56604614024673,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Luton Town,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Manchester City,1809.8760949337384,309.8760949337384,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Manchester United,1666.3000596737945,166.30005967379452,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Newcastle United,1639.0176205664918,139.01762056649181,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Nottingham Forest,1487.3410488215711,-12.658951178428879,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Sheffield United,1415.373982372831,-84.62601762716895,2020-21,3.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Tottenham Hotspur,1602.238410247506,102.23841024750595,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,West Ham United,1510.0762774204964,10.076277420496353,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2023-24,8,2023-08-11,2024-05-19,75.0,Wolverhampton Wanderers,1499.105097613128,-0.8949023868719905,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,AFC Bournemouth,1500.5038694822235,0.5038694822235357,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Arsenal,1769.1203684668296,269.12036846682963,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Aston Villa,1623.2724481321243,123.27244813212428,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Brentford,1514.0173085102344,14.017308510234443,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Brighton & Hove Albion,1543.4766004027247,43.47660040272467,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Chelsea,1621.2342550796561,121.23425507965612,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Crystal Palace,1551.9633987133634,51.963398713363404,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Everton,1521.4339967996855,21.433996799685474,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Fulham,1512.7696847874233,12.76968478742333,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Ipswich Town,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Leicester City,1481.8059101696128,-18.194089830387156,2022-23,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Liverpool,1741.935534466002,241.93553446600208,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Manchester City,1834.609248089004,334.60924808900404,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Manchester United,1627.417673146306,127.41767314630602,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Newcastle United,1615.010299297718,115.01029929771789,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Nottingham Forest,1466.062574902704,-33.937425097296,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Southampton,1398.4786271620435,-101.5213728379565,2022-23,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Tottenham Hotspur,1613.283694899135,113.28369489913507,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,West Ham United,1532.9602403563858,32.96024035638584,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+epl,2024-25,9,2024-08-16,2025-05-25,89.0,Wolverhampton Wanderers,1496.6909793891293,-3.3090206108706752,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay

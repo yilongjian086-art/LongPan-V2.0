@@ -69,6 +69,24 @@ class SourceSnapshotIngestTests(unittest.TestCase):
             )
         self.assertFalse(self.archive.exists())
 
+    def test_retrieval_timestamp_must_include_timezone(self):
+        with self.assertRaisesRegex(ValueError, "timezone offset"):
+            archive_snapshot(
+                self.source, self.archive, snapshot_id="epl-naive-time",
+                league="epl", season="2026-27", cutoff="2026-12-20",
+                source_name="provider", retrieved_at_utc="2026-12-20T12:00:00",
+            )
+        self.assertFalse(self.archive.exists())
+
+    def test_cutoff_must_use_canonical_iso_date(self):
+        with self.assertRaisesRegex(ValueError, "canonical YYYY-MM-DD"):
+            archive_snapshot(
+                self.source, self.archive, snapshot_id="epl-noncanonical-date",
+                league="epl", season="2026-27", cutoff="2026-1-2",
+                source_name="provider",
+            )
+        self.assertFalse(self.archive.exists())
+
     def test_manifest_duplicate_ids_are_rejected(self):
         self.archive_one()
         manifest = self.archive / "snapshot_manifest.jsonl"

@@ -61,21 +61,6 @@ def ingest_open_matchday(
 
     canonical_output.parent.mkdir(parents=True, exist_ok=True)
     audit_output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", newline="", dir=canonical_output.parent,
-        prefix=".canonical-staging-", delete=False,
-    ) as handle:
-        staged_csv = Path(handle.name)
-        writer = csv.DictWriter(handle, fieldnames=CANONICAL_COLUMNS, extrasaction="raise")
-        writer.writeheader()
-        writer.writerows(rows)
-    try:
-        if canonical_output.exists():
-            raise FileExistsError(canonical_output)
-        os.replace(staged_csv, canonical_output)
-    finally:
-        staged_csv.unlink(missing_ok=True)
-
     audit_payload = {
         **audit.__dict__,
         "archive_record": archive_record,
@@ -83,19 +68,44 @@ def ingest_open_matchday(
         "canonical_rows": len(rows),
         "canonical_output": canonical_output.name,
     }
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=audit_output.parent,
-        prefix=".audit-staging-", delete=False,
-    ) as handle:
-        staged_audit = Path(handle.name)
-        json.dump(audit_payload, handle, ensure_ascii=False, sort_keys=True, indent=2)
-        handle.write("\n")
+
+    # Stage both outputs before publishing either one. If the second rename
+    # fails, roll back the first so consumers never see a canonical-only run.
+    staged_csv = None
+    staged_audit = None
+    published_canonical = False
     try:
-        if audit_output.exists():
-            raise FileExistsError(audit_output)
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=canonical_output.parent,
+            prefix=".canonical-staging-", delete=False,
+        ) as handle:
+            staged_csv = Path(handle.name)
+            writer = csv.DictWriter(handle, fieldnames=CANONICAL_COLUMNS, extrasaction="raise")
+            writer.writeheader()
+            writer.writerows(rows)
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=audit_output.parent,
+            prefix=".audit-staging-", delete=False,
+        ) as handle:
+            staged_audit = Path(handle.name)
+            json.dump(audit_payload, handle, ensure_ascii=False, sort_keys=True, indent=2)
+            handle.write("\\n")
+
+        if canonical_output.exists() or audit_output.exists():
+            raise FileExistsError("Canonical output or audit appeared during staging; refusing publish.")
+        os.replace(staged_csv, canonical_output)
+        published_canonical = True
         os.replace(staged_audit, audit_output)
+    except Exception:
+        if published_canonical:
+            canonical_output.unlink(missing_ok=True)
+        raise
     finally:
-        staged_audit.unlink(missing_ok=True)
+        if staged_csv is not None:
+            staged_csv.unlink(missing_ok=True)
+        if staged_audit is not None:
+            staged_audit.unlink(missing_ok=True)
     return audit_payload
 
 

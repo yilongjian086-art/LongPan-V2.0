@@ -91,7 +91,7 @@ bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,VfL Wolfsburg,1521.774531648022,
 bundesliga,2019-20,4,2019-08-16,2020-06-27,90.0,Werder Bremen,1557.371401190291,57.37140119029095,2018-19,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FC Köln,1425.254732042996,-74.74526795700399,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FC Union Berlin,1487.0146276574992,-12.985372342500796,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FSV Mainz 05,1463.5795420206719,-36.42045797932815,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1. FSV Mainz 05,1463.5795420206716,-36.420457979328376,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,1899 Hoffenheim,1567.883411502252,67.8834115022521,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Arminia Bielefeld,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Bayer Leverkusen,1617.0659152365124,117.06591523651241,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -106,10 +106,10 @@ bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,RB Leipzig,1652.8750947961018,15
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,SC Freiburg,1503.6921985917859,3.692198591785882,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,VfB Stuttgart,1436.0126206919374,-63.9873793080626,2018-19,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
 bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,VfL Wolfsburg,1540.1630689435133,40.16306894351328,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Werder Bremen,1469.8090125979506,-30.19098740204936,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2020-21,5,2020-09-18,2021-05-22,83.0,Werder Bremen,1469.8090125979509,-30.19098740204913,2019-20,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FC Köln,1437.978155087184,-62.02184491281605,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FC Union Berlin,1543.7802095647407,43.780209564740744,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FSV Mainz 05,1501.8304764585055,1.8304764585054727,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1. FSV Mainz 05,1501.8304764585052,1.8304764585052453,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,1899 Hoffenheim,1539.9934058514916,39.993405851491616,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Arminia Bielefeld,1479.6864367898522,-20.313563210147777,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,Bayer Leverkusen,1577.9340640291937,77.93406402919368,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -127,9 +127,9 @@ bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,VfL Bochum 1848,1500.0,0.0,,,new
 bundesliga,2021-22,6,2021-08-13,2022-05-14,83.0,VfL Wolfsburg,1599.0488151273448,99.04881512734482,2020-21,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FC Köln,1528.6296253193048,28.62962531930475,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FC Union Berlin,1597.9521210015048,97.95212100150479,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FSV Mainz 05,1520.3879548108491,20.387954810849124,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1. FSV Mainz 05,1520.387954810849,20.387954810848896,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,1899 Hoffenheim,1523.0902891723467,23.09028917234673,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Bayer Leverkusen,1635.4867452035307,135.48674520353075,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Bayer Leverkusen,1635.4867452035305,135.48674520353052,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Bayern München,1771.71174310958,271.7117431095801,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Borussia Dortmund,1677.1923798871637,177.19237988716372,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Borussia Mönchengladbach,1554.2045371903416,54.204537190341625,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -142,13 +142,13 @@ bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,SC Freiburg,1567.0728201056925,6
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfB Stuttgart,1474.4011594688131,-25.598840531186852,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfL Bochum 1848,1504.215181389693,4.2151813896930435,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,VfL Wolfsburg,1542.1932716971962,42.193271697196224,2021-22,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Werder Bremen,1430.2959397363784,-69.70406026362161,2020-21,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
+bundesliga,2022-23,7,2022-08-05,2023-05-27,83.0,Werder Bremen,1430.2959397363786,-69.70406026362139,2020-21,2.0,returning_after_gap,False,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Heidenheim 1846,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Köln,1523.3165742584893,23.316574258489254,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Union Berlin,1619.5554458861998,119.55544588619978,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FC Union Berlin,1619.5554458861995,119.55544588619955,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1. FSV Mainz 05,1529.099980426735,29.0999804267351,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,1899 Hoffenheim,1484.3211256127981,-15.678874387201859,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Bayer Leverkusen,1599.417007968056,99.41700796805594,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Bayer Leverkusen,1599.4170079680557,99.41700796805571,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Bayern München,1745.4556508581527,245.4556508581527,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Borussia Dortmund,1701.9714126886574,201.97141268865744,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Borussia Mönchengladbach,1531.0464935048533,31.046493504853288,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -157,7 +157,7 @@ bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,FC Augsburg,1447.2527899184172,-
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,RB Leipzig,1670.589971727324,170.58997172732393,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,SC Freiburg,1596.6839178336006,96.68391783360062,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,SV Darmstadt 98,1394.6229624202754,-105.37703757972463,2016-17,7.0,returning_after_gap,False,carry_forward_without_offseason_decay
-bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfB Stuttgart,1469.3792977913092,-30.620702208690773,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfB Stuttgart,1469.3792977913095,-30.620702208690545,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfL Bochum 1848,1481.3950950268747,-18.604904973125258,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,VfL Wolfsburg,1553.5250794889398,53.52507948893981,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2023-24,8,2023-08-18,2024-05-18,83.0,Werder Bremen,1432.7727928337806,-67.22720716621939,2022-23,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -165,7 +165,7 @@ bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FC Heidenheim 1846,1522.10774
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FC Union Berlin,1510.4851997510425,10.4851997510425,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1. FSV Mainz 05,1519.7015509773105,19.70155097731049,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,1899 Hoffenheim,1516.8963590147048,16.896359014704785,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Bayer Leverkusen,1755.3341734938704,255.33417349387037,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Bayer Leverkusen,1755.3341734938701,255.33417349387014,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Bayern München,1714.5941589572801,214.59415895728011,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Borussia Dortmund,1681.1103005960167,181.1103005960167,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Borussia Mönchengladbach,1489.2501379174766,-10.74986208252335,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
@@ -175,7 +175,7 @@ bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,FC St. Pauli 1910,1500.0,0.0,,,n
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Holstein Kiel,1500.0,0.0,,,new_to_dataset,False,initialize_at_1500
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,RB Leipzig,1674.351004788831,174.351004788831,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,SC Freiburg,1532.1529254204388,32.152925420438805,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
-bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfB Stuttgart,1628.7785389524863,128.77853895248631,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
+bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfB Stuttgart,1628.7785389524865,128.77853895248654,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfL Bochum 1848,1460.7166694360167,-39.28333056398333,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,VfL Wolfsburg,1497.6413507408806,-2.3586492591193746,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay
 bundesliga,2024-25,9,2024-08-23,2025-05-17,97.0,Werder Bremen,1494.0659190114873,-5.934080988512733,2023-24,1.0,continuous,True,carry_forward_without_offseason_decay

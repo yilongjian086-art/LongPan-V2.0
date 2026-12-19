@@ -1,0 +1,86 @@
+name: V1.8 manual source ingestion
+
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: League to ingest
+        required: true
+        type: choice
+        options:
+          - both
+          - epl
+          - bundesliga
+        default: both
+      season:
+        description: Season label
+        required: true
+        type: string
+        default: "2026-27"
+      cutoff:
+        description: Inclusive data cutoff (YYYY-MM-DD)
+        required: true
+        type: string
+        default: "2026-12-19"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: longpan-v18-ingestion-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate cutoff
+        run: |
+          python - <<'PY'
+          from datetime import date
+          import os
+          cutoff = os.environ["CUTOFF"]
+          date.fromisoformat(cutoff)
+          PY
+        env:
+          CUTOFF: ${{ inputs.cutoff }}
+      - name: Ingest pinned source snapshots
+        working-directory: baseline/multileague_validation_v1
+        env:
+          LEAGUE: ${{ inputs.league }}
+          SEASON: ${{ inputs.season }}
+          CUTOFF: ${{ inputs.cutoff }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/canonical data/source_archive
+          leagues=()
+          if [ "$LEAGUE" = "both" ]; then
+            leagues=(epl bundesliga)
+          else
+            leagues=("$LEAGUE")
+          fi
+          for league in "${leagues[@]}"; do
+            snapshot_id="${league}-${SEASON}-${CUTOFF}-run${RUN_ID}"
+            python ingest_open_matchday_v18.py \
+              --league "$league" \
+              --season "$SEASON" \
+              --cutoff "$CUTOFF" \
+              --snapshot-id "$snapshot_id" \
+              --archive-root data/source_archive \
+              --canonical-output "data/canonical/${league}_${SEASON}_${CUTOFF}_run${RUN_ID}.csv"
+          done
+      - name: Upload immutable snapshots and audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longpan-v18-source-ingestion-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            baseline/multileague_validation_v1/data/source_archive/
+            baseline/multileague_validation_v1/data/canonical/

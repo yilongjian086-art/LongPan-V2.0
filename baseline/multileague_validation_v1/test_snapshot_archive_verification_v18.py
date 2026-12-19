@@ -50,6 +50,11 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unmanifested snapshot file"):
             verify_archive(self.archive)
 
+    def test_empty_orphan_snapshot_directory_is_rejected(self):
+        (self.archive / "snapshots" / "orphan-empty").mkdir()
+        with self.assertRaisesRegex(ValueError, "Unmanifested snapshot directory"):
+            verify_archive(self.archive)
+
     def test_manifest_path_must_match_snapshot_id(self):
         row = json.loads(self.manifest.read_text(encoding="utf-8"))
         row["relative_path"] = "snapshots/other-id/source.csv"

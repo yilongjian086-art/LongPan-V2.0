@@ -10,6 +10,7 @@ from pathlib import Path
 
 from match_schema_v18 import CANONICAL_COLUMNS, OPEN_MATCHDAY_REQUIRED, normalize_open_matchday_results
 from provider_adapter_v18 import GitHubRawCommitAdapter, archive_payload
+from source_snapshot_ingest_v18 import verify_archive
 
 SOURCE_OWNER = "oladeeayo"
 SOURCE_REPOSITORY = "open-matchday"
@@ -56,6 +57,7 @@ def ingest_open_matchday(
         season=season, cutoff=cutoff, format="csv",
         required_columns=tuple(sorted(OPEN_MATCHDAY_REQUIRED)),
     )
+    archive_integrity = verify_archive(Path(archive_root))
 
     canonical_output.parent.mkdir(parents=True, exist_ok=True)
     audit_output.parent.mkdir(parents=True, exist_ok=True)
@@ -77,6 +79,7 @@ def ingest_open_matchday(
     audit_payload = {
         **audit.__dict__,
         "archive_record": archive_record,
+        "archive_integrity": archive_integrity,
         "canonical_rows": len(rows),
         "canonical_output": canonical_output.name,
     }

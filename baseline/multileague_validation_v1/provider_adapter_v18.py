@@ -144,11 +144,10 @@ def validate_payload(payload: ProviderPayload, *, format: str,
         raise ValueError("format must be 'csv' or 'json'.")
 
 
-def fetch_validate_archive(adapter: ProviderAdapter, archive_root: Path, *,
-                           snapshot_id: str, league: str, season: str, cutoff: str,
-                           format: str, required_columns: tuple[str, ...] = ()) -> dict:
-    """Fetch, validate, then archive raw bytes; invalid data never enters the ledger."""
-    payload = adapter.fetch()
+def archive_payload(payload: ProviderPayload, archive_root: Path, *,
+                    snapshot_id: str, league: str, season: str, cutoff: str,
+                    format: str, required_columns: tuple[str, ...] = ()) -> dict:
+    """Validate and archive an already-fetched payload without fetching twice."""
     validate_payload(payload, format=format, required_columns=required_columns)
     archive_root = Path(archive_root)
     archive_root.mkdir(parents=True, exist_ok=True)
@@ -170,3 +169,13 @@ def fetch_validate_archive(adapter: ProviderAdapter, archive_root: Path, *,
     if record["source_sha256"] != payload.sha256:
         raise IOError("Archived provider snapshot hash differs from fetched payload.")
     return record
+
+
+def fetch_validate_archive(adapter: ProviderAdapter, archive_root: Path, *,
+                           snapshot_id: str, league: str, season: str, cutoff: str,
+                           format: str, required_columns: tuple[str, ...] = ()) -> dict:
+    """Fetch, validate, then archive raw bytes; invalid data never enters the ledger."""
+    return archive_payload(
+        adapter.fetch(), archive_root, snapshot_id=snapshot_id, league=league,
+        season=season, cutoff=cutoff, format=format, required_columns=required_columns,
+    )

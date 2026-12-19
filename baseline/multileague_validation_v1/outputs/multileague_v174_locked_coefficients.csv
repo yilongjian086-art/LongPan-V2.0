@@ -1,5 +1,5 @@
 policy,league,training_matches,training_first_season,training_last_season,elo_beta,base_decay,absence_extra_decay,alpha
-policy_a_carry_forward,bundesliga,3060,2015-16,2024-25,0.2546564282423885,0.0,0.0,0.08
-policy_a_carry_forward,epl,3800,2015-16,2024-25,0.48122196922826976,0.0,0.0,0.08
-policy_b_season_regression_10,bundesliga,3060,2015-16,2024-25,0.2784146424495897,0.1,0.0,0.08
-policy_b_season_regression_10,epl,3800,2015-16,2024-25,0.5369316887713791,0.1,0.0,0.08
+policy_a_carry_forward,bundesliga,3060,2015-16,2024-25,0.2546551120157801,0.0,0.0,0.08
+policy_a_carry_forward,epl,3800,2015-16,2024-25,0.4812250718222877,0.0,0.0,0.08
+policy_b_season_regression_10,bundesliga,3060,2015-16,2024-25,0.278405233678986,0.1,0.0,0.08
+policy_b_season_regression_10,epl,3800,2015-16,2024-25,0.536932270625951,0.1,0.0,0.08

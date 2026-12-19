@@ -1,11 +1,11 @@
 league,metric,delta_c_minus_b,ci95_low,ci95_high,direction,interpretation,season_clusters,bootstrap_replicates
-bundesliga,wdl_log_loss,-4.966194032185456e-05,-0.00013125859177649208,5.2536029472592186e-05,loss,positive means policy B has lower loss,7,20000
-bundesliga,wdl_brier,-4.235357426602653e-05,-9.774159199950536e-05,2.2810015165448355e-05,loss,positive means policy B has lower loss,7,20000
-bundesliga,score_log_loss,-5.575061097161184e-05,-0.0002103897720305043,0.0001437169029362576,loss,positive means policy B has lower loss,7,20000
-bundesliga,score_brier,-3.707447881188105e-06,-1.2154204437612012e-05,7.629123839622157e-06,loss,positive means policy B has lower loss,7,20000
+bundesliga,wdl_log_loss,-4.9796079188313414e-05,-0.0001310236175305108,5.227837408029922e-05,loss,positive means policy B has lower loss,7,20000
+bundesliga,wdl_brier,-4.2441255877553476e-05,-9.750735992021729e-05,2.2573191946761995e-05,loss,positive means policy B has lower loss,7,20000
+bundesliga,score_log_loss,-5.5958402104610326e-05,-0.00021034135512389338,0.0001425946778460688,loss,positive means policy B has lower loss,7,20000
+bundesliga,score_brier,-3.7324919045987414e-06,-1.2137836984901387e-05,7.447955375899136e-06,loss,positive means policy B has lower loss,7,20000
 bundesliga,top_scoreline_accuracy,0.0,0.0,0.0,accuracy,positive means policy C has higher accuracy,7,20000
-epl,wdl_log_loss,0.00011866191938040124,-7.269752475691504e-05,0.0003100523513618495,loss,positive means policy B has lower loss,7,20000
-epl,wdl_brier,8.30449481545711e-05,-3.7951901670092116e-05,0.00020943933416628369,loss,positive means policy B has lower loss,7,20000
-epl,score_log_loss,7.907094466494005e-05,-0.00031192199983351036,0.0004388030673266715,loss,positive means policy B has lower loss,7,20000
-epl,score_brier,4.51442938100209e-06,-1.5597443918626196e-05,2.1363774409057156e-05,loss,positive means policy B has lower loss,7,20000
+epl,wdl_log_loss,0.000118888617889842,-7.235027541322278e-05,0.0003101275111929068,loss,positive means policy B has lower loss,7,20000
+epl,wdl_brier,8.3149077486839e-05,-3.790684361531278e-05,0.00020928721592665994,loss,positive means policy B has lower loss,7,20000
+epl,score_log_loss,7.948494228537939e-05,-0.00031095655873285874,0.00043942318439129025,loss,positive means policy B has lower loss,7,20000
+epl,score_brier,4.5650241298211824e-06,-1.554543555440776e-05,2.1451466991665287e-05,loss,positive means policy B has lower loss,7,20000
 epl,top_scoreline_accuracy,-0.0003759398496240613,-0.001127819548872184,0.0,accuracy,positive means policy C has higher accuracy,7,20000

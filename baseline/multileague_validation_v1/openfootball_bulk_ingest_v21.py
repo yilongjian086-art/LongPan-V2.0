@@ -53,6 +53,9 @@ def _atomic_write(path: Path, content: bytes) -> None:
   handle.write(content); handle.flush()
  temp.replace(path)
 
+def _canonical_json_bytes(payload: dict[str, Any]) -> bytes:
+ return (json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode("utf-8")
+
 def _download(url: str) -> bytes:
  request=urllib.request.Request(url,headers={"User-Agent":"LongPan-V2.1-data-audit/1.0"})
  with urllib.request.urlopen(request,timeout=45) as response:
@@ -80,7 +83,7 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
    if item["format"]=="json": parsed=parse_football_json(raw,**common)
    else: parsed=parse_football_txt(raw.decode("utf-8"),**common)
    parsed["raw_source_sha256"]=raw_sha; parsed["source_url"]=url
-   canonical=(json.dumps(parsed,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode("utf-8")
+   canonical=_canonical_json_bytes(parsed)
    _atomic_write(output/canonical_path,canonical)
    fixtures=parsed["fixtures"]
    unresolved=sum(1 for row in fixtures if row.get("full_time_score") is None and row.get("regulation_score") is None and row.get("extra_time_score") is None and row.get("penalties_score") is None)

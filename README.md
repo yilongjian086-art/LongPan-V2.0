@@ -175,3 +175,14 @@ V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo �
 - [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50429003778)
 
 下一步：先审计 Elo 跨赛季评级延续和升班球队初始评级机制，只做训练数据诊断，不立即调参。当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。
+
+
+## V1.7.2：Elo 跨赛季评级与球队进入机制审计（进行中）
+
+继续沿着 V1.7.1 的诊断结论，审计现有 Elo 评级在赛季边界的处理方式。当前实现跨赛季延续球队评级，不做休赛期回归；首次进入该联赛历史数据集的球队从 1500 开始。本阶段只建立季前评级账本，量化连续参赛、缺席后回归和新进入数据集球队的评级分布，不修改模型参数。
+
+- [V1.7.2 赛季边界审计程序](baseline/multileague_validation_v1/audit_elo_season_boundaries_v172.py)
+- [V1.7.2 赛季边界审计测试](baseline/multileague_validation_v1/test_elo_season_boundaries_v172.py)
+- [V1.7.2 实验协议](baseline/multileague_validation_v1/PLAN.md)
+
+当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。

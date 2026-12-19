@@ -28,7 +28,7 @@ The reproducible SHA-256 values are computed from the archived bytes by the V1.7
 - EPL: 150 completed matches, Matchdays 1-15 each contain exactly 10 matches; all have valid FT scores. Twenty distinct teams are present. Last result date: 2026-12-14.
 - Bundesliga: 117 primary results, Matchdays 1-13 each contain exactly 9 matches, plus one Matchday 14 fixture on 2026-12-18. The supplement is Bayern Munich 2-0 Werder Bremen. Total 118 completed matches, 18 distinct teams.
 - The 2026-12-19 and later fixtures are excluded.
-- The archived upcoming-fixture CSVs begin at Matchday 16; they are schedule context, not the historical played-match ledger. The completed-results CSVs and the explicit matchday counts form the primary played-match ledger.
+- The EPL upcoming-fixture CSV begins at Matchday 16 (all dates after cutoff). The Bundesliga upcoming-fixture CSV begins at Matchday 14 and includes the 2026-12-18 Bayern-Werder fixture plus later 19-20 Dec fixtures; the one on-cutoff fixture is exactly the independently corroborated supplement. These CSVs are schedule context, not the historical played-match ledger. The completed-results CSVs and explicit matchday counts form the primary played-match ledger.
 
 ## Independent league-level cross-checks
 

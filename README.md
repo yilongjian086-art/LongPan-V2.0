@@ -56,6 +56,22 @@
 
 当前继续保留独立 Poisson 为生产基线。下一阶段先扩大跨联赛和跨时间验证，并检查概率校准；暂不加入赔率、盘口、阵容、伤停和战术变量。
 
+## V1.5：Elo 基准与概率校准（开发/验证中）
+
+在 V1.4 频率基准之上，新增动态 Elo 三分类基准，并对 Poisson 概率执行严格 walk-forward 温度校准：
+- Elo 初始评级 1500、主场优势 65、K 因子 20；参数固定，不使用评估赛季调参。
+- Davidson 平局参数按滚动折仅使用训练期比赛拟合。
+- 评级按日期更新；同日比赛先预测、后统一更新，避免源数据缺少开球时间时产生同日泄漏。
+- 温度校准每个联赛独立进行，只使用更早的 OOS 赛季；首个 OOS 赛季保持温度 1.0。
+- 同场比较 Poisson、Elo、训练期频率基准和校准 Poisson，并输出可靠性分箱与配对 Bootstrap 区间。
+- V1.5 自动化验证完成前，不更换生产基线。
+
+新增程序与实验说明：
+- [V1.5 Elo / 校准程序](baseline/multileague_validation_v1/elo_calibration.py)
+- [V1.5 Elo / 校准测试](baseline/multileague_validation_v1/test_elo_calibration.py)
+- [V1.5 实验协议](baseline/multileague_validation_v1/PLAN.md)
+
+
 
 ## GitHub 文件归档规则
 

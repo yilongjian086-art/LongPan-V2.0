@@ -48,6 +48,9 @@ jobs:
       - name: Run V1.7.1 training-only diagnostic unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_elo_stability_diagnostics_v171.py
+      - name: Run V1.7.2 Elo season-boundary audit unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_elo_season_boundaries_v172.py
       - name: Run V1.6 strict data audit and extended rolling backtest
         working-directory: baseline/multileague_validation_v1
         run: python run_multileague_v16.py
@@ -66,6 +69,9 @@ jobs:
       - name: Run V1.7.1 training-only Elo stability diagnostics
         working-directory: baseline/multileague_validation_v1
         run: python diagnose_elo_stability_v171.py
+      - name: Run V1.7.2 Elo season-boundary audit
+        working-directory: baseline/multileague_validation_v1
+        run: python audit_elo_season_boundaries_v172.py
       - name: Archive generated audit and prediction outputs
         shell: bash
         run: |
@@ -77,6 +83,9 @@ jobs:
           cp baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_7_1_TRAINING_DIAGNOSTICS_REPORT.md "$backup_dir"/
           cp baseline/multileague_validation_v1/outputs/multileague_v171_training_diagnostics.csv "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_7_2_ELO_SEASON_BOUNDARY_AUDIT_REPORT.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_audit.csv "$backup_dir"/
+          cp baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_summary.csv "$backup_dir"/
 
           # Rebase-free retry: always start from the newest remote branch and
           # reapply this run's deterministic generated outputs before pushing.
@@ -93,12 +102,18 @@ jobs:
             cp "$backup_dir"/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md baseline/multileague_validation_v1/
             cp "$backup_dir"/V1_7_1_TRAINING_DIAGNOSTICS_REPORT.md baseline/multileague_validation_v1/
             cp "$backup_dir"/multileague_v171_training_diagnostics.csv baseline/multileague_validation_v1/outputs/
+            cp "$backup_dir"/V1_7_2_ELO_SEASON_BOUNDARY_AUDIT_REPORT.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/multileague_v172_season_boundary_audit.csv baseline/multileague_validation_v1/outputs/
+            cp "$backup_dir"/multileague_v172_season_boundary_summary.csv baseline/multileague_validation_v1/outputs/
             git add baseline/multileague_validation_v1/outputs/*.csv
             git add baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
             git add baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
             git add baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md
             git add baseline/multileague_validation_v1/V1_7_1_TRAINING_DIAGNOSTICS_REPORT.md
             git add baseline/multileague_validation_v1/outputs/multileague_v171_training_diagnostics.csv
+            git add baseline/multileague_validation_v1/V1_7_2_ELO_SEASON_BOUNDARY_AUDIT_REPORT.md
+            git add baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_audit.csv
+            git add baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_summary.csv
 
             if git diff --cached --quiet; then
               echo "Generated outputs already match the remote branch."
@@ -129,4 +144,7 @@ jobs:
             baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md
             baseline/multileague_validation_v1/V1_7_1_TRAINING_DIAGNOSTICS_REPORT.md
             baseline/multileague_validation_v1/outputs/multileague_v171_training_diagnostics.csv
+            baseline/multileague_validation_v1/V1_7_2_ELO_SEASON_BOUNDARY_AUDIT_REPORT.md
+            baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_audit.csv
+            baseline/multileague_validation_v1/outputs/multileague_v172_season_boundary_summary.csv
           if-no-files-found: warn

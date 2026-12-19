@@ -63,8 +63,17 @@ def archive_snapshot(
         raise FileNotFoundError(source)
     if not league.strip() or not season.strip() or not source_name.strip():
         raise ValueError("league, season, and source_name are required.")
-    # ISO date validation prevents ambiguous cutoff strings.
-    datetime.strptime(cutoff, "%Y-%m-%d")
+    # Require canonical ISO dates and timezone-aware retrieval timestamps.
+    parsed_cutoff = datetime.strptime(cutoff, "%Y-%m-%d")
+    if parsed_cutoff.strftime("%Y-%m-%d") != cutoff:
+        raise ValueError("cutoff must use canonical YYYY-MM-DD format.")
+    timestamp = retrieved_at_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        parsed_timestamp = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("retrieved_at_utc must be a valid ISO-8601 timestamp.") from exc
+    if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
+        raise ValueError("retrieved_at_utc must include a timezone offset.")
 
     archive_root.mkdir(parents=True, exist_ok=True)
     manifest_path = archive_root / MANIFEST_NAME
@@ -89,7 +98,6 @@ def archive_snapshot(
             pass
         raise
 
-    timestamp = retrieved_at_utc or datetime.now(timezone.utc).isoformat(timespec="seconds")
     record = {
         "snapshot_id": snapshot_id,
         "league": league.strip().lower(),

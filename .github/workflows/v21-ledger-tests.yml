@@ -1,0 +1,30 @@
+name: V2.1 ledger integrity tests
+
+on:
+  push:
+    branches:
+      - "experiment/v2.1-live-similarity-review"
+    paths:
+      - "baseline/multileague_validation_v1/live_prediction_ledger_v21.py"
+      - "baseline/multileague_validation_v1/test_live_prediction_ledger_v21.py"
+      - ".github/workflows/v21-ledger-tests.yml"
+  pull_request:
+    paths:
+      - "baseline/multileague_validation_v1/live_prediction_ledger_v21.py"
+      - "baseline/multileague_validation_v1/test_live_prediction_ledger_v21.py"
+      - ".github/workflows/v21-ledger-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ledger-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run V2.1 prediction and review ledger tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_live_prediction_ledger_v21.py

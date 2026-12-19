@@ -34,6 +34,12 @@ def _pairs(text: str) -> list[list[int]]:
 
 
 def _parse_score(raw: str) -> dict[str, Any]:
+    if raw.strip() == "-":
+        return {
+            "regulation_score": None, "half_time_score": None,
+            "extra_time_score": None, "penalties_score": None,
+            "score_status": "unknown", "raw_score": raw,
+        }
     pairs = _pairs(raw)
     if not pairs:
         return {
@@ -128,7 +134,7 @@ def parse_football_txt(
         if DATE_RE.match(stripped):
             date_context = stripped
             continue
-        match = MATCH_RE.match(line)
+        match = RESULT_RE.match(line) or MATCH_RE.match(line)
         if not match:
             continue
         home = match.group("home").strip()

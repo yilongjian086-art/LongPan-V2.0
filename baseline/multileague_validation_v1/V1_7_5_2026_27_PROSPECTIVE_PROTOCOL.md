@@ -1,6 +1,6 @@
 # LongPan V1.7.5 - 2026-27 prospective-to-date validation protocol
 
-Protocol frozen on 2026-12-19 before retrieving or evaluating 2026-27 season results.
+Protocol originally frozen on 2026-12-19 before scoring 2026-27 results; cutoff clarified to 2026-12-18 in V1.7.5.1 before model scoring.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ V1.7.4 completed a one-time 2025-26 temporal holdout. Policy B (10% offseason re
 
 - Training: 2015-16 through 2025-26.
 - Prospective test: 2026-27 matches with source match date on or before 2026-12-19.
-- Matches dated after 2026-12-19 are excluded from this evaluation.
+- Matches dated after 2026-12-18 are excluded from this evaluation.
 - Coefficients (Elo beta, attack/defence, league scoring level, and home advantage) are fitted only on training data through 2025-26.
 - Test-season results may update Elo ratings chronologically only after all fixtures on the same date have been predicted. They must never refit model coefficients or alter the frozen policy.
 - Hyperparameters remain Elo K=20, Elo home advantage=65, initial rating=1500, Elo scale=400, and Poisson alpha=0.08.
@@ -29,8 +29,8 @@ V1.7.4 completed a one-time 2025-26 temporal holdout. Policy B (10% offseason re
 
 - Preserve the exact upstream source URLs, Git blob hashes, raw SHA-256 values, retrieval date, and alias changes.
 - Audit the complete 2026-27 season source schedule for valid dates, team names, duplicate fixtures, and the expected 20 EPL / 18 Bundesliga teams.
-- For fixtures dated on or before 2026-12-19, every fixture must have a valid integer full-time score. If a past-dated fixture has no FT score, stop and investigate; do not silently drop it.
-- Fixtures dated after 2026-12-19 are not scored and are excluded from the test prediction set.
+- For fixtures dated on or before 2026-12-18, every fixture must have a valid integer full-time score. If a past-dated fixture has no FT score, stop and investigate; do not silently drop it.
+- Fixtures dated after 2026-12-18 are not scored and are excluded from the test prediction set.
 - Apply explicit team aliases identically to training and test data. Unknown team names or alias collisions stop the evaluation.
 - Do not require a full-season match count because this is a prospective partial-season evaluation. Report the exact played fixture count and cutoff date for each league.
 - If either league fails the strict gate, stop without scoring a partial/cleaned subset.
@@ -59,6 +59,6 @@ Use paired match-date block bootstrap with 20,000 replicates. Positive reference
 - Candidate: Policy B (10% annual season regression).
 - References: Policy A and V1.6 independent Poisson.
 - Training boundary: through 2025-26.
-- Test cutoff: 2026-12-19 inclusive.
+- Test cutoff: 2026-12-18 inclusive (amended by V1.7.5.1).
 - Freeze date: 2026-12-19.
 - Production model: V1.6 independent Poisson.

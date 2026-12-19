@@ -104,7 +104,7 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_cross_model_fixture_identity_must_match(self):
         bad = self.new.copy()
-        bad["date"] = "2026-12-20"
+        bad.loc[0, "date"] = "2026-12-20"
         with self.assertRaisesRegex(ValueError, "cross-model date mismatch"):
             validate_predictions(bad, "2026-12-20")
 

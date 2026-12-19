@@ -69,7 +69,7 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_conflicting_prediction_is_rejected(self):
         bad = self.new.copy()
-        bad.loc[0, "p_home_win"] = 0.7
+        bad.loc[0, "home_team"] = "Aston Villa"
         with self.assertRaisesRegex(ValueError, "Immutable prediction conflict"):
             append_only_predictions(
                 self.baseline, self.new, bad,

@@ -1,0 +1,55 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from source_snapshot_ingest_v18 import archive_snapshot, verify_archive
+
+
+class SnapshotArchiveVerificationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.source = self.root / "source.csv"
+        self.source.write_text("date,home,away\n2026-12-20,A,B\n", encoding="utf-8")
+        self.archive = self.root / "archive"
+        archive_snapshot(
+            self.source, self.archive, snapshot_id="epl-verify-001",
+            league="EPL", season="2026-27", cutoff="2026-12-20",
+            source_name="fixture-provider",
+        )
+        self.manifest = self.archive / "snapshot_manifest.jsonl"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_valid_archive_passes(self):
+        result = verify_archive(self.archive)
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["snapshots_checked"], 1)
+
+    def test_tampered_snapshot_fails_hash_check(self):
+        row = json.loads(self.manifest.read_text(encoding="utf-8"))
+        target = self.archive / row["relative_path"]
+        target.write_text("tampered", encoding="utf-8")
+        with self.assertRaisesRegex(IOError, "SHA-256 mismatch"):
+            verify_archive(self.archive)
+
+    def test_missing_snapshot_fails_closed(self):
+        row = json.loads(self.manifest.read_text(encoding="utf-8"))
+        (self.archive / row["relative_path"]).unlink()
+        with self.assertRaises(FileNotFoundError):
+            verify_archive(self.archive)
+
+    def test_path_traversal_in_manifest_is_rejected(self):
+        row = json.loads(self.manifest.read_text(encoding="utf-8"))
+        row["relative_path"] = "../outside.csv"
+        self.manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "unsafe relative_path"):
+            verify_archive(self.archive)
+
+
+if __name__ == "__main__":
+    unittest.main()

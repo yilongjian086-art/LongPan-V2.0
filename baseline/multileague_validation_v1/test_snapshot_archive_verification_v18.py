@@ -55,6 +55,13 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unmanifested snapshot directory"):
             verify_archive(self.archive)
 
+    def test_untracked_symlink_is_rejected(self):
+        registered_snapshot_dir = self.archive / "snapshots" / "epl-verify-001"
+        link = registered_snapshot_dir / "external-link.csv"
+        link.symlink_to(self.source)
+        with self.assertRaisesRegex(ValueError, "Untracked symlink"):
+            verify_archive(self.archive)
+
     def test_manifest_path_must_match_snapshot_id(self):
         row = json.loads(self.manifest.read_text(encoding="utf-8"))
         row["relative_path"] = "snapshots/other-id/source.csv"

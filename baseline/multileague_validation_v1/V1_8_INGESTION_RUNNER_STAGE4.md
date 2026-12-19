@@ -26,3 +26,7 @@ Repeat for `--league bundesliga` with a distinct snapshot ID and output path.
 ## Boundary
 
 This is a runnable pull-based ingestion path against one pinned public source. It is not a scheduled refresh service, and it does not yet ingest lineups, injuries, player events, odds, or market movement. A source update requires an explicit new reviewed commit SHA and new snapshot ID. V1.6 remains the production baseline.
+
+## Manual workflow
+
+The GitHub Actions workflow `.github/workflows/v18-manual-source-ingestion.yml` exposes EPL/Bundesliga/both, the pinned `2026-27` season, and a cutoff date. GitHub requires a `workflow_dispatch` workflow to exist on the repository's default branch before it can be manually dispatched; therefore the workflow is prepared in this PR but cannot be treated as a completed live-ingestion run before it is merged to the default branch. The workflow uploads raw snapshots, canonical CSV files, and audit JSON as run artifacts and does not commit them back into the repository.

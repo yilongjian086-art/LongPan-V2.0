@@ -30,6 +30,31 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["snapshots_checked"], 1)
 
+    def test_missing_manifest_fails_closed(self):
+        self.manifest.unlink()
+        with self.assertRaisesRegex(FileNotFoundError, "Archive manifest is missing"):
+            verify_archive(self.archive)
+
+    def test_empty_manifest_fails_closed(self):
+        self.manifest.write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "manifest is empty"):
+            verify_archive(self.archive)
+
+    def test_symlink_manifest_fails_closed(self):
+        external_manifest = self.root / "external-manifest.jsonl"
+        external_manifest.write_text(self.manifest.read_text(encoding="utf-8"), encoding="utf-8")
+        self.manifest.unlink()
+        self.manifest.symlink_to(external_manifest)
+        with self.assertRaisesRegex(ValueError, "must not be a symlink"):
+            verify_archive(self.archive)
+
+    def test_symlink_snapshots_directory_fails_closed(self):
+        external_snapshots = self.root / "external-snapshots"
+        (self.archive / "snapshots").rename(external_snapshots)
+        (self.archive / "snapshots").symlink_to(external_snapshots, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "Snapshots directory must not be a symlink"):
+            verify_archive(self.archive)
+
     def test_tampered_snapshot_fails_hash_check(self):
         row = json.loads(self.manifest.read_text(encoding="utf-8"))
         target = self.archive / row["relative_path"]

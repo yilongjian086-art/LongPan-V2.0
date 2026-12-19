@@ -30,6 +30,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r baseline/laliga_pipeline_v1/requirements.txt
+      - name: Run V1.8 immutable source snapshot ingestion tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_source_snapshot_ingest_v18.py
       - name: Run strict multi-league unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_multileague.py

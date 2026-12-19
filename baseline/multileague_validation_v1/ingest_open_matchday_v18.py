@@ -90,7 +90,7 @@ def ingest_open_matchday(
         ) as handle:
             staged_audit = Path(handle.name)
             json.dump(audit_payload, handle, ensure_ascii=False, sort_keys=True, indent=2)
-            handle.write("\\n")
+            handle.write("\n")
 
         if canonical_output.exists() or audit_output.exists():
             raise FileExistsError("Canonical output or audit appeared during staging; refusing publish.")

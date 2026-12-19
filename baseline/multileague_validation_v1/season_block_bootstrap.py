@@ -133,7 +133,8 @@ def build_block_comparisons(predictions: pd.DataFrame, replicates: int = 20000) 
 
 def main() -> None:
     predictions = pd.read_csv(OUT / "multileague_v16_predictions.csv")
-    results = build_block_comparisons(predictions)
+    replicates = 20000
+    results = build_block_comparisons(predictions, replicates=replicates)
     path = OUT / "multileague_v16_season_block_bootstrap.csv"
     results.to_csv(path, index=False)
     print(results.to_string(index=False))

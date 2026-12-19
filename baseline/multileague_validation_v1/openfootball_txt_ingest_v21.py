@@ -15,6 +15,14 @@ MATCH_RE = re.compile(
     r"^\s*(?:(?P<time>\d{1,2}:\d{2})\s+)?"
     r"(?P<home>.+?)\s{2,}v\s+(?P<away>.+?)\s{2,}(?P<score>.+?)\s*$"
 )
+RESULT_RE = re.compile(
+    r"^\\s*(?:(?P<time>\\d{1,2}:\\d{2})\\s+)?"
+    r"(?P<home>.+?)\\s{2,}"
+    r"(?P<score>(?:\\d{1,2}-\\d{1,2}|-)"
+    r"(?:\\s+pen\\.\\s+\\d{1,2}-\\d{1,2})?"
+    r"(?:\\s+a\\.e\\.t\\.)?(?:\\s+\\([^)]*\\))?)"
+    r"\\s{2,}(?P<away>.+?)\\s*$"
+)
 SCORE_RE = re.compile(r"(?P<score>\d{1,2}-\d{1,2})")
 DATE_RE = re.compile(r"^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}(?:\s+\d{4})?$")
 

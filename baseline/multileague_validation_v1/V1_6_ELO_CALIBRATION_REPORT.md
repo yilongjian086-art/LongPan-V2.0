@@ -26,13 +26,13 @@
 
 ## Statistical interpretation
 
-- Poisson minus Elo Log Loss delta: +0.015983 (95% CI +0.010401 to +0.021569). The interval interval excludes zero and favors Elo.
+- Poisson minus Elo Log Loss delta: +0.015983 (95% CI +0.010401 to +0.021569). The interval excludes zero and favors Elo.
 - Poisson minus Elo Brier delta: +0.010900 (95% CI +0.007204 to +0.014700). The interval interval excludes zero and favors Elo.
 - Poisson minus calibrated-Poisson Log Loss delta: -0.001002 (95% CI -0.002750 to +0.000711).
 - Poisson minus calibrated-Poisson Brier delta: -0.000556 (95% CI -0.001636 to +0.000541).
 - Walk-forward calibration assessment: the evidence is mixed or inconclusive; retain raw Poisson probabilities pending further validation.
 - Elo predicts W/D/L only and does not provide a scoreline matrix. It is therefore a benchmark, not a drop-in replacement for the scoreline model.
-- League-level results differ: inspect the comparison CSV before drawing a cross-league conclusion.
+- Under season-block bootstrap, Elo has lower W/D/L Log Loss and Brier than Poisson in both EPL and Bundesliga; both league-level 95% intervals exclude zero. Elo still has no scoreline matrix and cannot replace the Poisson scoreline model.
 
 ## Interpretation guardrails
 
@@ -46,6 +46,7 @@
 - `multileague_v16_predictions.csv`: aligned Poisson, Elo, frequency, and walk-forward calibrated probabilities.
 - `multileague_v16_comparison.csv`: overall, league, and season-level metrics with paired bootstrap intervals.
 - `multileague_v16_reliability.csv`: one-vs-rest reliability bins.
+- `multileague_v16_season_block_bootstrap.csv`: paired whole-season cluster bootstrap intervals (20,000 replicates).
 
 ## Season-block bootstrap (clustered inference)
 

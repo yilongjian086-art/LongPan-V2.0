@@ -80,7 +80,7 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
    if item["format"]=="json": parsed=parse_football_json(raw,**common)
    else: parsed=parse_football_txt(raw.decode("utf-8"),**common)
    parsed["raw_source_sha256"]=raw_sha; parsed["source_url"]=url
-   canonical=(json.dumps(parsed,ensure_ascii=False,sort_keys=True,indent=2)+"\\n").encode("utf-8")
+   canonical=(json.dumps(parsed,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode("utf-8")
    _atomic_write(output/canonical_path,canonical)
    fixtures=parsed["fixtures"]
    unresolved=sum(1 for row in fixtures if row.get("full_time_score") is None and row.get("regulation_score") is None and row.get("extra_time_score") is None and row.get("penalties_score") is None)

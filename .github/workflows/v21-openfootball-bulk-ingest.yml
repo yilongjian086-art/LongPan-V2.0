@@ -14,7 +14,7 @@ jobs:
       - name: Checkout audited V2.1 ingestion code
         uses: actions/checkout@v4
         with:
-          ref: 19189d056e18d7aa8ee7b3da3d8c575d37249f72
+          ref: 4264fbd122d4853744ff285dd26bf5205db613b0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

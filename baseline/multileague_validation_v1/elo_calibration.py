@@ -336,7 +336,7 @@ def main() -> None:
         "",
         "- Elo starts each team at 1500; promoted/unseen teams retain neutral rating until observed.",
         "- Home advantage is fixed at 65 Elo points; K-factor is fixed at 20.",
-        "- Ratings update chronologically after each result. Evaluation predictions are generated before the current match and then ratings update for later fixtures.",
+        "- Ratings update by date. All fixtures on the same date are predicted before any same-day results update ratings; current results affect only later dates.",
         "- The Davidson draw parameter is fitted separately in each rolling fold using training matches only.",
         "- Temperature scaling is fitted separately by league using earlier out-of-sample seasons only. The first OOS season uses identity temperature (1.0).",
         "- Reliability bins are one-vs-rest, equal-width probability bins.",

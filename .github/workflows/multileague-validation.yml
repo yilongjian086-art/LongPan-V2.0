@@ -60,6 +60,9 @@ jobs:
       - name: Run V1.7.4 locked holdout unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_locked_holdout_v174.py
+      - name: Run V1.7.5 prospective validation unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_prospective_validation_v175.py
       - name: Run V1.6 strict data audit and extended rolling backtest
         working-directory: baseline/multileague_validation_v1
         run: python run_multileague_v16.py
@@ -90,6 +93,9 @@ jobs:
       - name: Run V1.7.4 locked 2025-26 time-out evaluation
         working-directory: baseline/multileague_validation_v1
         run: python locked_holdout_v174.py
+      - name: Run V1.7.5 2026-27 prospective-to-date validation
+        working-directory: baseline/multileague_validation_v1
+        run: python prospective_validation_v175.py
       - name: Archive generated audit and prediction outputs
         shell: bash
         run: |
@@ -109,6 +115,9 @@ jobs:
           cp baseline/multileague_validation_v1/V1_7_4_SOURCE_MANIFEST.md "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_REPORT.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_7_5_1_DATA_CUTOFF_ADDENDUM.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_7_5_1_DATA_SOURCE_MANIFEST.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_7_5_2026_27_PROSPECTIVE_REPORT.md "$backup_dir"/
 
           # Rebase-free retry: always start from the newest remote branch and
           # reapply this run's deterministic generated outputs before pushing.
@@ -133,6 +142,9 @@ jobs:
             cp "$backup_dir"/V1_7_4_SOURCE_MANIFEST.md baseline/multileague_validation_v1/
             cp "$backup_dir"/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md baseline/multileague_validation_v1/
             cp "$backup_dir"/V1_7_4_LOCKED_2025_26_TEST_REPORT.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/V1_7_5_1_DATA_CUTOFF_ADDENDUM.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/V1_7_5_1_DATA_SOURCE_MANIFEST.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/V1_7_5_2026_27_PROSPECTIVE_REPORT.md baseline/multileague_validation_v1/
             git add baseline/multileague_validation_v1/outputs/*.csv
             git add baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
             git add baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
@@ -147,6 +159,9 @@ jobs:
             git add baseline/multileague_validation_v1/V1_7_4_SOURCE_MANIFEST.md
             git add baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md
             git add baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_REPORT.md
+            git add baseline/multileague_validation_v1/V1_7_5_1_DATA_CUTOFF_ADDENDUM.md
+            git add baseline/multileague_validation_v1/V1_7_5_1_DATA_SOURCE_MANIFEST.md
+            git add baseline/multileague_validation_v1/V1_7_5_2026_27_PROSPECTIVE_REPORT.md
 
             if git diff --cached --quiet; then
               echo "Generated outputs already match the remote branch."
@@ -185,6 +200,14 @@ jobs:
             baseline/multileague_validation_v1/V1_7_4_SOURCE_MANIFEST.md
             baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md
             baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_REPORT.md
+            baseline/multileague_validation_v1/V1_7_5_1_DATA_CUTOFF_ADDENDUM.md
+            baseline/multileague_validation_v1/V1_7_5_1_DATA_SOURCE_MANIFEST.md
+            baseline/multileague_validation_v1/V1_7_5_2026_27_PROSPECTIVE_REPORT.md
+            baseline/multileague_validation_v1/data/epl_2026-27_results.csv
+            baseline/multileague_validation_v1/data/epl_2026-27_upcoming_fixtures.csv
+            baseline/multileague_validation_v1/data/bundesliga_2026-27_results.csv
+            baseline/multileague_validation_v1/data/bundesliga_2026-27_upcoming_fixtures.csv
+            baseline/multileague_validation_v1/data/bundesliga_2026-12-18_supplement.csv
             baseline/multileague_validation_v1/data/epl_2025-26_full.json
             baseline/multileague_validation_v1/data/bundesliga_2025-26_full.json
           if-no-files-found: warn

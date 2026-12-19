@@ -9,6 +9,8 @@ on:
       - "baseline/multileague_validation_v1/test_live_prediction_ledger_v21.py"
       - "baseline/multileague_validation_v1/historical_similarity_engine_v21.py"
       - "baseline/multileague_validation_v1/test_historical_similarity_engine_v21.py"
+      - "baseline/multileague_validation_v1/historical_feature_builder_v21.py"
+      - "baseline/multileague_validation_v1/test_historical_feature_builder_v21.py"
       - ".github/workflows/v21-ledger-tests.yml"
   pull_request:
     paths:
@@ -34,3 +36,4 @@ jobs:
         run: |
           python -m unittest -v test_live_prediction_ledger_v21.py
           python -m unittest -v test_historical_similarity_engine_v21.py
+          python -m unittest -v test_historical_feature_builder_v21.py

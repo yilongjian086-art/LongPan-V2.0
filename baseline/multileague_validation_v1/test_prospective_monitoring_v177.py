@@ -86,7 +86,7 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_post_cutoff_fixture_is_rejected(self):
         future = rows("epl:future", "2026-12-20")
-        with self.assertRaisesRegex(ValueError, "after proposed cutoff"):
+        with self.assertRaisesRegex(ValueError, "post-cutoff match date"):
             append_only_predictions(
                 self.baseline, self.empty, future,
                 previous_cutoff="2026-12-18", new_cutoff="2026-12-19",

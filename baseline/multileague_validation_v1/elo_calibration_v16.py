@@ -360,21 +360,41 @@ def main() -> None:
             f"{row.frequency_log_loss:.6f} | {row.poisson_calibrated_log_loss:.6f} |"
         )
     overall_row = overall
+    elo_ll_note = (
+        "interval excludes zero and favors Elo" if overall_row["poisson_minus_elo_log_loss_ci95_low"] > 0
+        else "interval excludes zero and favors Poisson" if overall_row["poisson_minus_elo_log_loss_ci95_high"] < 0
+        else "interval includes zero; the difference is inconclusive"
+    )
+    elo_br_note = (
+        "interval excludes zero and favors Elo" if overall_row["poisson_minus_elo_brier_ci95_low"] > 0
+        else "interval excludes zero and favors Poisson" if overall_row["poisson_minus_elo_brier_ci95_high"] < 0
+        else "interval includes zero; the difference is inconclusive"
+    )
+    cal_ll_low = overall_row["poisson_minus_poisson_calibrated_log_loss_ci95_low"]
+    cal_ll_high = overall_row["poisson_minus_poisson_calibrated_log_loss_ci95_high"]
+    cal_br_low = overall_row["poisson_minus_poisson_calibrated_brier_ci95_low"]
+    cal_br_high = overall_row["poisson_minus_poisson_calibrated_brier_ci95_high"]
+    if cal_ll_low > 0 and cal_br_low > 0:
+        calibration_note = "both Log Loss and Brier intervals support the calibrated probabilities"
+    elif cal_ll_high < 0 and cal_br_high < 0:
+        calibration_note = "both Log Loss and Brier intervals support retaining raw Poisson probabilities"
+    else:
+        calibration_note = "the evidence is mixed or inconclusive; retain raw Poisson probabilities pending further validation"
     report += [
         "",
         "## Statistical interpretation",
         "",
         f"- Poisson minus Elo Log Loss delta: {overall_row['poisson_minus_elo_log_loss_delta']:+.6f} "
         f"(95% CI {overall_row['poisson_minus_elo_log_loss_ci95_low']:+.6f} to {overall_row['poisson_minus_elo_log_loss_ci95_high']:+.6f}). "
-        "The interval crosses zero, so the Log Loss difference is not conclusive.",
+        f"The interval {elo_ll_note}.",
         f"- Poisson minus Elo Brier delta: {overall_row['poisson_minus_elo_brier_delta']:+.6f} "
         f"(95% CI {overall_row['poisson_minus_elo_brier_ci95_low']:+.6f} to {overall_row['poisson_minus_elo_brier_ci95_high']:+.6f}). "
-        "The interval is above zero, favoring Elo on overall Brier.",
+        f"The interval {elo_br_note}.",
         f"- Poisson minus calibrated-Poisson Log Loss delta: {overall_row['poisson_minus_poisson_calibrated_log_loss_delta']:+.6f} "
         f"(95% CI {overall_row['poisson_minus_poisson_calibrated_log_loss_ci95_low']:+.6f} to {overall_row['poisson_minus_poisson_calibrated_log_loss_ci95_high']:+.6f}).",
         f"- Poisson minus calibrated-Poisson Brier delta: {overall_row['poisson_minus_poisson_calibrated_brier_delta']:+.6f} "
         f"(95% CI {overall_row['poisson_minus_poisson_calibrated_brier_ci95_low']:+.6f} to {overall_row['poisson_minus_poisson_calibrated_brier_ci95_high']:+.6f}).",
-        "- Walk-forward temperature calibration did not improve the aggregate scores in this experiment; keep raw Poisson probabilities.",
+        f"- Walk-forward calibration assessment: {calibration_note}.",
         "- Elo predicts W/D/L only and does not provide a scoreline matrix. It is therefore a benchmark, not a drop-in replacement for the scoreline model.",
         "- League-level results differ: inspect the comparison CSV before drawing a cross-league conclusion.",
         "",
@@ -395,7 +415,7 @@ def main() -> None:
     print(comparisons.to_string(index=False))
     print("\nRELIABILITY BINS")
     print(reliability.to_string(index=False))
-    print("\nSaved V1.5 predictions, comparisons, reliability table, and report.")
+    print("\nSaved V1.6 predictions, comparisons, reliability table, and report.")
 
 
 if __name__ == "__main__":

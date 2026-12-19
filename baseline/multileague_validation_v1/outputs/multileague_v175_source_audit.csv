@@ -1,0 +1,7 @@
+league,primary_result_rows,matchday_counts,upcoming_fixture_rows,upcoming_rows_on_or_before_cutoff,future_fixture_rows,upcoming_min_future_date,cutoff,completed_matches_after_supplement,distinct_teams,canonical_teams,last_match_date,strict_audit,aggregate_goals,home_wins,draws,away_wins,independent_aggregate_cross_check
+epl,150.0,"{""1"": 10, ""10"": 10, ""11"": 10, ""12"": 10, ""13"": 10, ""14"": 10, ""15"": 10, ""2"": 10, ""3"": 10, ""4"": 10, ""5"": 10, ""6"": 10, ""7"": 10, ""8"": 10, ""9"": 10}",230.0,0.0,230.0,2026-12-19,2026-12-18,,,,,,,,,,
+bundesliga,117.0,"{""1"": 9, ""10"": 9, ""11"": 9, ""12"": 9, ""13"": 9, ""2"": 9, ""3"": 9, ""4"": 9, ""5"": 9, ""6"": 9, ""7"": 9, ""8"": 9, ""9"": 9}",189.0,1.0,188.0,2026-12-19,2026-12-18,,,,,,,,,,
+epl,,,,,,,,150.0,20.0,AFC Bournemouth | Arsenal | Aston Villa | Brentford | Brighton & Hove Albion | Chelsea | Coventry City | Crystal Palace | Everton | Fulham | Hull City | Ipswich Town | Leeds United | Liverpool | Manchester City | Manchester United | Newcastle United | Nottingham Forest | Sunderland AFC | Tottenham Hotspur,2026-12-14,PASS,,,,,
+bundesliga,,,,,,,,118.0,18.0,1. FC Köln | 1. FC Union Berlin | 1. FSV Mainz 05 | 1899 Hoffenheim | Bayer Leverkusen | Bayern München | Borussia Dortmund | Borussia Mönchengladbach | Eintracht Frankfurt | Elversberg | FC Augsburg | FC Schalke 04 | Hamburger SV | RB Leipzig | SC Freiburg | SC Paderborn 07 | VfB Stuttgart | Werder Bremen,2026-12-18,PASS,,,,,
+epl,,,,,,,,,,,,,419.0,63.0,45.0,42.0,PASS
+bundesliga,,,,,,,,,,,,,411.0,58.0,25.0,35.0,PASS

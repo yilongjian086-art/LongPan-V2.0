@@ -71,21 +71,22 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
   snapshot_id="of-"+hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
   try:
    raw=_download(url); raw_sha=hashlib.sha256(raw).hexdigest()
+   raw_path=Path("raw")/_safe(item["competition_id"])/item["season"]/Path(path).name
+   canonical_path=Path("canonical")/_safe(item["competition_id"])/f"{item['season']}.json"
+   # Preserve exact source bytes even when strict parsing rejects the file.
+   _atomic_write(output/raw_path,raw)
    common={"competition_id":item["competition_id"],"season":item["season"],"source_snapshot_id":snapshot_id,"source_repository":repo,"source_commit_sha":sha,"source_path":path,"captured_at_utc":captured}
    if item["format"]=="json": parsed=parse_football_json(raw,**common)
    else: parsed=parse_football_txt(raw.decode("utf-8"),**common)
    parsed["raw_source_sha256"]=raw_sha; parsed["source_url"]=url
-   raw_path=Path("raw")/_safe(item["competition_id"])/item["season"]/Path(path).name
-   canonical_path=Path("canonical")/_safe(item["competition_id"])/f"{item['season']}.json"
-   _atomic_write(output/raw_path,raw)
-   canonical=(json.dumps(parsed,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode("utf-8")
+   canonical=(json.dumps(parsed,ensure_ascii=False,sort_keys=True,indent=2)+"\\n").encode("utf-8")
    _atomic_write(output/canonical_path,canonical)
    fixtures=parsed["fixtures"]
    unresolved=sum(1 for row in fixtures if row.get("full_time_score") is None and row.get("regulation_score") is None and row.get("extra_time_score") is None and row.get("penalties_score") is None)
    manifest["entries"].append({**item,"source_snapshot_id":snapshot_id,"source_url":url,"raw_source_sha256":raw_sha,"raw_bytes":len(raw),"fixture_rows":len(fixtures),"unresolved_outcome_rows":unresolved,"raw_output_path":raw_path.as_posix(),"canonical_output_path":canonical_path.as_posix(),"status":"ingested"})
    manifest["completed_count"]+=1
   except Exception as exc:
-   manifest["errors"].append({**item,"source_url":url,"status":"failed","error_type":type(exc).__name__,"error":str(exc)})
+   manifest["errors"].append({**item,"source_url":url,"status":"failed","raw_output_path":raw_path.as_posix() if "raw_path" in locals() and (output/raw_path).is_file() else None,"raw_source_sha256":raw_sha if "raw_sha" in locals() else None,"error_type":type(exc).__name__,"error":str(exc)})
  manifest_path=output/"ingestion_manifest.json"
  _atomic_write(manifest_path,(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode("utf-8"))
  if manifest["errors"] or manifest["completed_count"]!=len(plan):

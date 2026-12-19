@@ -1,7 +1,6 @@
-"""Run strict quality audits over canonical OpenFootball bulk-ingest outputs.
+"""Run strict quality audits over canonical OpenFootball league JSON outputs.
 
-This adapter maps source-specific canonical fields to the audit contract.
-It does not infer dates, kickoff timezones, observation timestamps, or scores.
+Cup Football.TXT score semantics are intentionally excluded from this adapter.
 """
 from __future__ import annotations
 
@@ -14,19 +13,15 @@ from historical_match_quality_audit_v21 import audit_records, canonical_json_sha
 
 
 def to_audit_record(fixture: dict[str, Any]) -> dict[str, Any]:
-    """Map one canonical fixture into the quality-audit vocabulary."""
+    """Map one canonical league JSON fixture into the quality-audit vocabulary."""
+    if fixture.get("source_format") not in (None, "openfootball_json"):
+        raise ValueError("league quality adapter refuses non-JSON/cup score semantics")
     status_map = {
-        "finished": "played",
-        "scheduled": "scheduled",
-        "postponed": "postponed",
-        "abandoned": "abandoned",
-        "cancelled": "cancelled",
-        "unknown": "unknown",
+        "finished": "played", "scheduled": "scheduled", "postponed": "postponed",
+        "abandoned": "abandoned", "cancelled": "cancelled", "unknown": "unknown",
     }
-    full_time = fixture.get("full_time_score")
-    regulation = fixture.get("regulation_score")
-    if regulation is None and full_time is not None:
-        regulation = full_time
+    provenance = fixture.get("source_provenance")
+    observed_at = provenance.get("observed_at_utc") if isinstance(provenance, dict) else None
     return {
         "fixture_id": fixture.get("fixture_id"),
         "competition_id": fixture.get("competition_id"),
@@ -35,14 +30,16 @@ def to_audit_record(fixture: dict[str, Any]) -> dict[str, Any]:
         "home_team": fixture.get("home_team"),
         "away_team": fixture.get("away_team"),
         "half_time_score": fixture.get("half_time_score"),
-        "regulation_score": regulation,
+        # JSON league FT score is the completed match score. Never substitute it
+        # for a cup regulation score; cup TXT is rejected above.
+        "regulation_score": fixture.get("regulation_score"),
         "extra_time_score": fixture.get("extra_time_score"),
         "penalties_score": fixture.get("penalties_score"),
         "result_status": status_map.get(fixture.get("result_status"), fixture.get("result_status", "unknown")),
-        # Deliberately do not map captured_at_utc into observed_at_utc.
-        "observed_at_utc": fixture.get("source_provenance", {}).get("observed_at_utc"),
+        # Retrieval time is provenance, never a point-in-time observation.
+        "observed_at_utc": observed_at,
         "source_format": fixture.get("source_format"),
-        "source_provenance": fixture.get("source_provenance"),
+        "source_provenance": provenance,
     }
 
 
@@ -50,6 +47,8 @@ def audit_canonical_file(input_path: Path, output_path: Path, *, competition_id:
     payload = json.loads(input_path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("fixtures"), list):
         raise ValueError(f"{input_path}: canonical file must contain fixtures array")
+    if payload.get("source_format") != "openfootball_json":
+        raise ValueError(f"{input_path}: league adapter only accepts openfootball_json; cup TXT needs a separate audit adapter")
     if payload.get("competition_id") != competition_id or payload.get("season") != season:
         raise ValueError(f"{input_path}: competition/season metadata mismatch")
     records = [to_audit_record(row) for row in payload["fixtures"]]
@@ -72,7 +71,7 @@ def audit_canonical_file(input_path: Path, output_path: Path, *, competition_id:
 
 
 def main(argv=None) -> None:
-    parser = argparse.ArgumentParser(description="Audit one canonical OpenFootball competition-season file")
+    parser = argparse.ArgumentParser(description="Audit one canonical OpenFootball league JSON file")
     parser.add_argument("--input-root", required=True, help="Bulk-ingest output directory")
     parser.add_argument("--output-root", required=True)
     parser.add_argument("--competition-id", required=True)
@@ -80,16 +79,11 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
     input_path = Path(args.input_root) / "canonical" / args.competition_id / f"{args.season}.json"
     output_path = Path(args.output_root) / args.competition_id / f"{args.season}.audit.json"
-    report = audit_canonical_file(
-        input_path, output_path, competition_id=args.competition_id, season=args.season
-    )
+    report = audit_canonical_file(input_path, output_path, competition_id=args.competition_id, season=args.season)
     print(json.dumps({
-        "input": str(input_path),
-        "output": str(output_path),
-        "total_rows": report["total_rows"],
-        "clean_rows": report["clean_rows"],
-        "quarantined_rows": report["quarantined_rows"],
-        "warning_rows": report["warning_rows"],
+        "input": str(input_path), "output": str(output_path),
+        "total_rows": report["total_rows"], "clean_rows": report["clean_rows"],
+        "quarantined_rows": report["quarantined_rows"], "warning_rows": report["warning_rows"],
         "training_eligible_outcome_labels": len(report["training_eligible_fixture_ids"]),
         "pre_match_feature_eligible_rows": report["pre_match_feature_eligible_rows"],
     }, ensure_ascii=False))

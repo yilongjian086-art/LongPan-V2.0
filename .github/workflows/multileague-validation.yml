@@ -36,18 +36,25 @@ jobs:
       - name: Run benchmark comparison unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_benchmark_comparison.py
+      - name: Run Elo and calibration unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_elo_calibration.py
       - name: Run strict data audit and rolling backtest
         working-directory: baseline/multileague_validation_v1
         run: python run_multileague.py
       - name: Compare Poisson with leakage-safe league frequency baseline
         working-directory: baseline/multileague_validation_v1
         run: python benchmark_comparison.py
+      - name: Run Elo benchmark and walk-forward calibration analysis
+        working-directory: baseline/multileague_validation_v1
+        run: python elo_calibration.py
       - name: Archive generated audit and prediction outputs
         shell: bash
         run: |
           set -euo pipefail
           backup_dir="$(mktemp -d)"
           cp baseline/multileague_validation_v1/outputs/*.csv "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md "$backup_dir"/
 
           # Rebase-free retry: always start from the newest remote branch and
           # reapply this run's deterministic generated outputs before pushing.
@@ -55,7 +62,9 @@ jobs:
             git fetch origin "${GITHUB_REF_NAME}"
             git reset --hard "origin/${GITHUB_REF_NAME}"
             cp "$backup_dir"/*.csv baseline/multileague_validation_v1/outputs/
+            cp "$backup_dir"/V1_5_ELO_CALIBRATION_REPORT.md baseline/multileague_validation_v1/
             git add baseline/multileague_validation_v1/outputs/*.csv
+            git add baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
 
             if git diff --cached --quiet; then
               echo "Generated outputs already match the remote branch."
@@ -78,5 +87,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: longpan-multileague-validation
-          path: baseline/multileague_validation_v1/outputs/
+          path: |
+            baseline/multileague_validation_v1/outputs/
+            baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
           if-no-files-found: warn

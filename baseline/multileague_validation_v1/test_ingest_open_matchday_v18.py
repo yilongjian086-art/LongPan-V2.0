@@ -12,8 +12,8 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             root = Path(tmp)
             source = root / "source.csv"
             source.write_text(
-                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
-                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n",
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "supports season 2026-27 only"):
@@ -29,9 +29,9 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             root = Path(tmp)
             source = root / "source.csv"
             source.write_text(
-                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
-                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n"
-                "2,2026-12-20,Spurs,Newcastle,1,1,D,fixturedl\n",
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n"
+                "2,2026-12-20,Spurs,Newcastle,1,1,D,fixturedl\\n",
                 encoding="utf-8",
             )
             output = root / "canonical" / "epl_2026-27.csv"
@@ -45,15 +45,16 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             self.assertEqual(result["excluded_after_cutoff"], 1)
             self.assertTrue(output.is_file())
             self.assertTrue(output.with_suffix(".csv.audit.json").is_file())
-            self.assertEqual(len((root / "archive" / "snapshot_manifest.jsonl").read_text().splitlines()), 1)
+            manifest = root / "archive" / "snapshot_manifest.jsonl"
+            self.assertEqual(len(manifest.read_text().splitlines()), 1)
 
     def test_existing_canonical_output_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "source.csv"
             source.write_text(
-                "gw,date,home,away,ft_home,ft_away,ft_result,source\n"
-                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\n",
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
                 encoding="utf-8",
             )
             output = root / "canonical.csv"

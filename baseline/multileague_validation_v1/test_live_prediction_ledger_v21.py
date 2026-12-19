@@ -28,7 +28,7 @@ def prediction(prediction_id="p-001"):
         "model_version": "v1.6",
         "parameter_set_hash": "sha256:abc123",
         "data_quality": "complete",
-        "wdl_probabilities": {"home": 0.3, "draw": 0.4, "away": 0.3},
+        "wdl_probabilities": {"home": 0.3, "draw": 0.6, "away": 0.1},
         "score_matrix": [[0.2, 0.1], [0.3, 0.4]],
         "abstention_reasons": [],
     }
@@ -54,6 +54,7 @@ class PredictionLedgerTests(unittest.TestCase):
     def test_wdl_must_match_score_matrix(self):
         row = prediction()
         row["wdl_probabilities"]["home"] = 0.4
+        row["wdl_probabilities"]["draw"] = 0.5
         with self.assertRaisesRegex(ValueError, "disagrees"):
             validate_prediction_record(row)
 

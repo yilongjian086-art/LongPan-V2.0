@@ -28,9 +28,15 @@ jobs:
       - name: Run strict multi-league unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_multileague.py
+      - name: Run benchmark comparison unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_benchmark_comparison.py
       - name: Run strict data audit and rolling backtest
         working-directory: baseline/multileague_validation_v1
         run: python run_multileague.py
+      - name: Compare Poisson with leakage-safe league frequency baseline
+        working-directory: baseline/multileague_validation_v1
+        run: python benchmark_comparison.py
       - name: Archive generated audit and prediction outputs
         run: |
           git config user.name "github-actions[bot]"

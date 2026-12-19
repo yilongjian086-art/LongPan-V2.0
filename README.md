@@ -153,3 +153,21 @@ V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo �
 - [V1.7 分层赛季区块 Bootstrap](baseline/multileague_validation_v1/outputs/multileague_v17_bootstrap.csv)
 - [V1.7 实验计划与生产决策](baseline/multileague_validation_v1/PLAN.md)
 - [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50427907643)
+
+
+## V1.7.1：德甲 Elo 稳定性诊断（进行中）
+
+本阶段只诊断 V1.7 德甲 Elo 系数随 expanding window 从负转正的现象，不根据已经使用过的 OOS 测试赛季反复调参，也不更改 V1.6/V1.7 模型。
+
+诊断内容：
+- 逐 expanding fold 记录训练期 Elo 系数与赛前评级差分布。
+- 检查 Elo 特征与独立 Poisson 攻防强度差的信息重叠。
+- 在每个训练窗口中留出最新训练赛季，用更早赛季拟合攻防基准，再检查 Elo 对留出赛季进球差残差的解释关系。
+- 输出只属于训练数据诊断，不用于正式预测。
+
+文件：
+- [V1.7.1 诊断程序](baseline/multileague_validation_v1/diagnose_elo_stability_v171.py)
+- [V1.7.1 诊断测试](baseline/multileague_validation_v1/test_elo_stability_diagnostics_v171.py)
+- [V1.7.1 实验协议](baseline/multileague_validation_v1/PLAN.md)
+
+当前生产决策不变：V1.6 独立 Poisson 继续作为生产基线。

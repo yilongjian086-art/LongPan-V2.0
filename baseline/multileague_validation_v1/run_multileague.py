@@ -205,6 +205,14 @@ def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tup
         if not model.success:
             raise RuntimeError(f"{league} {season}: optimizer failed: {model.message}")
 
+        # Leakage-safe reference: smoothed W/D/L frequencies from training matches only.
+        train_classes = np.where(
+            train["home_goals"].to_numpy() > train["away_goals"].to_numpy(), 0,
+            np.where(train["home_goals"].to_numpy() == train["away_goals"].to_numpy(), 1, 2),
+        )
+        baseline_counts = np.bincount(train_classes, minlength=3).astype(float) + 1.0
+        baseline_probs = baseline_counts / baseline_counts.sum()
+
         unseen = 0
         for row in evaluation.itertuples(index=False):
             if row.home_team not in model.teams or row.away_team not in model.teams:
@@ -231,6 +239,9 @@ def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tup
                 "p_home_win": probs[0],
                 "p_draw": probs[1],
                 "p_away_win": probs[2],
+                "baseline_p_home_win": float(baseline_probs[0]),
+                "baseline_p_draw": float(baseline_probs[1]),
+                "baseline_p_away_win": float(baseline_probs[2]),
                 "actual_score_probability": score_p,
                 "truncated_tail_mass": result["truncated_tail_mass"],
                 "unseen_team_match": row.home_team not in model.teams or row.away_team not in model.teams,

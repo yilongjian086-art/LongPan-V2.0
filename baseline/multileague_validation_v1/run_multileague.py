@@ -191,7 +191,7 @@ def score_metrics(probabilities: np.ndarray, outcomes: np.ndarray) -> dict:
     }
 
 
-def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     alpha = float(config["regularization_alpha"])
     predictions = []
     folds = []

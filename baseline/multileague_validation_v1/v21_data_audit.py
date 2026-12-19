@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 import unicodedata
+from datetime import date
 from collections import defaultdict
 from typing import Any, Iterable
 
@@ -59,6 +60,11 @@ def audit_matches(matches: Iterable[dict[str, Any]], registry: dict[str, Any]) -
         for field, value in fields.items():
             if not isinstance(value, str) or not value.strip():
                 errors.append(f"{field} missing or invalid")
+        if isinstance(fields["date"], str) and fields["date"].strip():
+            try:
+                date.fromisoformat(fields["date"][:10])
+            except ValueError:
+                errors.append("date must use ISO YYYY-MM-DD format")
         home = resolve_team(fields["home_team"], index) if isinstance(fields["home_team"], str) and fields["home_team"].strip() else None
         away = resolve_team(fields["away_team"], index) if isinstance(fields["away_team"], str) and fields["away_team"].strip() else None
         if fields["home_team"] and home is None:

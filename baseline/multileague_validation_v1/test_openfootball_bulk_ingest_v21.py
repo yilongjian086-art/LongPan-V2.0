@@ -57,8 +57,7 @@ class OpenFootballBulkIngestV21Tests(unittest.TestCase):
     def test_canonical_json_output_is_strictly_parseable(self):
         payload = {"schema_version": "test", "fixtures": []}
         encoded = _canonical_json_bytes(payload)
-        self.assertTrue(encoded.endswith(b"\\n"))
-        self.assertFalse(encoded.endswith(b"\\\\n"))
+        self.assertTrue(encoded.endswith(bytes([10])))
         self.assertEqual(json.loads(encoded.decode("utf-8")), payload)
 
     def test_download_failure_writes_manifest_then_fails_closed(self):

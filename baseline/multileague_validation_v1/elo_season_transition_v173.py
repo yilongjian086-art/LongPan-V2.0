@@ -163,7 +163,7 @@ def evaluate_policy(
                 raise ValueError(f"Empty fold for {league}/{validation_season}.")
             elo_model = fit_elo_poisson(train, alpha=alpha)
             baseline_model = fit_attack_defence(
-                train[["home_team", "away_team", "home_goals", "away_goals"]],
+                train[["match_id", "season", "date", "home_team", "away_team", "home_goals", "away_goals"]],
                 alpha=alpha,
             )
             if not baseline_model.success:

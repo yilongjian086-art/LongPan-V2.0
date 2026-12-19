@@ -237,7 +237,14 @@ The frozen partial-season test covers 268 matches through 2026-12-18 (150 EPL, 1
 
 ## V1.7.6: training-only Elo coefficient stability
 
-A/B expanding-window diagnostics use only 2015-16 through 2025-26 training data. No 2026-27 test results are loaded, no parameters are searched, and V1.6 remains production.
+A/B expanding-window diagnostics use only 2015-16 through 2025-26 training data (7,546 matches), with 9 expanding windows per league and policy. No 2026-27 test results are loaded and no parameters are searched.
 
+- Bundesliga beta standard deviation: A 0.201631, B 0.206823; both policies have one sign switch (6 positive and 3 negative windows).
+- EPL beta standard deviation: A 0.106186, B 0.120467; both policies have 9/9 positive windows and no sign switch.
+- Elo and fitted attack/defence intensity-gap correlations remain high (mean Pearson about 0.845 Bundesliga and 0.796 EPL).
+- Decision: 10% season regression did not improve beta stability. Policy B remains an experimental candidate only because of the separate V1.7.5 prospective forecast results; V1.6 remains production.
+
+- [V1.7.6 report](baseline/multileague_validation_v1/V1_7_6_TRAINING_ONLY_BETA_STABILITY_REPORT.md)
 - [V1.7.6 protocol](baseline/multileague_validation_v1/V1_7_6_TRAINING_ONLY_BETA_STABILITY_PROTOCOL.md)
 - [V1.7.6 diagnostic runner](baseline/multileague_validation_v1/diagnose_policy_beta_stability_v176.py)
+- [V1.7.6 expanding-window results](baseline/multileague_validation_v1/outputs/multileague_v176_training_beta_folds.csv)

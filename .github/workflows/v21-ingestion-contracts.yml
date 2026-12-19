@@ -16,6 +16,9 @@ on:
     paths:
       - "baseline/multileague_validation_v1/openfootball_ingest_v21.py"
       - "baseline/multileague_validation_v1/test_openfootball_ingest_v21.py"
+      - "baseline/multileague_validation_v1/v21_data_audit.py"
+      - "baseline/multileague_validation_v1/test_v21_data_audit.py"
+      - "baseline/multileague_validation_v1/config/team_registry_v21.json"
       - ".github/workflows/v21-ingestion-contracts.yml"
 
 permissions:

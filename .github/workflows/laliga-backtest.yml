@@ -40,6 +40,9 @@ jobs:
             echo "No source data or result changes to commit."
           else
             git commit -m "data: archive La Liga source data and backtest outputs"
+            # Another workflow or maintainer may have updated main during this run.
+            # Rebase the generated data commit on the latest remote branch before pushing.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
       - name: Upload all backtest outputs as a secondary archive

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from openfootball_bulk_ingest_v21 import build_source_plan, run_bulk_ingest
+from openfootball_bulk_ingest_v21 import _canonical_json_bytes, build_source_plan, run_bulk_ingest
 
 
 class OpenFootballBulkIngestV21Tests(unittest.TestCase):
@@ -53,6 +53,13 @@ class OpenFootballBulkIngestV21Tests(unittest.TestCase):
         ]
         self.assertEqual(len(raw_paths), len(set(raw_paths)))
         self.assertEqual(len(canonical_paths), len(set(canonical_paths)))
+
+    def test_canonical_json_output_is_strictly_parseable(self):
+        payload = {"schema_version": "test", "fixtures": []}
+        encoded = _canonical_json_bytes(payload)
+        self.assertTrue(encoded.endswith(b"\\n"))
+        self.assertFalse(encoded.endswith(b"\\\\n"))
+        self.assertEqual(json.loads(encoded.decode("utf-8")), payload)
 
     def test_download_failure_writes_manifest_then_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp_dir:

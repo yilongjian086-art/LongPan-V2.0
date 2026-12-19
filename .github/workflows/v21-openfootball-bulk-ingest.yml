@@ -9,7 +9,7 @@ permissions:
 jobs:
   bulk-ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,29 @@ jobs:
       - name: Download and canonicalize pinned OpenFootball archives
         working-directory: baseline/multileague_validation_v1
         run: python openfootball_bulk_ingest_v21.py --output-dir "$RUNNER_TEMP/longpan-openfootball-v21"
-      - name: Upload immutable raw and canonical dataset artifact
+      - name: Run strict quality audits for all five-league seasons
+        working-directory: baseline/multileague_validation_v1
+        shell: bash
+        run: |
+          set -euo pipefail
+          input_root="$RUNNER_TEMP/longpan-openfootball-v21"
+          output_root="$RUNNER_TEMP/longpan-openfootball-v21/quality-audits"
+          declare -A competitions=(
+            [ENG-PL]=en
+            [ESP-LL]=es
+            [GER-BUN]=de
+            [ITA-SA]=it
+            [FRA-L1]=fr
+          )
+          for competition in ENG-PL ESP-LL GER-BUN ITA-SA FRA-L1; do
+            for year in $(seq 2015 2026); do
+              season="${year}-$(printf '%02d' $(((year + 1) % 100)))"
+              python openfootball_quality_batch_v21.py \
+                --input-root "$input_root" --output-root "$output_root" \
+                --competition-id "$competition" --season "$season"
+            done
+          done
+      - name: Upload raw, canonical, manifest, and quality audit artifacts
         uses: actions/upload-artifact@v4
         with:
           name: longpan-openfootball-v21-${{ github.run_id }}

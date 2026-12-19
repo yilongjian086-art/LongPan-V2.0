@@ -233,6 +233,7 @@ def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tup
                 "p_away_win": probs[2],
                 "actual_score_probability": score_p,
                 "truncated_tail_mass": result["truncated_tail_mass"],
+                "unseen_team_match": row.home_team not in model.teams or row.away_team not in model.teams,
                 "score_matrix_sum": float(matrix.sum()),
                 "wdl_probability_sum": float(probs.sum()),
             })
@@ -259,7 +260,7 @@ def run_league_backtest(matches: pd.DataFrame, league: str, config: dict) -> tup
             "matches": len(group),
             **score_metrics(probs, outcomes),
             "mean_actual_score_probability": float(group["actual_score_probability"].mean()),
-            "unseen_team_matches": int(group["home_team"].isin([]).sum()),
+            "unseen_team_matches": int(group["unseen_team_match"].sum()),
         })
     summary = pd.DataFrame(summary_rows)
     return pred, pd.DataFrame(folds), summary

@@ -125,5 +125,37 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             self.assertEqual(audit.read_text(encoding="utf-8"), "preserve-audit")
 
 
+    def test_concurrent_canonical_creation_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            source.write_text(
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
+                encoding="utf-8",
+            )
+            output = root / "canonical.csv"
+            audit = output.with_suffix(".csv.audit.json")
+            real_link = os.link
+
+            def simulate_concurrent_writer(staged, destination):
+                if destination == output:
+                    output.write_text("concurrent-writer-data", encoding="utf-8")
+                return real_link(staged, destination)
+
+            with patch("ingest_open_matchday_v18.os.link", side_effect=simulate_concurrent_writer):
+                with self.assertRaises(FileExistsError):
+                    ingest_open_matchday(
+                        LocalFileAdapter(source, source_name="local-fixture"),
+                        league="epl", season="2026-27", cutoff="2026-12-18",
+                        snapshot_id="epl-concurrent-output-001", archive_root=root / "archive",
+                        canonical_output=output,
+                    )
+            self.assertEqual(output.read_text(encoding="utf-8"), "concurrent-writer-data")
+            self.assertFalse(audit.exists())
+            self.assertFalse(list(root.glob(".canonical-staging-*")))
+            self.assertFalse(list(root.glob(".audit-staging-*")))
+
+
 if __name__ == "__main__":
     unittest.main()

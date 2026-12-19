@@ -100,6 +100,35 @@ def archive_snapshot(
     return record
 
 
+def verify_archive(archive_root: Path) -> dict:
+    """Verify every manifest entry resolves inside the archive and matches its hash/size."""
+    archive_root = Path(archive_root)
+    manifest_path = archive_root / MANIFEST_NAME
+    rows = read_manifest(manifest_path)
+    root = archive_root.resolve()
+    verified = []
+    for index, row in enumerate(rows, start=1):
+        relative = Path(str(row["relative_path"]))
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            raise ValueError(f"Manifest row {index}: unsafe relative_path.")
+        target = (archive_root / relative).resolve()
+        if not target.is_relative_to(root):
+            raise ValueError(f"Manifest row {index}: snapshot path escapes archive root.")
+        if not target.is_file():
+            raise FileNotFoundError(f"Manifest row {index}: archived snapshot is missing: {relative}")
+        expected_hash = str(row["source_sha256"])
+        if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
+            raise ValueError(f"Manifest row {index}: invalid SHA-256 format.")
+        actual_hash = sha256_file(target)
+        if actual_hash != expected_hash:
+            raise IOError(f"Manifest row {index}: snapshot SHA-256 mismatch.")
+        actual_bytes = target.stat().st_size
+        if "bytes" in row and row["bytes"] != actual_bytes:
+            raise IOError(f"Manifest row {index}: snapshot byte-size mismatch.")
+        verified.append(row["snapshot_id"])
+    return {"status": "PASS", "snapshots_checked": len(verified), "snapshot_ids": verified}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)

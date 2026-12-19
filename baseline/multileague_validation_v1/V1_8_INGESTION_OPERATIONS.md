@@ -10,8 +10,8 @@
 ## Immutable snapshot behavior
 
 1. A fetched provider payload is archived before canonical output publication.
-2. The archive manifest is append-only. Each record includes provider identity, retrieval timestamp, cutoff, relative path, byte count, and SHA-256.
-3. Manifest records are appended using one `O_APPEND` write and flushed with `fsync`. A short write fails closed; malformed or duplicate manifest entries are rejected on subsequent reads.
+2. The archive manifest is append-only. Each record includes provider identity, UTC retrieval timestamp, canonical ISO cutoff, relative path, byte count, and SHA-256.
+3. Retrieval timestamps must be timezone-aware and explicitly UTC (`+00:00`); non-UTC offsets and non-canonical cutoff dates are rejected. Manifest records are appended using one `O_APPEND` write and flushed with `fsync`. A short write fails closed; malformed or duplicate manifest entries are rejected on subsequent reads.
 4. Snapshot directories are created exclusively. Reusing a snapshot ID is rejected; use a new unique ID for every retry.
 5. If canonical CSV or audit JSON publication fails after archival, the raw snapshot and manifest entry are intentionally retained as evidence. Do not delete or rewrite that evidence to make a retry pass.
 6. Both derived outputs are staged first and published with no-overwrite hard links. If the second publication fails, the first is rolled back. The output filesystem must support hard links; there is deliberately no unsafe overwrite fallback.

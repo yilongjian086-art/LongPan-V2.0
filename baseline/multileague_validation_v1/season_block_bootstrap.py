@@ -139,7 +139,7 @@ def main() -> None:
     results.to_csv(path, index=False)
     print(results.to_string(index=False))
     report_path = ROOT / "V1_6_ELO_CALIBRATION_REPORT.md"
-    report = report_path.read_text(encoding="utf-8") if report_path.exists() else "# LongPan V1.6\n"
+    report = report_path.read_text(encoding="utf-8").splitlines() if report_path.exists() else ["# LongPan V1.6"]
     report += [
         "",
         "## Season-block bootstrap (clustered inference)",
@@ -166,7 +166,7 @@ def main() -> None:
             )
     report += [
         "",
-        "Negative Poisson-minus-Elo values favor Poisson; positive values favor Elo. These are the primary season-clustered intervals for V1.6. Match-level paired intervals in the comparison CSV are retained as descriptive secondary results.",
+        "Negative Poisson-minus-challenger values favor Poisson; positive values favor the challenger. These are the primary season-clustered intervals for V1.6. Match-level paired intervals in the comparison CSV are retained as descriptive secondary results.",
     ]
     report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
     print(f"Saved season-block bootstrap results and updated report: {path}")

@@ -32,7 +32,7 @@ def to_audit_record(fixture: dict[str, Any]) -> dict[str, Any]:
         "half_time_score": fixture.get("half_time_score"),
         # JSON league FT score is the completed match score. Never substitute it
         # for a cup regulation score; cup TXT is rejected above.
-        "regulation_score": fixture.get("regulation_score"),
+        "regulation_score": fixture.get("full_time_score"),
         "extra_time_score": fixture.get("extra_time_score"),
         "penalties_score": fixture.get("penalties_score"),
         "result_status": status_map.get(fixture.get("result_status"), fixture.get("result_status", "unknown")),

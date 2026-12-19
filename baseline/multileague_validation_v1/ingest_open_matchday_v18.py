@@ -69,8 +69,9 @@ def ingest_open_matchday(
         "canonical_output": canonical_output.name,
     }
 
-    # Stage both outputs before publishing either one. If the second rename
-    # fails, roll back the first so consumers never see a canonical-only run.
+    # Stage both outputs before publishing either one. Hard-link publication
+    # is atomic and fails if the destination already exists (unlike os.replace).
+    # If the second link fails, roll back the first so no partial pair remains.
     staged_csv = None
     staged_audit = None
     published_canonical = False
@@ -92,11 +93,9 @@ def ingest_open_matchday(
             json.dump(audit_payload, handle, ensure_ascii=False, sort_keys=True, indent=2)
             handle.write("\n")
 
-        if canonical_output.exists() or audit_output.exists():
-            raise FileExistsError("Canonical output or audit appeared during staging; refusing publish.")
-        os.replace(staged_csv, canonical_output)
+        os.link(staged_csv, canonical_output)
         published_canonical = True
-        os.replace(staged_audit, audit_output)
+        os.link(staged_audit, audit_output)
     except Exception:
         if published_canonical:
             canonical_output.unlink(missing_ok=True)

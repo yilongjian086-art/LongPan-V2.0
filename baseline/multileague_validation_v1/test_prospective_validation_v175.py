@@ -2,7 +2,7 @@ import unittest
 
 import pandas as pd
 
-from prospective_validation_v175 import date_block_bootstrap, validate_temporal_split
+from prospective_validation_v175 import date_block_bootstrap, validate_temporal_split, validate_upcoming_fixture_snapshot
 
 
 class ProspectiveValidationV175Tests(unittest.TestCase):
@@ -39,6 +39,26 @@ class ProspectiveValidationV175Tests(unittest.TestCase):
         self.assertAlmostEqual(low, 0.2)
         self.assertAlmostEqual(high, 0.2)
         self.assertEqual(clusters, 2)
+
+    def test_bundesliga_upcoming_schedule_allows_only_supplemented_cutoff_fixture(self):
+        rows = [
+            {"gw": "14", "date": "2026-12-18", "home": "FC Bayern München", "away": "SV Werder Bremen"},
+            {"gw": "14", "date": "2026-12-19", "home": "1. FSV Mainz 05", "away": "1. FC Köln"},
+        ]
+        before, future, first = validate_upcoming_fixture_snapshot("bundesliga", rows)
+        self.assertEqual((before, future, first), (1, 1, "2026-12-19"))
+
+    def test_bundesliga_rejects_unexpected_past_fixture(self):
+        rows = [
+            {"gw": "14", "date": "2026-12-18", "home": "FC Bayern München", "away": "SV Werder Bremen"},
+            {"gw": "14", "date": "2026-12-18", "home": "1. FC Union Berlin", "away": "TSG Hoffenheim"},
+        ]
+        with self.assertRaises(AssertionError):
+            validate_upcoming_fixture_snapshot("bundesliga", rows)
+
+    def test_epl_upcoming_schedule_must_be_after_cutoff(self):
+        rows = [{"gw": "16", "date": "2026-12-19", "home": "Brentford", "away": "Newcastle"}]
+        self.assertEqual(validate_upcoming_fixture_snapshot("epl", rows), (0, 1, "2026-12-19"))
 
 
 if __name__ == "__main__":

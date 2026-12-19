@@ -131,18 +131,25 @@ LongPan-V2.0/
 下一阶段建议：研究将动态 Elo 强度作为输入融入进球强度模型，构建保持比分矩阵与 W/D/L 一致性的混合模型；新增 2025-26 完整赛季可考虑作为锁定的时间外检验集，不用于开发调参。
 
 
-## V1.7：动态 Elo 融合比分模型（实验开发中）
+## V1.7：动态 Elo 融合比分模型（实验已完成，暂不升级生产）
 
-V1.6 的 Elo W/D/L 基准表现优于 Poisson，但不能直接替换生产 W/D/L，因为项目要求胜平负必须由比分矩阵推导。V1.7 因此将赛前动态 Elo 差加入双方进球强度的对数线性方程，联合拟合 Elo 系数与球队攻防参数，再由新比分矩阵统一生成比分和胜平负。
+V1.7 将赛前动态 Elo 差加入双方进球强度方程，联合拟合 Elo 系数与球队攻防参数；比分和胜平负始终由同一张比分矩阵生成。严格防泄漏规则和 5,488 场 OOS 对照均已通过自动化工作流。
 
-- Elo 特征只使用比赛日期之前的结果；同日比赛先统一生成特征，之后统一更新评级。
-- 每个滚动折的 Elo 系数只用训练赛季拟合；评估赛季不参与拟合或调参。
-- 在与 V1.6 完全相同的 OOS fixture 上比较胜平负 Log Loss/Brier、精确比分 Log Loss、比分矩阵 Brier 和最高概率比分命中率。
-- 使用完整 league-season 区块进行 20,000 次配对 Bootstrap。
-- 新代码、测试、报告和输出均使用 V1.7 独立文件名；V1.6 生产基线和历史结果保持不变。
-- 当前 V1.7 仍为实验分支，必须等待自动化测试和完整回测通过，并审阅两个联赛的结果后，才讨论是否升级生产模型。
+总体结果（V1.6 → V1.7）：
+- W/D/L Log Loss：1.002450 → 0.993046；Brier：0.598122 → 0.591853。
+- 精确比分 Log Loss：3.043992 → 3.032700；比分矩阵 Brier：0.938795 → 0.938169。
+- 总体赛季区块 Bootstrap 的四项损失差值 95% CI 均支持 V1.7，但分联赛后发现改善主要来自英超。
 
-代码与实验协议：
-- [V1.7 动态 Elo 融合比分模型](baseline/multileague_validation_v1/elo_integrated_scoreline_v17.py)
+关键的跨联赛结论：
+- 英超 3,040 场：W/D/L 与精确比分四项指标均改善，四项 season-block 95% CI 均高于 0。
+- 德甲 2,448 场：W/D/L Log Loss 只有极小改善；W/D/L Brier 和两项比分损失点估计略差，四项区块区间均跨 0。
+- 因此 V1.7 没有达到“跨联赛稳定提升”的升级标准。**V1.6 独立 Poisson 继续作为生产基线；V1.7 保留为实验分支，不用于全联赛正式预测。**
+
+代码、测试、报告和结果：
+- [V1.7 动态 Elo 融合模型](baseline/multileague_validation_v1/elo_integrated_scoreline_v17.py)
 - [V1.7 防泄漏与矩阵一致性测试](baseline/multileague_validation_v1/test_elo_integrated_scoreline_v17.py)
-- [V1.7 实验协议](baseline/multileague_validation_v1/PLAN.md)
+- [V1.7 完整实验报告](baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md)
+- [V1.7 总体、联赛和赛季比较](baseline/multileague_validation_v1/outputs/multileague_v17_comparison.csv)
+- [V1.7 分层赛季区块 Bootstrap](baseline/multileague_validation_v1/outputs/multileague_v17_bootstrap.csv)
+- [V1.7 实验计划与生产决策](baseline/multileague_validation_v1/PLAN.md)
+- [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50427907643)

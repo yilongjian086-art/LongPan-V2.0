@@ -119,5 +119,42 @@ Tue Dec 15
             parse_football_txt("= Cup\n▪ Round\n  15:00  A FC  v  B FC  1-0", **bad)
 
 
+    def test_resolves_yearless_cup_date_from_season_and_checks_weekday(self):
+        source = """= FA Cup 2024/25
+▪ Round 1
+  Sat Nov 2
+    15:00  Barrow AFC              v Doncaster Rovers         0-1 (0-0)
+"""
+        row = parse_football_txt(source, **META)["fixtures"][0]
+        self.assertEqual(row["kickoff_local_date"], "2024-11-02")
+        self.assertEqual(row["kickoff_date_raw"], "Sat Nov 2")
+
+    def test_preserves_awarded_flag_without_polluting_team_names(self):
+        source = """= EFL Cup 2020/21
+▪ Round 2
+  Tue Sep 22 2020
+           Leyton Orient           v Tottenham Hotspur        [awarded]
+"""
+        row = parse_football_txt(source, **META)["fixtures"][0]
+        self.assertEqual(row["home_team"], "Leyton Orient")
+        self.assertEqual(row["away_team"], "Tottenham Hotspur")
+        self.assertTrue(row["awarded_result"])
+        self.assertEqual(row["result_status"], "awarded")
+        self.assertIsNone(row["regulation_score"])
+
+    def test_awarded_score_keeps_score_and_marker_separate(self):
+        source = """= Copa del Rey 2023/24
+▪ Round
+  Wed Nov 1 2023
+    Arosa SC                  3-0  Granada CF               [awarded]
+"""
+        row = parse_football_txt(source, **META)["fixtures"][0]
+        self.assertEqual(row["home_team"], "Arosa SC")
+        self.assertEqual(row["away_team"], "Granada CF")
+        self.assertEqual(row["regulation_score"], [3, 0])
+        self.assertTrue(row["awarded_result"])
+        self.assertEqual(row["result_status"], "awarded")
+
+
 if __name__ == "__main__":
     unittest.main()

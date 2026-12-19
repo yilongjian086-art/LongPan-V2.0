@@ -129,3 +129,20 @@ LongPan-V2.0/
 - [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50426153020)
 
 下一阶段建议：研究将动态 Elo 强度作为输入融入进球强度模型，构建保持比分矩阵与 W/D/L 一致性的混合模型；新增 2025-26 完整赛季可考虑作为锁定的时间外检验集，不用于开发调参。
+
+
+## V1.7：动态 Elo 融合比分模型（实验开发中）
+
+V1.6 的 Elo W/D/L 基准表现优于 Poisson，但不能直接替换生产 W/D/L，因为项目要求胜平负必须由比分矩阵推导。V1.7 因此将赛前动态 Elo 差加入双方进球强度的对数线性方程，联合拟合 Elo 系数与球队攻防参数，再由新比分矩阵统一生成比分和胜平负。
+
+- Elo 特征只使用比赛日期之前的结果；同日比赛先统一生成特征，之后统一更新评级。
+- 每个滚动折的 Elo 系数只用训练赛季拟合；评估赛季不参与拟合或调参。
+- 在与 V1.6 完全相同的 OOS fixture 上比较胜平负 Log Loss/Brier、精确比分 Log Loss、比分矩阵 Brier 和最高概率比分命中率。
+- 使用完整 league-season 区块进行 20,000 次配对 Bootstrap。
+- 新代码、测试、报告和输出均使用 V1.7 独立文件名；V1.6 生产基线和历史结果保持不变。
+- 当前 V1.7 仍为实验分支，必须等待自动化测试和完整回测通过，并审阅两个联赛的结果后，才讨论是否升级生产模型。
+
+代码与实验协议：
+- [V1.7 动态 Elo 融合比分模型](baseline/multileague_validation_v1/elo_integrated_scoreline_v17.py)
+- [V1.7 防泄漏与矩阵一致性测试](baseline/multileague_validation_v1/test_elo_integrated_scoreline_v17.py)
+- [V1.7 实验协议](baseline/multileague_validation_v1/PLAN.md)

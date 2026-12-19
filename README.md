@@ -105,23 +105,27 @@ LongPan-V2.0/
 每次 GitHub Actions 完成数据下载与回测后，会自动把原始 JSON 和生成的 CSV 提交回仓库；Actions Artifact 只作为额外备份，不作为唯一存档。原始数据、模型输出和代码分别管理，避免文件混杂。
 
 
-## V1.6：扩展至 2024-25 与赛季区块 Bootstrap（验证中）
+## V1.6：扩展至 2024-25 与赛季区块 Bootstrap（已完成）
 
 本阶段把英超、德甲的历史范围从 2015-16 至 2020-21 延伸到 2024-25，并在同一批样本外比赛上加入按完整赛季分组的配对 Bootstrap。
 
-- 新增 8 份原始 JSON：英超与德甲 2021-22、2022-23、2023-24、2024-25。
-- 新增数据的初步检查全部符合赛制预期：英超每季 380 场/20 队，德甲每季 306 场/18 队。
-- 十赛季原始数据合计 6,860 场；预期扩展窗口 OOS 为 5,488 场（英超 3,040、德甲 2,448）。
-- 模型结构、Poisson 正则化 alpha、Elo 参数和温度校准协议冻结，不根据新增评估赛季调参。
-- 区块 Bootstrap 在各联赛内部有放回抽取完整赛季，保留赛季内比赛相关性；每联赛只有 8 个 OOS 赛季区块，因此仍需谨慎解释区间。
-- V1.6 使用独立输出文件名，保留 V1.3–V1.5 历史结果。
+- 十赛季严格审计：英超 3,800 场、德甲 3,060 场，总计 6,860 场；20 个 league-season 全部通过，审计问题 0。
+- 扩展窗口 OOS 共 5,488 场（英超 3,040、德甲 2,448）。
+- 按完整 league-season 区块进行 20,000 次配对 Bootstrap；每联赛 8 个 OOS 赛季区块，整体 16 个分层区块。
+- 总体 Poisson Log Loss / Brier：1.002450 / 0.598122；Elo：0.986467 / 0.587222；频率基准：1.068768 / 0.646737。
+- 赛季区块 Bootstrap 显示 Elo 的 W/D/L Log Loss 与 Brier 在总体、英超、德甲均优于 Poisson，三个范围的 95% 区间均不跨 0。
+- Poisson 仍明显优于训练期频率基准；walk-forward 温度校准没有显示可靠改善。
+- Elo 只输出 W/D/L，不提供比分矩阵；不能直接替换 Poisson W/D/L，否则会违反“胜平负必须从同一张比分矩阵汇总”的约束。生产比分模型继续保留 Poisson。
+- 所有 V1.6 测试、严格审计、5,488 场回测、比较、区块 Bootstrap、GitHub 输出归档及 Artifact 备份均通过。V1.3–V1.5 历史输出未被覆盖。
 
-新增程序：
-- [V1.6 实验协议与验收状态](baseline/multileague_validation_v1/PLAN.md)
-- [V1.6 严格审计与滚动回测](baseline/multileague_validation_v1/run_multileague_v16.py)
-- [V1.6 Elo 与校准对照](baseline/multileague_validation_v1/elo_calibration_v16.py)
-- [赛季区块 Bootstrap](baseline/multileague_validation_v1/season_block_bootstrap.py)
-- [新增原始赛季数据](baseline/multileague_validation_v1/data/)
-- [V1.6 自动化工作流](.github/workflows/multileague-validation.yml)
+主要结果与代码：
+- [V1.6 完整实验报告](baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md)
+- [V1.6 实验协议与验收记录](baseline/multileague_validation_v1/PLAN.md)
+- [V1.6 逐场预测数据](baseline/multileague_validation_v1/outputs/multileague_v16_predictions.csv)
+- [V1.6 模型比较](baseline/multileague_validation_v1/outputs/multileague_v16_comparison.csv)
+- [V1.6 赛季区块 Bootstrap 区间](baseline/multileague_validation_v1/outputs/multileague_v16_season_block_bootstrap.csv)
+- [V1.6 严格数据审计](baseline/multileague_validation_v1/outputs/multileague_v16_data_audit.csv)
+- [V1.6 原始赛季数据](baseline/multileague_validation_v1/data/)
+- [成功的自动化验证记录](https://github.com/yilongjian086-art/LongPan-V2.0/actions/runs/50426153020)
 
-**当前状态：** 新数据和代码已归档，等待 GitHub Actions 完成严格审计、5,488 场样本外回测和区块 Bootstrap。验收前不改变生产 Poisson 基线。
+下一阶段建议：研究将动态 Elo 强度作为输入融入进球强度模型，构建保持比分矩阵与 W/D/L 一致性的混合模型；新增 2025-26 完整赛季可考虑作为锁定的时间外检验集，不用于开发调参。

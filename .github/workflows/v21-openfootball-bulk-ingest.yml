@@ -14,17 +14,18 @@ jobs:
       - name: Checkout audited V2.1 ingestion code
         uses: actions/checkout@v4
         with:
-          ref: 52891b9448dcd4c78f34e5326e5dee7bec9c3437
+          ref: 827aa5a3991d26297c7c352a842137a20a7f9fdd
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Download and canonicalize pinned OpenFootball archives
         working-directory: baseline/multileague_validation_v1
         run: python openfootball_bulk_ingest_v21.py --output-dir "$RUNNER_TEMP/longpan-openfootball-v21"
-      - name: Upload immutable raw and canonical dataset artifact
+      - name: Upload raw data and diagnostic manifest (including partial failures)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: longpan-openfootball-v21-${{ github.run_id }}
           path: ${{ runner.temp }}/longpan-openfootball-v21/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

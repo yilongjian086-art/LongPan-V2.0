@@ -42,6 +42,9 @@ jobs:
       - name: Run season-block bootstrap unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_season_block_bootstrap.py
+      - name: Run V1.7 Elo-integrated scoreline unit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_elo_integrated_scoreline_v17.py
       - name: Run V1.6 strict data audit and extended rolling backtest
         working-directory: baseline/multileague_validation_v1
         run: python run_multileague_v16.py
@@ -54,6 +57,9 @@ jobs:
       - name: Run paired season-block bootstrap inference
         working-directory: baseline/multileague_validation_v1
         run: python season_block_bootstrap.py
+      - name: Run V1.7 dynamic Elo-integrated scoreline experiment
+        working-directory: baseline/multileague_validation_v1
+        run: python elo_integrated_scoreline_v17.py
       - name: Archive generated audit and prediction outputs
         shell: bash
         run: |
@@ -62,6 +68,7 @@ jobs:
           cp baseline/multileague_validation_v1/outputs/*.csv "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md "$backup_dir"/
 
           # Rebase-free retry: always start from the newest remote branch and
           # reapply this run's deterministic generated outputs before pushing.
@@ -75,9 +82,11 @@ jobs:
             cp "$backup_dir"/*.csv baseline/multileague_validation_v1/outputs/
             cp "$backup_dir"/V1_5_ELO_CALIBRATION_REPORT.md baseline/multileague_validation_v1/
             cp "$backup_dir"/V1_6_ELO_CALIBRATION_REPORT.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md baseline/multileague_validation_v1/
             git add baseline/multileague_validation_v1/outputs/*.csv
             git add baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
             git add baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
+            git add baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md
 
             if git diff --cached --quiet; then
               echo "Generated outputs already match the remote branch."
@@ -105,4 +114,5 @@ jobs:
             baseline/multileague_validation_v1/outputs/
             baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
             baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
+            baseline/multileague_validation_v1/V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md
           if-no-files-found: warn

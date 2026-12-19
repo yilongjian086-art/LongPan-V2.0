@@ -101,7 +101,7 @@ jobs:
         run: python locked_holdout_v174.py
       - name: Run V1.7.5 2026-27 prospective-to-date validation
         working-directory: baseline/multileague_validation_v1
-        run: python prospective_validation_v175.py
+        run: python prospective_validation_v175.py --predictions-output /tmp/longpan-v175-ci-recomputed-predictions.csv
       - name: Run V1.7.6 training-only beta stability diagnostics
         working-directory: baseline/multileague_validation_v1
         run: python diagnose_policy_beta_stability_v176.py

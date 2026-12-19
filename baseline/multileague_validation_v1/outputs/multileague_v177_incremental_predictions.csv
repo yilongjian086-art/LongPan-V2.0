@@ -1,0 +1,1 @@
+model,league,season,match_id,date,home_team,away_team,actual_score,actual_class,elo_beta,lambda_home,lambda_away,p_home_win,p_draw,p_away_win,wdl_log_loss,wdl_brier,exact_score_probability,score_log_loss,score_brier,top_scoreline,top_scoreline_correct,matrix_sum,wdl_sum,score_matrix_json

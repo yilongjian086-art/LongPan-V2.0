@@ -1,0 +1,2 @@
+snapshot_id,cutoff,source_sha256,predictions_sha256,matches_added,cumulative_matches,recorded_on
+2026-12-18-baseline,2026-12-18,302e11d64ab9fd576a2f9d75e2ce2442f8d196763000a37254e951ac45b8357b,5835d690088b7550f514811c4fe20f3dda4d908ba76e79186a4bc082332b3674,268,268,2026-12-19

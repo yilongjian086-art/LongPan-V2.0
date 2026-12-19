@@ -236,15 +236,17 @@ def cluster_bootstrap_delta(
 ) -> tuple[float, float, float]:
     """Positive delta means candidate loss is lower than reference loss."""
     keys = ["league", "season", "match_id"]
-    merged = candidate[keys + [candidate_col]].merge(
-        reference[keys + [reference_col]],
+    left = candidate[keys + [candidate_col]].rename(columns={candidate_col: "candidate_loss"})
+    right = reference[keys + [reference_col]].rename(columns={reference_col: "reference_loss"})
+    merged = left.merge(
+        right,
         on=keys,
         how="inner",
         validate="one_to_one",
     )
     if len(merged) != len(candidate) or len(merged) != len(reference):
         raise AssertionError("Paired policy predictions are not aligned.")
-    merged["delta"] = merged[reference_col] - merged[candidate_col]
+    merged["delta"] = merged["reference_loss"] - merged["candidate_loss"]
     season_blocks = []
     for _, block in merged.groupby("season", sort=True):
         season_blocks.append((float(block.delta.sum()), len(block)))

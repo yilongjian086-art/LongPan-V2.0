@@ -150,15 +150,15 @@ def parse_football_txt(
                 season_start if month >= 7 else end_year
             )
             candidate = date(year, month, int(date_match.group("day")))
-            weekday = datetime.strptime(date_match.group("weekday"), "%a").weekday()
+            weekday = {"Mon": 0, "Tue": 1, "Wed": 2, "Thu": 3, "Fri": 4, "Sat": 5, "Sun": 6}[date_match.group("weekday").title()]
             resolved_date = candidate.isoformat() if candidate.weekday() == weekday else None
             continue
         awarded = "[awarded]" in line.lower()
-        parse_line = re.sub(r"\\s*\\[awarded\\]\\s*$", "", line, flags=re.I)
+        parse_line = re.sub(r"\s*\[awarded\]\s*$", "", line, flags=re.I)
         match = RESULT_RE.match(parse_line) or MATCH_RE.match(parse_line)
         if not match:
             no_score = re.match(
-                r"^\\s*(?:(?P<time>\\d{1,2}:\\d{2})\\s+)?(?P<home>.+?)\\s{2,}v\\s+(?P<away>.+?)\\s*$",
+                r"^\s*(?:(?P<time>\d{1,2}:\d{2})\s+)?(?P<home>.+?)\s{2,}v\s+(?P<away>.+?)\s*$",
                 parse_line,
             )
             if not no_score:

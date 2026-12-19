@@ -99,6 +99,8 @@ def normalize_open_matchday_results(
     raw_rows = 0
     for row_number, row in enumerate(reader, start=2):
         raw_rows += 1
+        if None in row:
+            raise ValueError(f"Row {row_number}: CSV contains unexpected extra fields.")
         try:
             match_date = date.fromisoformat(_required_text(row.get("date", ""), "date", row_number))
         except ValueError as exc:

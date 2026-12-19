@@ -75,5 +75,15 @@ class MatchSchemaV18Tests(unittest.TestCase):
             reconcile_overlapping_sources(primary, secondary)
 
 
+    def test_unexpected_extra_csv_fields_are_rejected(self):
+        content = BASE.replace(
+            b"Arsenal,Coventry,3,0,H,fixturedl",
+            b"Arsenal,Coventry,3,0,H,fixturedl,unexpected",
+        )
+        with self.assertRaisesRegex(ValueError, "unexpected extra fields"):
+            normalize(content)
+
+
+
 if __name__ == "__main__":
     unittest.main()

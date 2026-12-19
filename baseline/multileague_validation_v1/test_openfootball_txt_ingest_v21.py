@@ -75,6 +75,40 @@ class OpenFootballTxtIngestV21Tests(unittest.TestCase):
         self.assertIsNone(row["source_provenance"]["observed_at_utc"])
         self.assertFalse(row["pre_match_feature_eligible"])
 
+
+    def test_parses_real_openfootball_score_between_teams_layout(self):
+        source = """= Copa del Rey de España 2020/21
+▪ Preliminary round
+Wed Nov 11
+  18:00  AUGC Deportiva Ceuta     0-3  Racing Murcia FC
+         CF Rusadir               1-2  CD Rincón
+         CD Cardassar             -  AD CF Épila
+"""
+        result = parse_football_txt(source, **META)
+        self.assertEqual(result["fixture_count"], 3)
+        first, second, postponed = result["fixtures"]
+        self.assertEqual(first["home_team"], "AUGC Deportiva Ceuta")
+        self.assertEqual(first["away_team"], "Racing Murcia FC")
+        self.assertEqual(first["regulation_score"], [0, 3])
+        self.assertEqual(second["regulation_score"], [1, 2])
+        self.assertIsNone(postponed["regulation_score"])
+        self.assertEqual(postponed["score_status"], "unknown")
+        self.assertEqual(postponed["raw_score"], "-")
+
+    def test_parses_real_openfootball_extra_time_and_penalty_layout(self):
+        source = """= Copa del Rey 2020/21
+▪ Round 1
+Tue Dec 15
+  19:00  CD Marchamalo            2-3 a.e.t. (1-1, 0-1)  SD Huesca
+  20:00  Miengo FC                4-5 pen. 0-0 a.e.t. (0-0)  CD Marchamalo
+"""
+        rows = parse_football_txt(source, **META)["fixtures"]
+        self.assertEqual(rows[0]["extra_time_score"], [2, 3])
+        self.assertEqual(rows[0]["regulation_score"], [1, 1])
+        self.assertEqual(rows[0]["half_time_score"], [0, 1])
+        self.assertEqual(rows[1]["penalties_score"], [4, 5])
+        self.assertEqual(rows[1]["extra_time_score"], [0, 0])
+
     def test_rejects_empty_source_and_naive_capture_timestamp(self):
         with self.assertRaises(ValueError):
             parse_football_txt("", **META)

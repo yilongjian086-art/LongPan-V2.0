@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Prevent concurrent runs from racing while archiving generated CSV outputs.
+concurrency:
+  group: multileague-validation-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   cross-league-backtest:
     runs-on: ubuntu-latest
@@ -38,17 +43,36 @@ jobs:
         working-directory: baseline/multileague_validation_v1
         run: python benchmark_comparison.py
       - name: Archive generated audit and prediction outputs
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add baseline/multileague_validation_v1/outputs/*.csv
-          if git diff --cached --quiet; then
-            echo "No generated output changes to archive."
-          else
-            git commit -m "data: archive cross-league audit and rolling backtest"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
-          fi
+          set -euo pipefail
+          backup_dir="$(mktemp -d)"
+          cp baseline/multileague_validation_v1/outputs/*.csv "$backup_dir"/
+
+          # Rebase-free retry: always start from the newest remote branch and
+          # reapply this run's deterministic generated outputs before pushing.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp "$backup_dir"/*.csv baseline/multileague_validation_v1/outputs/
+            git add baseline/multileague_validation_v1/outputs/*.csv
+
+            if git diff --cached --quiet; then
+              echo "Generated outputs already match the remote branch."
+              exit 0
+            fi
+
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "data: archive cross-league audit and benchmark outputs"
+
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying against latest remote."
+          done
+          echo "Could not archive generated outputs after 5 attempts."
+          exit 1
       - name: Upload outputs as secondary backup
         if: always()
         uses: actions/upload-artifact@v4

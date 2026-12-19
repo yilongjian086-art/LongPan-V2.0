@@ -78,6 +78,16 @@ class SourceSnapshotIngestTests(unittest.TestCase):
             )
         self.assertFalse(self.archive.exists())
 
+    def test_retrieval_timestamp_must_be_utc_not_just_offset_aware(self):
+        with self.assertRaisesRegex(ValueError, "UTC"):
+            archive_snapshot(
+                self.source, self.archive, snapshot_id="epl-non-utc-time",
+                league="epl", season="2026-27", cutoff="2026-12-20",
+                source_name="provider",
+                retrieved_at_utc="2026-12-20T13:00:00+01:00",
+            )
+        self.assertFalse(self.archive.exists())
+
     def test_cutoff_must_use_canonical_iso_date(self):
         with self.assertRaisesRegex(ValueError, "canonical YYYY-MM-DD"):
             archive_snapshot(

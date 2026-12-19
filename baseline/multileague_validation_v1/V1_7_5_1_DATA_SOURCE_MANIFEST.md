@@ -7,19 +7,21 @@ Upstream commit: 9e3b6654e343f8d41039a02fdbe2032e256a904d
 
 ## Archived source snapshots
 
-| League | Type | Archived path | Upstream Git blob SHA | Raw SHA-256 | Rows/bytes |
-|---|---|---|---|---|---:|
-| EPL | results | data/epl_2026-27_results.csv | df1f16b3d1bc813030176a8b082eb34a979a9a44 | 760f8b10091ca9f4760951570942c7183d49d80a1b7972053a98884a9606ca6f | 150 rows / 15,352 bytes |
-| EPL | upcoming fixtures | data/epl_2026-27_upcoming_fixtures.csv | 64dc9b47664a640327306ace19f830253669bb42 | 156e29a841bf7e5c982284c54c4d2fc3a1817804bab026e17be103419a4773b1 | 9,109 bytes |
-| Bundesliga | results | data/bundesliga_2026-27_results.csv | 86c46bfcb5528b7a09ff9e631ee9d4ddf95c9156 | d216d3e7cbe5a5d7d986b877e0ae52124088c4ca51956cac9337421a84fe3a95 | 117 rows / 14,172 bytes |
-| Bundesliga | upcoming fixtures | data/bundesliga_2026-27_upcoming_fixtures.csv | 580f72524052e230bbfe2a66f563365f10d68f19 | 6e0488875bd132c7e53aa2d99e2072e1ac25a8c39f58a4a9de6c7de1c4b3d548 | 10,041 bytes |
-| Bundesliga | independently corroborated supplement | data/bundesliga_2026-12-18_supplement.csv | local archived snapshot | 9be2d1ab8626457daa991131dfddfc38db84e45b3986854beb926277f85d3849 | 1 row / 263 bytes |
+| League | Type | Archived path | Upstream Git blob SHA | Upstream size |
+|---|---|---|---|---:|
+| EPL | results | data/epl_2026-27_results.csv | df1f16b3d1bc813030176a8b082eb34a979a9a44 | 15,352 bytes |
+| EPL | upcoming fixtures | data/epl_2026-27_upcoming_fixtures.csv | 64dc9b47664a640327306ace19f830253669bb42 | 9,109 bytes |
+| Bundesliga | results | data/bundesliga_2026-27_results.csv | 86c46bfcb5528b7a09ff9e631ee9d4ddf95c9156 | 14,211 bytes |
+| Bundesliga | upcoming fixtures | data/bundesliga_2026-27_upcoming_fixtures.csv | 580f72524052e230bbfe2a66f563365f10d68f19 | 10,104 bytes |
+| Bundesliga | independently corroborated supplement | data/bundesliga_2026-12-18_supplement.csv | local archived snapshot | 1 row |
 
 Raw source URLs:
 - https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv
 - https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/fixtures_2627.csv
 - https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv
 - https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/fixtures_2627.csv
+
+The reproducible SHA-256 values are computed from the archived bytes by the V1.7.5 runner and written to outputs/multileague_v175_source_hashes.csv. This includes the raw input snapshots, alias table, 2025-26 training snapshots, and the cleaned historical training dataset. The upstream Git blob SHAs above identify the exact upstream source objects.
 
 ## Completed-match audit through cutoff
 

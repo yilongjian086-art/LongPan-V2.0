@@ -36,15 +36,25 @@
 5. 每场比赛的胜平负概率必须由同一张比分矩阵求和得到。
 6. 基础模型通过多联赛、多赛季验证前，不贸然加入阵容、伤停和战术变量。
 
-## 下一阶段：跨联赛验证（V1.3）
+## V1.3 / V1.4：跨联赛验证与基准对照（已完成）
 
-已完成英超与德甲 2015-16 至 2020-21 六赛季 OpenFootball 原始文件的可读取性及 FT 赛果完整数初审：英超每季 380 场，德甲每季 306 场。下一阶段将按相同时间切分、滚动回测和严格数据质量规则分别训练两个联赛，检验模型的跨联赛稳定性。
+- 英超、德甲 2015-16 至 2020-21 共 12 个赛季通过严格审计：4,116 场比赛，FT 比分完整，审计问题为 0。
+- 扩展窗口滚动样本外回测：英超 1,520 场、德甲 1,224 场，合计 2,744 场。
+- 每折建立只使用训练期胜平负频率的 Laplace 平滑基准，未使用评估赛季赛果。
+- LongPan Poisson 相比该简单基准，在两个联赛的总体 Log Loss 与 Brier 均有统计上明确的改善（配对 Bootstrap 95% CI 均低于 0）。
+- 个别赛季的区间跨 0，模型仍需在更多联赛和更新赛季验证；本结果不代表优于博彩市场赔率，也不代表可盈利。
 
-- [跨联赛验证计划与数据审计](baseline/multileague_validation_v1/PLAN.md)
+关键结果：总体 Poisson Log Loss 0.9972（基准 1.0705），Brier 0.5945（基准 0.6480），胜平负准确率 51.20%（基准 43.70%）。
+
+- [跨联赛计划与阶段进度](baseline/multileague_validation_v1/PLAN.md)
+- [V1.4 基准对照报告](baseline/multileague_validation_v1/V1_4_BENCHMARK_REPORT.md)
 - [通用多联赛清洗与滚动回测程序](baseline/multileague_validation_v1/run_multileague.py)
-- [自动化跨联赛验证工作流](.github/workflows/multileague-validation.yml)
+- [基准对照与配对 Bootstrap 程序](baseline/multileague_validation_v1/benchmark_comparison.py)
+- [严格审计与基准比较自动化工作流](.github/workflows/multileague-validation.yml)
+- [逐场样本外预测与基准概率](baseline/multileague_validation_v1/outputs/multileague_rolling_predictions.csv)
+- [联赛及赛季基准对照结果](baseline/multileague_validation_v1/outputs/multileague_benchmark_comparison.csv)
 
-在完成跨联赛样本外验证前，继续保留独立 Poisson 生产基线，不加入赔率、阵容或伤停变量。
+当前继续保留独立 Poisson 为生产基线。下一阶段先扩大跨联赛和跨时间验证，并检查概率校准；暂不加入赔率、盘口、阵容、伤停和战术变量。
 
 
 ## GitHub 文件归档规则

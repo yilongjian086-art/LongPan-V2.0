@@ -6,7 +6,7 @@ from provider_adapter_v18 import LocalFileAdapter
 from ingest_open_matchday_v18 import ingest_open_matchday
 
 
-class IngestOpenMatchdayV18Tests(unittest.TestCase):
+class IngestOpenMatchdayV18Tests(unittest.TestCase):\n    def test_rejects_season_label_not_supported_by_pinned_source(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            root = Path(tmp)\n            source = root / "source.csv"\n            source.write_text(\n                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"\n                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",\n                encoding="utf-8",\n            )\n            with self.assertRaisesRegex(ValueError, "supports season 2026-27 only"):\n                ingest_open_matchday(\n                    LocalFileAdapter(source, source_name="local-fixture"),\n                    league="epl", season="2025-26", cutoff="2026-12-18",\n                    snapshot_id="epl-wrong-season", archive_root=root / "archive",\n                    canonical_output=root / "canonical.csv",\n                )\n
     def test_end_to_end_fixture_ingestion_archives_and_writes_canonical_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -93,6 +93,7 @@ Wed Nov 11
         self.assertEqual(second["regulation_score"], [1, 2])
         self.assertIsNone(postponed["regulation_score"])
         self.assertEqual(postponed["score_status"], "unknown")
+        self.assertEqual(postponed["result_status"], "unknown")
         self.assertEqual(postponed["raw_score"], "-")
 
     def test_parses_real_openfootball_extra_time_and_penalty_layout(self):

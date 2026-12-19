@@ -98,40 +98,53 @@ def build_elo_predictions(matches: pd.DataFrame, config: dict) -> pd.DataFrame:
             ratings: dict[str, float] = {}
             train_diffs, train_outcomes = [], []
 
-            for match in train.itertuples(index=False):
-                home_rating = ratings.setdefault(match.home_team, INITIAL_RATING)
-                away_rating = ratings.setdefault(match.away_team, INITIAL_RATING)
-                difference = home_rating + HOME_ADVANTAGE - away_rating
-                outcome = actual_class(int(match.home_goals), int(match.away_goals))
-                train_diffs.append(difference)
-                train_outcomes.append(outcome)
-                update_ratings(ratings, match.home_team, match.away_team, outcome)
+            # Fixtures sharing a date are treated as simultaneous because source data
+            # does not provide reliable kickoff timestamps. No same-day result can
+            # influence another same-day prediction.
+            for _, day in train.groupby("date", sort=True):
+                day_items = []
+                for match in day.itertuples(index=False):
+                    home_rating = ratings.setdefault(match.home_team, INITIAL_RATING)
+                    away_rating = ratings.setdefault(match.away_team, INITIAL_RATING)
+                    difference = home_rating + HOME_ADVANTAGE - away_rating
+                    outcome = actual_class(int(match.home_goals), int(match.away_goals))
+                    train_diffs.append(difference)
+                    train_outcomes.append(outcome)
+                    day_items.append((match.home_team, match.away_team, outcome))
+                for home_team, away_team, outcome in day_items:
+                    update_ratings(ratings, home_team, away_team, outcome)
 
             draw_parameter = fit_draw_parameter(np.asarray(train_diffs), np.asarray(train_outcomes))
-            for match in evaluation.itertuples(index=False):
-                home_rating = ratings.setdefault(match.home_team, INITIAL_RATING)
-                away_rating = ratings.setdefault(match.away_team, INITIAL_RATING)
-                difference = home_rating + HOME_ADVANTAGE - away_rating
-                probs = elo_probabilities(difference, draw_parameter)
-                outcome = actual_class(int(match.home_goals), int(match.away_goals))
-                rows.append({
-                    "league": league,
-                    "season": season,
-                    "date": pd.Timestamp(match.date).date().isoformat(),
-                    "home_team": match.home_team,
-                    "away_team": match.away_team,
-                    "actual_class": outcome,
-                    "elo_rating_difference_pre_match": difference,
-                    "elo_draw_parameter": draw_parameter,
-                    "elo_p_home_win": float(probs[0]),
-                    "elo_p_draw": float(probs[1]),
-                    "elo_p_away_win": float(probs[2]),
-                    "elo_probability_sum": float(probs.sum()),
-                    "elo_home_rating_pre_match": home_rating,
-                    "elo_away_rating_pre_match": away_rating,
-                })
-                # The current result changes ratings only for later fixtures.
-                update_ratings(ratings, match.home_team, match.away_team, outcome)
+            for _, day in evaluation.groupby("date", sort=True):
+                day_items = []
+                day_rows = []
+                for match in day.itertuples(index=False):
+                    home_rating = ratings.setdefault(match.home_team, INITIAL_RATING)
+                    away_rating = ratings.setdefault(match.away_team, INITIAL_RATING)
+                    difference = home_rating + HOME_ADVANTAGE - away_rating
+                    probs = elo_probabilities(difference, draw_parameter)
+                    outcome = actual_class(int(match.home_goals), int(match.away_goals))
+                    day_rows.append({
+                        "league": league,
+                        "season": season,
+                        "date": pd.Timestamp(match.date).date().isoformat(),
+                        "home_team": match.home_team,
+                        "away_team": match.away_team,
+                        "actual_class": outcome,
+                        "elo_rating_difference_pre_match": difference,
+                        "elo_draw_parameter": draw_parameter,
+                        "elo_p_home_win": float(probs[0]),
+                        "elo_p_draw": float(probs[1]),
+                        "elo_p_away_win": float(probs[2]),
+                        "elo_probability_sum": float(probs.sum()),
+                        "elo_home_rating_pre_match": home_rating,
+                        "elo_away_rating_pre_match": away_rating,
+                    })
+                    day_items.append((match.home_team, match.away_team, outcome))
+                rows.extend(day_rows)
+                # Apply all results only after every fixture on this date was predicted.
+                for home_team, away_team, outcome in day_items:
+                    update_ratings(ratings, home_team, away_team, outcome)
 
     result = pd.DataFrame(rows)
     if result.empty:

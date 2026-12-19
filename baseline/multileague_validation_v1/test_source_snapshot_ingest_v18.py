@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from source_snapshot_ingest_v18 import archive_snapshot, read_manifest, sha256_file
@@ -40,6 +41,24 @@ class SourceSnapshotIngestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already exists"):
             self.archive_one()
         self.assertEqual(read_manifest(self.archive / "snapshot_manifest.jsonl"), [first])
+
+    def test_concurrent_distinct_snapshots_keep_manifest_records_intact(self):
+        def write_snapshot(index):
+            return archive_snapshot(
+                self.source, self.archive, snapshot_id=f"epl-2026-12-20-{index:02d}",
+                league="EPL", season="2026-27", cutoff="2026-12-20",
+                source_name="provider.example/results.csv",
+                retrieved_at_utc="2026-12-20T12:00:00+00:00",
+            )
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            records = list(pool.map(write_snapshot, range(8)))
+
+        manifest_rows = read_manifest(self.archive / "snapshot_manifest.jsonl")
+        self.assertEqual(len(records), 8)
+        self.assertEqual({row["snapshot_id"] for row in manifest_rows},
+                         {row["snapshot_id"] for row in records})
+        self.assertEqual(len({row["snapshot_id"] for row in manifest_rows}), 8)
 
     def test_invalid_cutoff_is_rejected_before_archive(self):
         with self.assertRaises(ValueError):

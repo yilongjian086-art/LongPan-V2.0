@@ -1,6 +1,6 @@
 # LongPan V1.7.5 - 2026-27 prospective-to-date validation protocol
 
-Protocol frozen on 2026-12-19 before retrieving or evaluating 2026-27 season results.
+Protocol originally frozen on 2026-12-19 before scoring 2026-27 results; cutoff clarified to 2026-12-18 in V1.7.5.1 before model scoring.
 
 ## Purpose
 

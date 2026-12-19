@@ -28,3 +28,6 @@ jobs:
       - name: Run V2.1 OpenFootball JSON and TXT ingestion contract tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_openfootball_ingest_v21.py
+      - name: Run V2.1 team identity and match audit tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_v21_data_audit.py

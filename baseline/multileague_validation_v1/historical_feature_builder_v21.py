@@ -94,6 +94,7 @@ def audit_archive(data_dir: str | Path) -> dict[str, Any]:
             totals["matches"] += len(matches)
             totals["complete_ft_scores"] += complete_scores
             totals["valid_fixture_identity_rows"] += valid_fixture_rows
+            totals["eligible_timestamped_prematch_feature_rows"] += 0
             if len(matches) != expected_matches:
                 totals["season_count_review"] += 1
 

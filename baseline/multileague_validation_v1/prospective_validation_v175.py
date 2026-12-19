@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -468,6 +469,29 @@ def build_bootstrap(predictions: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def build_source_hashes() -> pd.DataFrame:
+    paths = [
+        ROOT / "team_name_aliases.csv",
+        ROOT / "data" / "epl_2025-26_full.json",
+        ROOT / "data" / "bundesliga_2025-26_full.json",
+        ROOT / "data" / "epl_2026-27_results.csv",
+        ROOT / "data" / "epl_2026-27_upcoming_fixtures.csv",
+        ROOT / "data" / "bundesliga_2026-27_results.csv",
+        ROOT / "data" / "bundesliga_2026-27_upcoming_fixtures.csv",
+        ROOT / "data" / "bundesliga_2026-12-18_supplement.csv",
+        OUT / "multileague_v16_matches_clean.csv",
+    ]
+    rows = []
+    for path in paths:
+        payload = path.read_bytes()
+        rows.append({
+            "path": str(path.relative_to(ROOT)),
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+        })
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     aliases = load_aliases(ROOT / "team_name_aliases.csv")
@@ -486,6 +510,7 @@ def main() -> None:
     summaries = summarize_predictions(predictions)
     bootstrap = build_bootstrap(predictions)
     coefficient_frame = pd.concat(coefficients, ignore_index=True)
+    source_hashes = build_source_hashes()
 
     expected_test = 150 + 118
     if len(test) != expected_test or len(predictions) != expected_test * 3:
@@ -500,6 +525,7 @@ def main() -> None:
     summaries.to_csv(OUT / "multileague_v175_prospective_summary.csv", index=False)
     bootstrap.to_csv(OUT / "multileague_v175_prospective_bootstrap.csv", index=False)
     coefficient_frame.to_csv(OUT / "multileague_v175_coefficients.csv", index=False)
+    source_hashes.to_csv(OUT / "multileague_v175_source_hashes.csv", index=False)
 
     report = [
         "# LongPan V1.7.5 - 2026-27 prospective-to-date validation",
@@ -518,6 +544,9 @@ def main() -> None:
         "",
         "## Prospective source audit",
         test_audit.to_string(index=False),
+        "",
+        "## Archived input SHA-256",
+        source_hashes.to_string(index=False),
         "",
         "## Metrics by league",
         summaries.to_string(index=False),

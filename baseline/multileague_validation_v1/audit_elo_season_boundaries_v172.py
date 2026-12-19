@@ -99,16 +99,20 @@ def main():
     pre = pd.concat(features, ignore_index=True)
     first_date = matches.groupby(["league", "season"]).date.min().rename("season_start").reset_index()
     first_ids = matches.merge(first_date, on=["league", "season"], how="left")
-    first_ids = first_ids[first_ids.date == first_ids.season_start][["league", "season", "match_id"]]
+    first_ids = first_ids[first_ids.date == first_ids.season_start][
+        ["league", "season", "match_id", "home_team", "away_team"]
+    ]
     first_feature = first_ids.merge(pre, on="match_id", how="left", validate="one_to_one")
-    # At least one first-day fixture per team should be consistent with the
-    # recorded pre-season rating; this is a cross-check, not a requirement that
-    # every team plays on the first calendar day.
-    team_first = []
-    for row in first_feature.itertuples(index=False):
-        team_first.append((row.league, row.season, row.elo_home_pre, row.elo_away_pre))
-    if not team_first:
+    boundary_lookup = audit.set_index(["league", "season", "team"])["elo_rating_at_season_start"]
+    if first_feature.empty:
         raise AssertionError("Could not find first-date pre-match Elo features.")
+    for row in first_feature.itertuples(index=False):
+        expected_home = float(boundary_lookup.loc[(row.league, row.season, row.home_team)])
+        expected_away = float(boundary_lookup.loc[(row.league, row.season, row.away_team)])
+        if abs(float(row.elo_home_pre) - expected_home) > 1e-9:
+            raise AssertionError("Home pre-match Elo does not match season-boundary ledger.")
+        if abs(float(row.elo_away_pre) - expected_away) > 1e-9:
+            raise AssertionError("Away pre-match Elo does not match season-boundary ledger.")
 
     OUT.mkdir(exist_ok=True)
     audit.to_csv(OUT / "multileague_v172_season_boundary_audit.csv", index=False)

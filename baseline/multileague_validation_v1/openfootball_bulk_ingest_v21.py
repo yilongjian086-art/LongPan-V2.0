@@ -69,6 +69,7 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
   url=f"https://raw.githubusercontent.com/{repo}/{sha}/{path}"
   seed=f"{item['competition_id']}|{item['season']}|{repo}|{sha}|{path}"
   snapshot_id="of-"+hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
+  raw_path=None; raw_sha=None
   try:
    raw=_download(url); raw_sha=hashlib.sha256(raw).hexdigest()
    raw_path=Path("raw")/_safe(item["competition_id"])/item["season"]/Path(path).name
@@ -86,7 +87,7 @@ def run_bulk_ingest(output_dir: str | Path) -> dict[str,Any]:
    manifest["entries"].append({**item,"source_snapshot_id":snapshot_id,"source_url":url,"raw_source_sha256":raw_sha,"raw_bytes":len(raw),"fixture_rows":len(fixtures),"unresolved_outcome_rows":unresolved,"raw_output_path":raw_path.as_posix(),"canonical_output_path":canonical_path.as_posix(),"status":"ingested"})
    manifest["completed_count"]+=1
   except Exception as exc:
-   manifest["errors"].append({**item,"source_url":url,"status":"failed","raw_output_path":raw_path.as_posix() if "raw_path" in locals() and (output/raw_path).is_file() else None,"raw_source_sha256":raw_sha if "raw_sha" in locals() else None,"error_type":type(exc).__name__,"error":str(exc)})
+   manifest["errors"].append({**item,"source_url":url,"status":"failed","raw_output_path":raw_path.as_posix() if raw_path is not None and (output/raw_path).is_file() else None,"raw_source_sha256":raw_sha,"error_type":type(exc).__name__,"error":str(exc)})
  manifest_path=output/"ingestion_manifest.json"
  _atomic_write(manifest_path,(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode("utf-8"))
  if manifest["errors"] or manifest["completed_count"]!=len(plan):

@@ -93,3 +93,41 @@
 ## 本阶段边界
 
 本阶段不加入赔率、盘口、阵容、伤停、球员犯规率、脚下技术或教练战术变量。只有基础模型在不同联赛中完成可复现验证后，才进入这些信息层。
+
+
+## V1.5 Elo 基准与概率校准（实现中）
+
+### 实验目标
+
+在 V1.4 简单联赛频率基准之外，加入一个独立的动态球队强度基准 Elo，并检查 Poisson 概率是否需要时间安全的校准。此阶段继续使用原有英超、德甲数据和相同 expanding-window OOS 比赛。
+
+### Elo 固定协议
+
+- 每队初始 Elo = 1500；训练窗口中未出现的升班马保持中性评级。
+- 主场优势固定为 65 Elo 分，K 因子固定为 20，不在评估赛季调参。
+- 使用 Davidson 三分类形式，将主胜、平局、客胜概率直接建模；平局参数仅在每个滚动折的训练比赛中拟合。
+- Elo 评级按日期推进；同一日期的比赛先全部生成赛前概率，再统一更新赛果。源数据没有可靠开球时间，因此禁止同日比赛之间互相泄漏。
+- 每场 OOS 预测均在当前比赛赛果更新评级之前生成；当前赛果只影响之后日期的比赛。
+
+### 概率校准协议
+
+- 使用温度缩放检查 Poisson 的 W/D/L 概率。
+- 每个联赛单独按赛季滚动；某评估赛季的温度参数只能用该联赛更早 OOS 赛季的预测和结果拟合。
+- 每个联赛首个 OOS 赛季没有历史 OOS 校准样本，保持温度 1.0，不使用当前评估赛季拟合。
+- 输出原始概率、校准概率、温度参数、校准历史样本量和 one-vs-rest 可靠性分箱。
+
+### 主要比较
+
+- 同一批 OOS 比赛比较 Poisson、Elo、训练期 W/D/L 频率基准和 walk-forward calibrated Poisson。
+- 输出总体、联赛、联赛/赛季 Log Loss、Brier、准确率，以及 Poisson 相对其他方法的配对 Bootstrap 95% 区间。
+- 校准模型只有在 OOS Log Loss、Brier 和可靠性分箱共同支持时才考虑采纳；不以准确率单项或单一 ECE 指标决定。
+
+### 交付文件
+
+- `elo_calibration.py`：Elo、walk-forward 温度校准、模型比较和可靠性表。
+- `test_elo_calibration.py`：Elo概率、评级更新、训练拟合、滚动预测和校准防泄漏测试。
+- `outputs/multileague_v15_predictions.csv`
+- `outputs/multileague_v15_comparison.csv`
+- `outputs/multileague_v15_reliability.csv`
+- `V1_5_ELO_CALIBRATION_REPORT.md`
+

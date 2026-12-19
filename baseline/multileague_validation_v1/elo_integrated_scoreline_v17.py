@@ -306,23 +306,43 @@ def main() -> None:
             "v17_top_scoreline_accuracy": block.top_scoreline_correct.mean(),
             "v17_mean_elo_beta": block.elo_beta.mean(),
         })
+    for (league, season), block in candidate.groupby(["league", "season"], sort=True):
+        comparison.append({
+            "scope": f"{league}/{season}", "matches": len(block),
+            "v16_wdl_log_loss": block.base_wdl_log_loss.mean(), "v17_wdl_log_loss": block.wdl_log_loss.mean(),
+            "v16_wdl_brier": block.base_wdl_brier.mean(), "v17_wdl_brier": block.wdl_brier.mean(),
+            "v16_score_log_loss": block.base_score_log_loss.mean(), "v17_score_log_loss": block.score_log_loss.mean(),
+            "v16_score_brier": block.base_score_brier.mean(), "v17_score_brier": block.score_brier.mean(),
+            "v16_top_scoreline_accuracy": block.base_top_scoreline_correct.mean(),
+            "v17_top_scoreline_accuracy": block.top_scoreline_correct.mean(),
+            "v17_mean_elo_beta": block.elo_beta.mean(),
+        })
     comparisons = pd.DataFrame(comparison)
     bootstrap_rows = []
-    for index, (metric, cand_ll, cand_br, base_ll, base_br) in enumerate([
-        ("wdl", "wdl_log_loss", "wdl_brier", "base_wdl_log_loss", "base_wdl_brier"),
-        ("scoreline", "score_log_loss", "score_brier", "base_score_log_loss", "base_score_brier"),
-    ]):
-        ci = paired_cluster_bootstrap(candidate, cand_ll, cand_br, base_ll, base_br, 20261230 + index)
-        bootstrap_rows.append({
-            "metric": metric,
-            "delta_v16_minus_v17_log_loss": ci[0],
-            "log_loss_ci95_low": ci[1],
-            "log_loss_ci95_high": ci[2],
-            "delta_v16_minus_v17_brier": ci[3],
-            "brier_ci95_low": ci[4],
-            "brier_ci95_high": ci[5],
-            "resampling_unit": "league-season",
-        })
+    bootstrap_scopes = [("OVERALL", candidate)] + [
+        (league, block) for league, block in candidate.groupby("league", sort=True)
+    ]
+    for scope_index, (scope, scope_frame) in enumerate(bootstrap_scopes):
+        for metric_index, (metric, cand_ll, cand_br, base_ll, base_br) in enumerate([
+            ("wdl", "wdl_log_loss", "wdl_brier", "base_wdl_log_loss", "base_wdl_brier"),
+            ("scoreline", "score_log_loss", "score_brier", "base_score_log_loss", "base_score_brier"),
+        ]):
+            ci = paired_cluster_bootstrap(
+                scope_frame, cand_ll, cand_br, base_ll, base_br,
+                20261230 + scope_index * 100 + metric_index,
+            )
+            bootstrap_rows.append({
+                "scope": scope,
+                "metric": metric,
+                "delta_v16_minus_v17_log_loss": ci[0],
+                "log_loss_ci95_low": ci[1],
+                "log_loss_ci95_high": ci[2],
+                "delta_v16_minus_v17_brier": ci[3],
+                "brier_ci95_low": ci[4],
+                "brier_ci95_high": ci[5],
+                "resampling_unit": "league-season",
+                "bootstrap_replicates": 20000,
+            })
     OUT.mkdir(exist_ok=True)
     candidate.to_csv(OUT / "multileague_v17_predictions.csv", index=False)
     comparisons.to_csv(OUT / "multileague_v17_comparison.csv", index=False)
@@ -338,14 +358,15 @@ def main() -> None:
         "- V1.6 Poisson and V1.7 predictions are compared on exactly the same OOS fixtures. W/D/L is always summed from the model's own score matrix.",
         "- Scoreline Log Loss uses the probability assigned to the observed exact score. Scoreline Brier uses a fixed 41x41 score grid.",
         "- Bootstrap resamples complete league-season blocks within each league (20,000 replicates).", "",
-        "## Overall and league metrics",
+        "## Overall, league and league-season metrics",
         comparisons.to_string(index=False), "",
-        "## Season-block paired bootstrap",
+        "## Overall and per-league season-block paired bootstrap",
         pd.DataFrame(bootstrap_rows).to_string(index=False), "",
         "Positive V1.6-minus-V1.7 delta means V1.7 has lower loss. The small number of season clusters requires cautious interpretation.",
         "",
         "## Production decision",
-        "V1.7 remains experimental until both leagues and both W/D/L and exact-score metrics show consistent out-of-sample improvement with season-block intervals excluding zero. V1.6 remains the production baseline unless that gate is met.",
+        "The pooled result is not sufficient for promotion. Each league must be reviewed independently; a gain concentrated in one league does not establish cross-league robustness.",
+        "V1.7 remains experimental until both leagues show consistent out-of-sample improvement in W/D/L and exact-score metrics with season-block intervals excluding zero. V1.6 remains the production baseline unless that gate is met.",
     ]
     (ROOT / "V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print(comparisons.to_string(index=False))

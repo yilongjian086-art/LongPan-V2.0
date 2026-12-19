@@ -84,10 +84,10 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             )
             output = root / "canonical.csv"
             audit = output.with_suffix(".csv.audit.json")
-            real_replace = os.replace
+            real_link = os.link
             with patch(
-                "ingest_open_matchday_v18.os.replace",
-                side_effect=[real_replace, OSError("simulated audit publish failure")],
+                "ingest_open_matchday_v18.os.link",
+                side_effect=[real_link, OSError("simulated audit publish failure")],
             ):
                 with self.assertRaisesRegex(OSError, "simulated audit publish failure"):
                     ingest_open_matchday(
@@ -100,6 +100,29 @@ class IngestOpenMatchdayV18Tests(unittest.TestCase):
             self.assertFalse(audit.exists())
             self.assertFalse(list(root.glob(".canonical-staging-*")))
             self.assertFalse(list(root.glob(".audit-staging-*")))
+
+
+    def test_existing_audit_output_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            source.write_text(
+                "gw,date,home,away,ft_home,ft_away,ft_result,source\\n"
+                "1,2026-08-21,Arsenal,Coventry,3,0,H,fixturedl\\n",
+                encoding="utf-8",
+            )
+            output = root / "canonical.csv"
+            audit = output.with_suffix(".csv.audit.json")
+            audit.write_text("preserve-audit", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                ingest_open_matchday(
+                    LocalFileAdapter(source, source_name="local-fixture"),
+                    league="epl", season="2026-27", cutoff="2026-12-18",
+                    snapshot_id="epl-existing-audit-001", archive_root=root / "archive",
+                    canonical_output=output,
+                )
+            self.assertFalse(output.exists())
+            self.assertEqual(audit.read_text(encoding="utf-8"), "preserve-audit")
 
 
 if __name__ == "__main__":

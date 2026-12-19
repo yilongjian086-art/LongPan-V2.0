@@ -37,47 +37,47 @@ data/bundesliga_2026-27_upcoming_fixtures.csv   10104 6e0488875bd132c7e53aa2d99e
 
 ## Metrics by league
                         model     league  matches  wdl_log_loss  wdl_brier  score_log_loss  score_brier  top_scoreline_accuracy
-       policy_a_carry_forward bundesliga      118      0.987856   0.591883        3.369113     0.957971                0.067797
-       policy_a_carry_forward        epl      150      1.077338   0.651106        3.061658     0.940478                0.146667
-policy_b_season_regression_10 bundesliga      118      0.986238   0.590446        3.365881     0.957945                0.067797
-policy_b_season_regression_10        epl      150      1.067929   0.645046        3.047731     0.939507                0.140000
-      v16_independent_poisson bundesliga      118      0.990925   0.594148        3.374779     0.958419                0.067797
-      v16_independent_poisson        epl      150      1.088896   0.659781        3.077836     0.940879                0.120000
-       policy_a_carry_forward    OVERALL      268      1.037940   0.625030        3.197030     0.948180                0.111940
-policy_b_season_regression_10    OVERALL      268      1.031961   0.621006        3.187812     0.947625                0.108209
-      v16_independent_poisson    OVERALL      268      1.045759   0.630883        3.208580     0.948602                0.097015
+       policy_a_carry_forward bundesliga      118      0.987854   0.591881        3.369111     0.957971                0.067797
+       policy_a_carry_forward        epl      150      1.077341   0.651108        3.061662     0.940478                0.146667
+policy_b_season_regression_10 bundesliga      118      0.986240   0.590448        3.365886     0.957945                0.067797
+policy_b_season_regression_10        epl      150      1.067930   0.645046        3.047733     0.939507                0.140000
+      v16_independent_poisson bundesliga      118      0.990924   0.594148        3.374781     0.958419                0.067797
+      v16_independent_poisson        epl      150      1.088892   0.659778        3.077833     0.940879                0.120000
+       policy_a_carry_forward    OVERALL      268      1.037940   0.625030        3.197031     0.948180                0.111940
+policy_b_season_regression_10    OVERALL      268      1.031962   0.621007        3.187815     0.947625                0.108209
+      v16_independent_poisson    OVERALL      268      1.045757   0.630881        3.208579     0.948602                0.097015
 
 ## Paired match-date block bootstrap
 - Positive reference-minus-candidate loss deltas favor Policy B; for top-scoreline accuracy, positive candidate-minus-reference deltas favor Policy B.
 - The intervals describe within-period date-block variation, not season-to-season uncertainty.
     league                     candidate               reference                 metric  delta_favors_candidate  ci95_low  ci95_high  positive_favors_candidate  resampling_unit  date_clusters  bootstrap_replicates
-bundesliga policy_b_season_regression_10  policy_a_carry_forward           wdl_log_loss                0.001618 -0.001635   0.004905                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10  policy_a_carry_forward         score_log_loss                0.003231 -0.001399   0.008170                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10  policy_a_carry_forward              wdl_brier                0.001437 -0.000919   0.003794                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10  policy_a_carry_forward            score_brier                0.000026 -0.000336   0.000382                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10  policy_a_carry_forward           wdl_log_loss                0.001613 -0.001633   0.004895                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10  policy_a_carry_forward         score_log_loss                0.003224 -0.001398   0.008147                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10  policy_a_carry_forward              wdl_brier                0.001432 -0.000920   0.003788                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10  policy_a_carry_forward            score_brier                0.000026 -0.000336   0.000381                       True match_date_block             40                 20000
 bundesliga policy_b_season_regression_10  policy_a_carry_forward top_scoreline_accuracy                0.000000  0.000000   0.000000                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10 v16_independent_poisson           wdl_log_loss                0.004687 -0.006093   0.015095                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10 v16_independent_poisson         score_log_loss                0.008898 -0.004166   0.022310                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10 v16_independent_poisson              wdl_brier                0.003702 -0.003854   0.010904                       True match_date_block             40                 20000
-bundesliga policy_b_season_regression_10 v16_independent_poisson            score_brier                0.000474 -0.000415   0.001400                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10 v16_independent_poisson           wdl_log_loss                0.004684 -0.006094   0.015087                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10 v16_independent_poisson         score_log_loss                0.008895 -0.004167   0.022300                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10 v16_independent_poisson              wdl_brier                0.003699 -0.003856   0.010902                       True match_date_block             40                 20000
+bundesliga policy_b_season_regression_10 v16_independent_poisson            score_brier                0.000474 -0.000414   0.001400                       True match_date_block             40                 20000
 bundesliga policy_b_season_regression_10 v16_independent_poisson top_scoreline_accuracy                0.000000  0.000000   0.000000                       True match_date_block             40                 20000
-       epl policy_b_season_regression_10  policy_a_carry_forward           wdl_log_loss                0.009409  0.002675   0.016232                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10  policy_a_carry_forward         score_log_loss                0.013927  0.006479   0.021495                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10  policy_a_carry_forward              wdl_brier                0.006061  0.001841   0.010221                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10  policy_a_carry_forward            score_brier                0.000970  0.000421   0.001510                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10  policy_a_carry_forward           wdl_log_loss                0.009411  0.002676   0.016235                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10  policy_a_carry_forward         score_log_loss                0.013929  0.006481   0.021501                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10  policy_a_carry_forward              wdl_brier                0.006062  0.001842   0.010222                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10  policy_a_carry_forward            score_brier                0.000971  0.000421   0.001510                       True match_date_block             46                 20000
        epl policy_b_season_regression_10  policy_a_carry_forward top_scoreline_accuracy               -0.006667 -0.021279   0.000000                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10 v16_independent_poisson           wdl_log_loss                0.020967  0.000210   0.043652                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10 v16_independent_poisson         score_log_loss                0.030104  0.001974   0.060417                       True match_date_block             46                 20000
-       epl policy_b_season_regression_10 v16_independent_poisson              wdl_brier                0.014735 -0.000149   0.030571                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10 v16_independent_poisson           wdl_log_loss                0.020963  0.000208   0.043647                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10 v16_independent_poisson         score_log_loss                0.030100  0.001970   0.060408                       True match_date_block             46                 20000
+       epl policy_b_season_regression_10 v16_independent_poisson              wdl_brier                0.014732 -0.000151   0.030567                       True match_date_block             46                 20000
        epl policy_b_season_regression_10 v16_independent_poisson            score_brier                0.001372 -0.000644   0.003479                       True match_date_block             46                 20000
        epl policy_b_season_regression_10 v16_independent_poisson top_scoreline_accuracy                0.020000 -0.013514   0.055556                       True match_date_block             46                 20000
 
 ## Fitted training-only Elo coefficients
                        policy     league  training_matches training_first_season training_last_season  elo_beta  base_decay  absence_extra_decay  alpha unseen_test_teams  unseen_team_initial_elo  unseen_team_attack_defence_offsets
-       policy_a_carry_forward bundesliga              3366               2015-16              2025-26  0.255965         0.0                  0.0   0.08        Elversberg                     1500                                   0
-       policy_a_carry_forward        epl              4180               2015-16              2025-26  0.470023         0.0                  0.0   0.08     Coventry City                     1500                                   0
-policy_b_season_regression_10 bundesliga              3366               2015-16              2025-26  0.281324         0.1                  0.0   0.08        Elversberg                     1500                                   0
-policy_b_season_regression_10        epl              4180               2015-16              2025-26  0.535295         0.1                  0.0   0.08     Coventry City                     1500                                   0
+       policy_a_carry_forward bundesliga              3366               2015-16              2025-26  0.255973         0.0                  0.0   0.08        Elversberg                     1500                                   0
+       policy_a_carry_forward        epl              4180               2015-16              2025-26  0.470022         0.0                  0.0   0.08     Coventry City                     1500                                   0
+policy_b_season_regression_10 bundesliga              3366               2015-16              2025-26  0.281289         0.1                  0.0   0.08        Elversberg                     1500                                   0
+policy_b_season_regression_10        epl              4180               2015-16              2025-26  0.535286         0.1                  0.0   0.08     Coventry City                     1500                                   0
 
 ## Production boundary
 This partial-season check is not a full-season independent test. V1.6 independent Poisson remains the production baseline.

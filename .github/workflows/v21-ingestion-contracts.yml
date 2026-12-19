@@ -1,0 +1,30 @@
+name: V2.1 ingestion contracts
+
+on:
+  pull_request:
+    paths:
+      - "baseline/multileague_validation_v1/openfootball_ingest_v21.py"
+      - "baseline/multileague_validation_v1/test_openfootball_ingest_v21.py"
+      - ".github/workflows/v21-ingestion-contracts.yml"
+  push:
+    branches:
+      - "feature/v21-ingestion-contracts"
+    paths:
+      - "baseline/multileague_validation_v1/openfootball_ingest_v21.py"
+      - "baseline/multileague_validation_v1/test_openfootball_ingest_v21.py"
+      - ".github/workflows/v21-ingestion-contracts.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ingestion-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run V2.1 OpenFootball JSON and TXT ingestion contract tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_openfootball_ingest_v21.py

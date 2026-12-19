@@ -234,3 +234,54 @@
 - Elo 当前只产生胜平负概率，没有比分矩阵；不能把 Elo 的 W/D/L 直接替换进 Poisson 比分矩阵，否则会破坏“胜平负必须由同一张比分矩阵汇总”的项目约束。
 - 当前继续使用 Poisson 生成比分矩阵与其派生 W/D/L；Elo 保留为强 W/D/L 对照基准。
 - 下一阶段应研究将动态 Elo 信息融入进球强度/比分矩阵的混合模型，所有 W/D/L 仍从混合模型自己的比分矩阵汇总，并采用冻结的时间外测试。
+
+
+## V1.7 动态 Elo 融合比分模型（实验开发中）
+
+### 研究问题
+
+V1.6 显示动态 Elo 的胜平负概率在两个联赛均优于当前 Poisson 派生胜平负，但 Elo 没有比分矩阵。本阶段检验：把赛前 Elo 实力差作为输入，能否改善 Poisson 的进球强度，同时仍由同一张比分矩阵生成比分概率和胜平负概率。
+
+### 固定模型形式
+
+- 赛前 Elo 差：z = (Elo_home + 65 - Elo_away) / 400。
+- 主队进球强度：log(lambda_home) = mu + home_adv + attack_home - defence_away + beta * z。
+- 客队进球强度：log(lambda_away) = mu + attack_away - defence_home - beta * z。
+- mu、主场优势、球队攻防效应和 Elo 系数 beta 在每个滚动训练折中联合拟合；训练目标为双边独立 Poisson 进球似然，沿用 alpha=0.08 正则化。
+- Elo 仍使用固定初始评级 1500、主场优势 65、K 因子 20；不根据评估赛季调整这些参数。
+
+### 防泄漏规则
+
+- 每个联赛按日期排序生成赛前 Elo 特征。
+- 同一日期的所有比赛先使用同一组日期前评级完成预测，之后才统一更新当天赛果。
+- 每个评估折的攻防参数和 Elo 系数只由该折训练赛季拟合。
+- 评估赛季中较早日期的赛果可按时间顺序更新 Elo，并影响更晚日期的赛前特征；不会影响同一天比赛。
+- 不允许使用当前比赛赛果或未来比赛赛果生成当前赛前 Elo 特征。
+
+### 评估协议
+
+- 与 V1.6 在相同的 5,488 场 OOS fixture 上逐场对照。
+- W/D/L Log Loss、Brier、准确率；精确比分 Log Loss、比分矩阵 Brier、最高概率比分命中率。
+- W/D/L 必须由 V1.7 自己的比分矩阵求和，禁止混用 Elo 独立 W/D/L 概率。
+- 配对 Bootstrap 以完整 league-season 为区块，在联赛内分层抽样，20,000 次。
+- 主要观察总体与两个联赛的方向一致性；同时披露赛季区块数量有限的局限。
+
+### V1.7 交付文件
+
+- elo_integrated_scoreline_v17.py：动态 Elo 特征、联合拟合、比分矩阵预测、同场对照和区块 Bootstrap。
+- test_elo_integrated_scoreline_v17.py：同日无泄漏、未来结果不影响过去特征、Elo 更新和比分矩阵一致性测试。
+- outputs/multileague_v17_predictions.csv
+- outputs/multileague_v17_comparison.csv
+- outputs/multileague_v17_folds.csv
+- outputs/multileague_v17_bootstrap.csv
+- V1_7_ELO_INTEGRATED_SCORELINE_REPORT.md
+
+### 当前状态
+
+- [x] 新增独立 V1.7 实验脚本，不覆盖 V1.6 文件和结果。
+- [x] 新增针对时间泄漏和比分矩阵一致性的单元测试。
+- [x] 将 V1.7 测试和实验纳入 GitHub Actions，并加入输出归档。
+- [ ] 等待自动化测试与完整 5,488 场回测通过。
+- [ ] 审阅总体、英超、德甲指标及 season-block Bootstrap 后，再决定是否达到候选模型门槛。
+- [ ] 在证据充分前，V1.6 Poisson 仍是生产基线；V1.7 不得自动替换。
+

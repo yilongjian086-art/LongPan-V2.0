@@ -248,3 +248,12 @@ A/B expanding-window diagnostics use only 2015-16 through 2025-26 training data 
 - [V1.7.6 protocol](baseline/multileague_validation_v1/V1_7_6_TRAINING_ONLY_BETA_STABILITY_PROTOCOL.md)
 - [V1.7.6 diagnostic runner](baseline/multileague_validation_v1/diagnose_policy_beta_stability_v176.py)
 - [V1.7.6 expanding-window results](baseline/multileague_validation_v1/outputs/multileague_v176_training_beta_folds.csv)
+
+
+## V1.7.7: 2026-27 locked prospective monitoring
+
+The append-only monitoring ledger is seeded from the immutable V1.7.5 snapshot: 268 fixtures and 804 predictions across Policy A, Policy B, and V1.6. New rows must be later than the prior cutoff; identical repeats are idempotent and conflicts or backdated fixtures are rejected. The initial ledger does not download live sources or create post-match predictions; new pre-match snapshots must be generated separately using the frozen models.
+
+- [V1.7.7 monitoring protocol](baseline/multileague_validation_v1/V1_7_7_PROSPECTIVE_MONITORING_PROTOCOL.md)
+- [V1.7.7 append-only ledger runner](baseline/multileague_validation_v1/prospective_monitoring_v177.py)
+- [V1.7.7 ledger tests](baseline/multileague_validation_v1/test_prospective_monitoring_v177.py)

@@ -34,6 +34,15 @@ class MatchSchemaV18Tests(unittest.TestCase):
         self.assertEqual(rows[0]["provider_id"], "open-matchday")
         self.assertEqual(rows[0]["snapshot_id"], "epl-2026-27-001")
 
+    def test_cutoff_requires_canonical_iso_date(self):
+        with self.assertRaisesRegex(ValueError, "canonical ISO"):
+            normalize(cutoff="2026-8-1")
+
+    def test_fixture_date_requires_canonical_iso_date(self):
+        content = BASE.replace(b"2026-08-21", b"20260821", 1)
+        with self.assertRaisesRegex(ValueError, "canonical ISO"):
+            normalize(content)
+
     def test_hash_mismatch_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
             normalize_open_matchday_results(

@@ -1,5 +1,4 @@
 """Regression tests for the experimental V2.1 append-only ledger."""
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,7 +48,8 @@ def review(review_id="r-001", prediction_id="p-001"):
 
 class PredictionLedgerTests(unittest.TestCase):
     def test_valid_prediction(self):
-        self.assertIs(validate_prediction_record(prediction()), prediction())
+        row = prediction()
+        self.assertIs(validate_prediction_record(row), row)
 
     def test_wdl_must_match_score_matrix(self):
         row = prediction()
@@ -74,6 +74,18 @@ class PredictionLedgerTests(unittest.TestCase):
         row["cutoff_utc"] = "2026-12-20T12:00:00"
         with self.assertRaisesRegex(ValueError, "timezone"):
             validate_prediction_record(row)
+
+    def test_utc_fields_reject_non_utc_offsets(self):
+        row = prediction()
+        row["cutoff_utc"] = "2026-12-20T13:00:00+01:00"
+        with self.assertRaisesRegex(ValueError, "UTC"):
+            validate_prediction_record(row)
+
+    def test_review_must_reference_prior_prediction(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ledger.jsonl"
+            with self.assertRaisesRegex(ValueError, "unknown prediction_id"):
+                append_ledger_record(path, review())
 
     def test_review_score_and_result_must_match(self):
         row = review()

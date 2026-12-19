@@ -13,7 +13,7 @@ from typing import Any
 
 MATCH_RE = re.compile(
     r"^\s*(?:(?P<time>\d{1,2}:\d{2})\s+)?"
-    r"(?P<home>.+?)\s{2,}v\s{2,}(?P<away>.+?)\s{2,}(?P<score>.+?)\s*$"
+    r"(?P<home>.+?)\s{2,}v\s+(?P<away>.+?)\s{2,}(?P<score>.+?)\s*$"
 )
 SCORE_RE = re.compile(r"(?P<score>\d{1,2}-\d{1,2})")
 DATE_RE = re.compile(r"^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}(?:\s+\d{4})?$")

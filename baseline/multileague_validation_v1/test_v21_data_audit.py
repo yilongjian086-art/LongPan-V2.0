@@ -55,5 +55,9 @@ class MatchAuditTests(unittest.TestCase):
         self.assertEqual(result["duplicate_row_numbers"], [1, 2])
         self.assertEqual(result["summary"]["accepted_rows"], 2)
 
+    def test_invalid_iso_date_is_rejected(self):
+        result = audit_matches([match(date="not-a-date")], REGISTRY)
+        self.assertIn("date must use ISO YYYY-MM-DD format", result["rejected"][0]["errors"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -68,6 +68,32 @@ class OpenFootballIngestV21Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse(captured="2026-12-19T09:00:00+02:00")
 
+
+    def test_zero_array_placeholder_is_unknown_not_a_0_0_result(self):
+        payload = {
+            "name": "Premier League 2025/26",
+            "matches": [{
+                "round": "Matchday 2", "date": "2025-08-16",
+                "team1": "Aston Villa FC", "team2": "Newcastle United FC",
+                "score": [0, 0],
+            }],
+        }
+        row = parse(payload)["fixtures"][0]
+        self.assertIsNone(row["full_time_score"])
+        self.assertIsNone(row["half_time_score"])
+        self.assertEqual(row["result_status"], "unknown")
+
+    def test_nonzero_legacy_score_array_is_quarantined(self):
+        payload = {
+            "name": "Premier League",
+            "matches": [{
+                "date": "2025-08-16", "team1": "A FC",
+                "team2": "B FC", "score": [2, 1],
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "unsupported legacy array"):
+            parse(payload)
+
     def test_rejects_malformed_score(self):
         bad = json.loads(json.dumps(BASE))
         bad["matches"][0]["score"]["ft"] = [1, -1]

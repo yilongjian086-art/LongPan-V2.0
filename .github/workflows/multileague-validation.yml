@@ -39,15 +39,21 @@ jobs:
       - name: Run Elo and calibration unit tests
         working-directory: baseline/multileague_validation_v1
         run: python -m unittest -v test_elo_calibration.py
-      - name: Run strict data audit and rolling backtest
+      - name: Run season-block bootstrap unit tests
         working-directory: baseline/multileague_validation_v1
-        run: python run_multileague.py
-      - name: Compare Poisson with leakage-safe league frequency baseline
+        run: python -m unittest -v test_season_block_bootstrap.py
+      - name: Run V1.6 strict data audit and extended rolling backtest
         working-directory: baseline/multileague_validation_v1
-        run: python benchmark_comparison.py
-      - name: Run Elo benchmark and walk-forward calibration analysis
+        run: python run_multileague_v16.py
+      - name: Compare V1.6 Poisson with leakage-safe frequency baseline
         working-directory: baseline/multileague_validation_v1
-        run: python elo_calibration.py
+        run: python benchmark_comparison_v16.py
+      - name: Run V1.6 Elo benchmark and walk-forward calibration
+        working-directory: baseline/multileague_validation_v1
+        run: python elo_calibration_v16.py
+      - name: Run paired season-block bootstrap inference
+        working-directory: baseline/multileague_validation_v1
+        run: python season_block_bootstrap.py
       - name: Archive generated audit and prediction outputs
         shell: bash
         run: |
@@ -55,16 +61,23 @@ jobs:
           backup_dir="$(mktemp -d)"
           cp baseline/multileague_validation_v1/outputs/*.csv "$backup_dir"/
           cp baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md "$backup_dir"/
+          cp baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md "$backup_dir"/
 
           # Rebase-free retry: always start from the newest remote branch and
           # reapply this run's deterministic generated outputs before pushing.
           for attempt in 1 2 3 4 5; do
-            git fetch origin "${GITHUB_REF_NAME}"
+            if ! timeout 180 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 fetch origin "${GITHUB_REF_NAME}"; then
+              echo "Fetch attempt $attempt failed; retrying."
+              sleep $((attempt * 10))
+              continue
+            fi
             git reset --hard "origin/${GITHUB_REF_NAME}"
             cp "$backup_dir"/*.csv baseline/multileague_validation_v1/outputs/
             cp "$backup_dir"/V1_5_ELO_CALIBRATION_REPORT.md baseline/multileague_validation_v1/
+            cp "$backup_dir"/V1_6_ELO_CALIBRATION_REPORT.md baseline/multileague_validation_v1/
             git add baseline/multileague_validation_v1/outputs/*.csv
             git add baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
+            git add baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
 
             if git diff --cached --quiet; then
               echo "Generated outputs already match the remote branch."
@@ -75,10 +88,11 @@ jobs:
                 -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
                 commit -m "data: archive cross-league audit and benchmark outputs"
 
-            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            if timeout 180 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
             fi
             echo "Push attempt $attempt failed; retrying against latest remote."
+            sleep $((attempt * 10))
           done
           echo "Could not archive generated outputs after 5 attempts."
           exit 1

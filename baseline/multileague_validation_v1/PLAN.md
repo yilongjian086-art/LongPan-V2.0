@@ -244,7 +244,7 @@ V1.6 显示动态 Elo 的胜平负概率在两个联赛均优于当前 Poisson �
 
 ### 固定模型形式
 
-- 赛前 Elo 差：z = (Elo_home + 65 - Elo_away) / 400。
+- 赛前 Elo 差：z = (Elo_home - Elo_away) / 400。Elo 的固定主场优势 65 只用于 Elo 评级更新；进球模型的主场优势由训练数据单独拟合，避免重复计入。
 - 主队进球强度：log(lambda_home) = mu + home_adv + attack_home - defence_away + beta * z。
 - 客队进球强度：log(lambda_away) = mu + attack_away - defence_home - beta * z。
 - mu、主场优势、球队攻防效应和 Elo 系数 beta 在每个滚动训练折中联合拟合；训练目标为双边独立 Poisson 进球似然，沿用 alpha=0.08 正则化。

@@ -104,4 +104,5 @@ jobs:
           path: |
             baseline/multileague_validation_v1/outputs/
             baseline/multileague_validation_v1/V1_5_ELO_CALIBRATION_REPORT.md
+            baseline/multileague_validation_v1/V1_6_ELO_CALIBRATION_REPORT.md
           if-no-files-found: warn

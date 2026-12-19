@@ -13,7 +13,7 @@ from provider_adapter_v18 import GitHubRawCommitAdapter, archive_payload
 
 SOURCE_OWNER = "oladeeayo"
 SOURCE_REPOSITORY = "open-matchday"
-SOURCE_COMMIT = "9e3b6654e343f8d41039a02fdbe2032e256a904d"
+SOURCE_COMMIT = "9e3b6654e343f8d41039a02fdbe2032e256a904d"\nSUPPORTED_SEASON = "2026-27"
 SOURCE_PATHS = {
     "epl": "data/ENG_1_premier-league/results_2627.csv",
     "bundesliga": "data/GER_1_bundesliga/results_2627.csv",

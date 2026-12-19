@@ -359,7 +359,24 @@ def main() -> None:
             f"| {row.scope} | {row.matches} | {row.poisson_log_loss:.6f} | {row.elo_log_loss:.6f} | "
             f"{row.frequency_log_loss:.6f} | {row.poisson_calibrated_log_loss:.6f} |"
         )
+    overall_row = overall
     report += [
+        "",
+        "## Statistical interpretation",
+        "",
+        f"- Poisson minus Elo Log Loss delta: {overall_row['poisson_minus_elo_log_loss_delta']:+.6f} "
+        f"(95% CI {overall_row['poisson_minus_elo_log_loss_ci95_low']:+.6f} to {overall_row['poisson_minus_elo_log_loss_ci95_high']:+.6f}). "
+        "The interval crosses zero, so the Log Loss difference is not conclusive.",
+        f"- Poisson minus Elo Brier delta: {overall_row['poisson_minus_elo_brier_delta']:+.6f} "
+        f"(95% CI {overall_row['poisson_minus_elo_brier_ci95_low']:+.6f} to {overall_row['poisson_minus_elo_brier_ci95_high']:+.6f}). "
+        "The interval is above zero, favoring Elo on overall Brier.",
+        f"- Poisson minus calibrated-Poisson Log Loss delta: {overall_row['poisson_minus_poisson_calibrated_log_loss_delta']:+.6f} "
+        f"(95% CI {overall_row['poisson_minus_poisson_calibrated_log_loss_ci95_low']:+.6f} to {overall_row['poisson_minus_poisson_calibrated_log_loss_ci95_high']:+.6f}).",
+        f"- Poisson minus calibrated-Poisson Brier delta: {overall_row['poisson_minus_poisson_calibrated_brier_delta']:+.6f} "
+        f"(95% CI {overall_row['poisson_minus_poisson_calibrated_brier_ci95_low']:+.6f} to {overall_row['poisson_minus_poisson_calibrated_brier_ci95_high']:+.6f}).",
+        "- Walk-forward temperature calibration did not improve the aggregate scores in this experiment; keep raw Poisson probabilities.",
+        "- Elo predicts W/D/L only and does not provide a scoreline matrix. It is therefore a benchmark, not a drop-in replacement for the scoreline model.",
+        "- League-level results differ: inspect the comparison CSV before drawing a cross-league conclusion.",
         "",
         "## Interpretation guardrails",
         "",

@@ -134,10 +134,18 @@ def verify_archive(archive_root: Path) -> dict:
     rows = read_manifest(manifest_path)
     root = archive_root.resolve()
     verified = []
+    expected_paths: set[str] = set()
     for index, row in enumerate(rows, start=1):
+        snapshot_id = str(row["snapshot_id"])
+        if not SNAPSHOT_ID_RE.fullmatch(snapshot_id):
+            raise ValueError(f"Manifest row {index}: invalid snapshot_id.")
         relative = Path(str(row["relative_path"]))
+        relative_key = relative.as_posix()
         if relative.is_absolute() or ".." in relative.parts or not relative.parts:
             raise ValueError(f"Manifest row {index}: unsafe relative_path.")
+        if relative_key in expected_paths:
+            raise ValueError(f"Manifest row {index}: duplicate relative_path.")
+        expected_paths.add(relative_key)
         target = (archive_root / relative).resolve()
         if not target.is_relative_to(root):
             raise ValueError(f"Manifest row {index}: snapshot path escapes archive root.")
@@ -153,6 +161,16 @@ def verify_archive(archive_root: Path) -> dict:
         if "bytes" in row and row["bytes"] != actual_bytes:
             raise IOError(f"Manifest row {index}: snapshot byte-size mismatch.")
         verified.append(row["snapshot_id"])
+
+    snapshots_root = archive_root / "snapshots"
+    if snapshots_root.exists():
+        for candidate in snapshots_root.rglob("*"):
+            if candidate.is_symlink():
+                raise ValueError(f"Untracked symlink in snapshot archive: {candidate.relative_to(archive_root)}")
+            if candidate.is_file():
+                relative_key = candidate.relative_to(archive_root).as_posix()
+                if relative_key not in expected_paths:
+                    raise ValueError(f"Unmanifested snapshot file: {relative_key}")
     return {"status": "PASS", "snapshots_checked": len(verified), "snapshot_ids": verified}
 
 

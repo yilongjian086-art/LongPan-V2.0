@@ -25,6 +25,8 @@ def _aware_iso(value: Any, field: str) -> None:
         raise ValueError(f"{field} must be a valid ISO-8601 timestamp") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError(f"{field} must include a timezone offset")
+    if parsed.utcoffset().total_seconds() != 0:
+        raise ValueError(f"{field} must be expressed in UTC (+00:00)")
 
 
 def _finite_probability(value: Any, field: str) -> float:
@@ -59,6 +61,11 @@ def validate_prediction_record(record: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{field} must be a non-empty string")
     for field in ("kickoff_utc", "cutoff_utc", "created_at_utc"):
         _aware_iso(record[field], field)
+    kickoff = datetime.fromisoformat(record["kickoff_utc"].replace("Z", "+00:00"))
+    cutoff = datetime.fromisoformat(record["cutoff_utc"].replace("Z", "+00:00"))
+    created = datetime.fromisoformat(record["created_at_utc"].replace("Z", "+00:00"))
+    if cutoff > kickoff or created < cutoff:
+        raise ValueError("cutoff must not be after kickoff and record creation must not precede cutoff")
     if not isinstance(record["source_snapshot_ids"], list) or not all(
         isinstance(item, str) and item.strip() for item in record["source_snapshot_ids"]
     ):
@@ -140,6 +147,7 @@ def read_jsonl_ledger(path: Path) -> list[dict[str, Any]]:
         raise ValueError("ledger path must be a regular file")
     records: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
+    prediction_ids: set[str] = set()
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             raise ValueError(f"blank ledger line at {line_number}")
@@ -154,12 +162,16 @@ def read_jsonl_ledger(path: Path) -> list[dict[str, Any]]:
             key = ("prediction", record["prediction_id"])
         elif record.get("record_type") == "review":
             validate_review_record(record)
+            if record["prediction_id"] not in prediction_ids:
+                raise ValueError(f"review references unknown prediction_id at ledger line {line_number}")
             key = ("review", record["review_id"])
         else:
             raise ValueError(f"unknown record_type at ledger line {line_number}")
         if key in seen:
             raise ValueError(f"duplicate ledger record identity: {key[1]}")
         seen.add(key)
+        if record["record_type"] == "prediction":
+            prediction_ids.add(record["prediction_id"])
         records.append(record)
     return records
 
@@ -179,6 +191,11 @@ def append_ledger_record(path: Path, record: dict[str, Any]) -> None:
     if any(item["record_type"] == record["record_type"] and item[identity_field] == identity
            for item in existing):
         raise ValueError(f"duplicate ledger record identity: {identity}")
+    if record["record_type"] == "review" and not any(
+        item["record_type"] == "prediction" and item["prediction_id"] == record["prediction_id"]
+        for item in existing
+    ):
+        raise ValueError(f"review references unknown prediction_id: {record['prediction_id']}")
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.is_symlink():
         raise ValueError("ledger path must not be a symlink")

@@ -259,6 +259,7 @@ def main() -> None:
     # Stable fixture keys avoid relying on row order or generated source indices.
     keys = ["league", "season", "date", "home_team", "away_team", "actual_class"]
     base_keys = baseline[keys + ["lambda_home", "lambda_away", *WDL_COLUMNS]].copy()
+    base_keys = base_keys.rename(columns={"p_home_win": "base_p_home_win", "p_draw": "base_p_draw", "p_away_win": "base_p_away_win"})
     candidate = candidate.merge(base_keys, on=keys, how="inner", validate="one_to_one", suffixes=("", "_base"))
     if len(candidate) != len(baseline):
         raise AssertionError("V1.7 and V1.6 predictions do not align one-to-one.")
@@ -307,13 +308,21 @@ def main() -> None:
         })
     comparisons = pd.DataFrame(comparison)
     bootstrap_rows = []
-    for index, (metric, cand_col, base_col) in enumerate([
-        ("wdl", "wdl_log_loss", "base_wdl_log_loss"),
-        ("score", "score_log_loss", "base_score_log_loss"),
+    for index, (metric, cand_ll, cand_br, base_ll, base_br) in enumerate([
+        ("wdl", "wdl_log_loss", "wdl_brier", "base_wdl_log_loss", "base_wdl_brier"),
+        ("scoreline", "score_log_loss", "score_brier", "base_score_log_loss", "base_score_brier"),
     ]):
-        ll = paired_cluster_bootstrap(candidate, cand_col, cand_col, base_col, base_col, 20261230 + index)
-        bootstrap_rows.append({"metric": metric, "delta_v16_minus_v17": ll[0],
-            "ci95_low": ll[1], "ci95_high": ll[2], "resampling_unit": "league-season"})
+        ci = paired_cluster_bootstrap(candidate, cand_ll, cand_br, base_ll, base_br, 20261230 + index)
+        bootstrap_rows.append({
+            "metric": metric,
+            "delta_v16_minus_v17_log_loss": ci[0],
+            "log_loss_ci95_low": ci[1],
+            "log_loss_ci95_high": ci[2],
+            "delta_v16_minus_v17_brier": ci[3],
+            "brier_ci95_low": ci[4],
+            "brier_ci95_high": ci[5],
+            "resampling_unit": "league-season",
+        })
     OUT.mkdir(exist_ok=True)
     candidate.to_csv(OUT / "multileague_v17_predictions.csv", index=False)
     comparisons.to_csv(OUT / "multileague_v17_comparison.csv", index=False)
@@ -330,9 +339,9 @@ def main() -> None:
         "- Scoreline Log Loss uses the probability assigned to the observed exact score. Scoreline Brier uses a fixed 41x41 score grid.",
         "- Bootstrap resamples complete league-season blocks within each league (20,000 replicates).", "",
         "## Overall and league metrics",
-        comparisons.to_markdown(index=False), "",
+        comparisons.to_string(index=False), "",
         "## Season-block paired bootstrap",
-        pd.DataFrame(bootstrap_rows).to_markdown(index=False), "",
+        pd.DataFrame(bootstrap_rows).to_string(index=False), "",
         "Positive V1.6-minus-V1.7 delta means V1.7 has lower loss. The small number of season clusters requires cautious interpretation.",
         "",
         "## Production decision",

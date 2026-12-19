@@ -563,15 +563,16 @@ C 方案对缺席球队的合并衰减为 19%（1 - 0.9 × 0.9），不是简单
 - 结论：B 在这 268 场部分赛季数据上整体方向积极，EPL 的概率损失改善有统计支持；Bundesliga 仍不确定。该结果不能证明跨赛季稳定性，V1.6 继续作为生产模型。
 - 报告：[V1.7.5 前瞻验证报告](V1_7_5_2026_27_PROSPECTIVE_REPORT.md)；来源：[数据源与严格审计 manifest](V1_7_5_1_DATA_SOURCE_MANIFEST.md)；逐场预测和矩阵：outputs/multileague_v175_prospective_predictions.csv。
 
-## V1.7.6 训练期 Elo 系数稳定性诊断（下一步）
 
-目标：解释 V1.7.5 中 Bundesliga Elo beta 仍为负且 B/A 差异有限的现象。只使用 2015-16 至 2025-26 训练数据，不读取 2026-27 测试赛果；不搜索参数、不更改模型、不做生产升级。
+
+## V1.7.6 训练期 Elo 系数稳定性诊断（进行中）
+
+目标：复核历史 expanding-window 中 Bundesliga beta 符号切换，并比较 10% 赛季回归是否改变系数路径。V1.7.5 的最终训练系数在两个联赛、A/B 两种策略下均为正；本诊断只使用 2015-16 至 2025-26 训练数据，不读取 2026-27 测试结果。
 
 - 对 A（carry-forward）和 B（10% season regression）使用相同 expanding windows：2015-16 至 2017-18 起，逐季扩展至 2025-26。
-- 每个联赛、每个窗口分别拟合 Elo-Poisson，记录 beta、符号、标准差、符号切换次数、beta 对数强度效应，以及 Elo 特征与基础攻防强度的相关性。
-- 使用每个窗口最后一个训练赛季做严格时间留出残差相关诊断；该赛季不参与对应的基础 Poisson 残差模型拟合。
+- 每个联赛、每个窗口分别拟合 Elo-Poisson，记录 beta、符号、跨窗口标准差、符号切换次数、beta 对数强度效应，以及 Elo 特征与拟合攻防强度差的相关性。
 - 固定 Elo K=20、主场优势=65、初始评级=1500、Elo scale=400、Poisson alpha=0.08。
-- [ ] 新增训练期 expanding-window A/B beta 稳定性脚本与单元测试。
+- [x] 训练期 expanding-window A/B beta 稳定性脚本与单元测试已提交。
 - [ ] GitHub Actions 通过并归档 fold 级 CSV、汇总 CSV 与报告。
 - [ ] 只解释稳定性，不根据诊断结果调 beta、K、主场优势或衰减率。
 

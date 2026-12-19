@@ -223,3 +223,21 @@ V1.7.3 compared carry-forward, 10% offseason regression toward Elo 1500, and add
 - [V1.7.4 frozen 2025-26 test protocol](baseline/multileague_validation_v1/V1_7_4_LOCKED_2025_26_TEST_PROTOCOL.md)
 - [V1.7.4 source manifest and strict audit](baseline/multileague_validation_v1/V1_7_4_SOURCE_MANIFEST.md)
 - [V1.7.4 locked holdout runner](baseline/multileague_validation_v1/locked_holdout_v174.py)
+
+
+## V1.7.5: 2026-27 prospective-to-date validation
+
+The frozen partial-season test covers 268 matches through 2026-12-18 (150 EPL, 118 Bundesliga), with training through 2025-26. Policy B (10% season regression) improved all four proper probability-loss point estimates versus A and V1.6 in both leagues; date-block intervals support the EPL gains, while Bundesliga intervals remain inconclusive. V1.6 remains the production baseline.
+
+- [V1.7.5 prospective report](baseline/multileague_validation_v1/V1_7_5_2026_27_PROSPECTIVE_REPORT.md)
+- [V1.7.5 frozen protocol](baseline/multileague_validation_v1/V1_7_5_2026_27_PROSPECTIVE_PROTOCOL.md)
+- [V1.7.5.1 cutoff addendum](baseline/multileague_validation_v1/V1_7_5_1_DATA_CUTOFF_ADDENDUM.md)
+- [V1.7.5.1 source manifest](baseline/multileague_validation_v1/V1_7_5_1_DATA_SOURCE_MANIFEST.md)
+- [V1.7.5 runner](baseline/multileague_validation_v1/prospective_validation_v175.py)
+
+## V1.7.6: training-only Elo coefficient stability
+
+A/B expanding-window diagnostics use only 2015-16 through 2025-26 training data. No 2026-27 test results are loaded, no parameters are searched, and V1.6 remains production.
+
+- [V1.7.6 protocol](baseline/multileague_validation_v1/V1_7_6_TRAINING_ONLY_BETA_STABILITY_PROTOCOL.md)
+- [V1.7.6 diagnostic runner](baseline/multileague_validation_v1/diagnose_policy_beta_stability_v176.py)

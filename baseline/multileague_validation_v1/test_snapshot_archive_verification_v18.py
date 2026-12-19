@@ -43,6 +43,20 @@ class SnapshotArchiveVerificationTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             verify_archive(self.archive)
 
+    def test_unmanifested_snapshot_file_is_rejected(self):
+        orphan = self.archive / "snapshots" / "orphan-id"
+        orphan.mkdir()
+        (orphan / "source.csv").write_text("untracked", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unmanifested snapshot file"):
+            verify_archive(self.archive)
+
+    def test_manifest_path_must_match_snapshot_id(self):
+        row = json.loads(self.manifest.read_text(encoding="utf-8"))
+        row["relative_path"] = "snapshots/other-id/source.csv"
+        self.manifest.write_text(json.dumps(row) + "\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "does not match snapshot_id"):
+            verify_archive(self.archive)
+
     def test_path_traversal_in_manifest_is_rejected(self):
         row = json.loads(self.manifest.read_text(encoding="utf-8"))
         row["relative_path"] = "../outside.csv"

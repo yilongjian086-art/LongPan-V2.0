@@ -1,0 +1,29 @@
+name: V2.1 full-chain EPL Bundesliga audit and walk-forward run
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "baseline/multileague_validation_v1/full_chain_v21_runner.py"
+      - ".github/workflows/v21-full-chain-audit.yml"
+  pull_request:
+    paths:
+      - "baseline/multileague_validation_v1/full_chain_v21_runner.py"
+      - ".github/workflows/v21-full-chain-audit.yml"
+jobs:
+  full-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy
+      - name: Run full archive audit and expanding-window forecasts
+        working-directory: baseline/multileague_validation_v1
+        run: python full_chain_v21_runner.py
+      - name: Upload audited source and forecast report
+        uses: actions/upload-artifact@v4
+        with:
+          name: longpan-v21-full-chain-report
+          path: baseline/multileague_validation_v1/full_chain_output/
+          retention-days: 30

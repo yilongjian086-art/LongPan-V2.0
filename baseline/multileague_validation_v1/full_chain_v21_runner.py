@@ -73,7 +73,7 @@ def main():
             n=len(scores)
             combined.append({"league":label,"fold":fold["fold_id"],"train_n":fold["train_matches"],
                 "test_n":n,"purged_n":fold["purged_boundary_matches"],
-                "wdl_accuracy":sum(x["wdl_accuracy"] for x in scores)/n if n else None,
+                "wdl_accuracy":sum(1 for x in scores if x["wdl_correct"])/n if n else None,
                 "wdl_log_loss":sum(x["wdl_log_loss"] for x in scores)/n if n else None,
                 "wdl_brier":sum(x["wdl_brier"] for x in scores)/n if n else None,
                 "exact_score_log_loss":sum(x["exact_score_log_loss"] for x in scores)/n if n else None})

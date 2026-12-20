@@ -1,0 +1,28 @@
+name: V2.1 walk-forward scoring runner
+
+on:
+  push:
+    paths:
+      - "baseline/multileague_validation_v1/walkforward_scoring_runner_v21.py"
+      - "baseline/multileague_validation_v1/test_walkforward_scoring_runner_v21.py"
+      - "baseline/multileague_validation_v1/review_metrics_v21.py"
+      - ".github/workflows/v21-walkforward-scoring.yml"
+  pull_request:
+    paths:
+      - "baseline/multileague_validation_v1/walkforward_scoring_runner_v21.py"
+      - "baseline/multileague_validation_v1/test_walkforward_scoring_runner_v21.py"
+      - "baseline/multileague_validation_v1/review_metrics_v21.py"
+      - ".github/workflows/v21-walkforward-scoring.yml"
+
+jobs:
+  scoring-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: baseline/multileague_validation_v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest -v test_walkforward_scoring_runner_v21

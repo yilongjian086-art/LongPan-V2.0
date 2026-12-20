@@ -119,12 +119,16 @@ def _fit(train: list[dict[str, Any]], alpha: float = 0.08) -> dict[str, Any]:
 
 
 def _predict(model: dict[str, Any], home: str, away: str) -> tuple[float, float]:
-    if home not in model["teams"] or away not in model["teams"]:
-        raise ValueError(f"unseen_team_in_fold:{home if home not in model['teams'] else away}")
+    # Newly promoted/unseen teams receive neutral league-average attack/defence (0).
+    # This preserves forecast coverage but is a deliberately weak prior; report it.
+    attack_home = model["attack"].get(home, 0.0)
+    defence_home = model["defence"].get(home, 0.0)
+    attack_away = model["attack"].get(away, 0.0)
+    defence_away = model["defence"].get(away, 0.0)
     lh = math.exp(np.clip(model["mu"] + model["home_advantage"] +
-                          model["attack"][home] - model["defence"][away], -8, 5))
-    la = math.exp(np.clip(model["mu"] + model["attack"][away] -
-                          model["defence"][home], -8, 5))
+                          attack_home - defence_away, -8, 5))
+    la = math.exp(np.clip(model["mu"] + attack_away -
+                          defence_home, -8, 5))
     return lh, la
 
 

@@ -1,0 +1,27 @@
+name: V2.1 reliability diagnostics
+on:
+  pull_request:
+    paths:
+      - "baseline/multileague_validation_v1/reliability_diagnostics_v21.py"
+      - "baseline/multileague_validation_v1/test_reliability_diagnostics_v21.py"
+      - "baseline/multileague_validation_v1/V2_1_RELIABILITY_DIAGNOSTICS.md"
+      - ".github/workflows/v21-reliability-diagnostics.yml"
+  push:
+    branches: ["feature/v21-reliability-diagnostics"]
+    paths:
+      - "baseline/multileague_validation_v1/reliability_diagnostics_v21.py"
+      - "baseline/multileague_validation_v1/test_reliability_diagnostics_v21.py"
+      - "baseline/multileague_validation_v1/V2_1_RELIABILITY_DIAGNOSTICS.md"
+      - ".github/workflows/v21-reliability-diagnostics.yml"
+permissions:
+  contents: read
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Run reliability diagnostic tests
+        working-directory: baseline/multileague_validation_v1
+        run: python -m unittest -v test_reliability_diagnostics_v21.py

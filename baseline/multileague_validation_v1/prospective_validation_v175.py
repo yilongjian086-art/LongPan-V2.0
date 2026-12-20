@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -531,6 +532,13 @@ def build_source_hashes() -> pd.DataFrame:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the locked V1.7.5 prospective evaluation.")
+    parser.add_argument(
+        "--predictions-output", type=Path,
+        default=OUT / "multileague_v175_prospective_predictions.csv",
+        help="Optional alternate path for regenerated predictions; defaults to the canonical output path.",
+    )
+    args = parser.parse_args()
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     aliases = load_aliases(ROOT / "team_name_aliases.csv")
     training, train_audit = load_training(config, aliases)
@@ -559,7 +567,8 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     test_audit.to_csv(OUT / "multileague_v175_source_audit.csv", index=False)
     train_audit.to_csv(OUT / "multileague_v175_2025_26_training_audit.csv", index=False)
-    predictions.to_csv(OUT / "multileague_v175_prospective_predictions.csv", index=False)
+    args.predictions_output.parent.mkdir(parents=True, exist_ok=True)
+    predictions.to_csv(args.predictions_output, index=False)
     summaries.to_csv(OUT / "multileague_v175_prospective_summary.csv", index=False)
     bootstrap.to_csv(OUT / "multileague_v175_prospective_bootstrap.csv", index=False)
     coefficient_frame.to_csv(OUT / "multileague_v175_coefficients.csv", index=False)

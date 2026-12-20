@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import pandas as pd
@@ -27,6 +28,7 @@ def rows(match_id, match_date):
         "away_team": "Chelsea",
         "actual_score": "1-0",
         "actual_class": 0,
+        "score_matrix_json": json.dumps([[0.05, 0.05, 0.05], [0.1, 0.1, 0.05], [0.4, 0.1, 0.1]]),
         "p_home_win": 0.6,
         "p_draw": 0.25,
         "p_away_win": 0.15,
@@ -69,7 +71,7 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
 
     def test_conflicting_prediction_is_rejected(self):
         bad = self.new.copy()
-        bad.loc[0, "home_team"] = "Aston Villa"
+        bad["home_team"] = "Aston Villa"
         with self.assertRaisesRegex(ValueError, "Immutable prediction conflict"):
             append_only_predictions(
                 self.baseline, self.new, bad,
@@ -102,7 +104,33 @@ class ProspectiveMonitoringV177Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sum to one"):
             validate_predictions(bad, "2026-12-19")
 
+    def test_cross_model_fixture_identity_must_match(self):
+        bad = self.new.copy()
+        bad.loc[0, "date"] = "2026-12-20"
+        with self.assertRaisesRegex(ValueError, "cross-model date mismatch"):
+            validate_predictions(bad, "2026-12-20")
 
+    def test_score_matrix_must_be_valid_and_match_wdl(self):
+        bad = self.new.copy()
+        bad.loc[0, "score_matrix_json"] = json.dumps([[0.5, 0.5], [0.2, 0.2]])
+        with self.assertRaisesRegex(ValueError, "Score matrix"):
+            validate_predictions(bad, "2026-12-19")
+
+    def test_actual_class_must_match_score(self):
+        bad = self.new.copy()
+        bad["actual_class"] = 2
+        with self.assertRaisesRegex(ValueError, "actual_class does not match"):
+            validate_predictions(bad, "2026-12-19")
+
+
+    def test_rectangular_score_matrix_is_supported(self):
+        bad = self.new.copy()
+        matrix = [[0.2, 0.1, 0.1], [0.3, 0.2, 0.1]]
+        bad["score_matrix_json"] = json.dumps(matrix)
+        bad["p_home_win"] = 0.3
+        bad["p_draw"] = 0.4
+        bad["p_away_win"] = 0.3
+        validate_predictions(bad, "2026-12-19")
     def test_cumulative_summary_has_league_and_overall_rows(self):
         frame = pd.concat([self.baseline, self.new], ignore_index=True)
         summary = cumulative_summary(frame)

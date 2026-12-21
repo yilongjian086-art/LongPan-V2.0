@@ -65,7 +65,7 @@ def main():
         for year in range(2018,2025):
             s=f"{year}-{str(year+1)[-2:]}"
             folds.append({"fold_id":f"{league}_{s}","train_end":f"{year}-07-01",
-                          "test_start":f"{year}-08-01","test_end":f"{year+1}-06-30"})
+                          "test_start":f"{year}-08-01","test_end":max(r["date"] for r in rows if r["season"]==s)})
         result=run_folds(rows,folds)
         (out/f"{league}_forecasts.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         for fold in result["folds"]:

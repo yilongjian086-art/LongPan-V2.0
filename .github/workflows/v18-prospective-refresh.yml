@@ -1,0 +1,89 @@
+name: V1.8 Prospective source refresh and snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (download and list new matches, no model fitting)"
+        required: false
+        default: "false"
+        type: boolean
+      append_to_ledger:
+        description: "After generating predictions, append them to the V1.7.7 monitoring ledger"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        working-directory: baseline/multileague_validation_v1
+        run: |
+          pip install -r requirements.txt || pip install numpy pandas scipy
+
+      - name: Run V1.8 prospective refresh
+        id: refresh
+        working-directory: baseline/multileague_validation_v1
+        run: |
+          DRY=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY="--dry-run"
+          fi
+          python prospective_refresh_v18.py $DRY \
+            --output outputs/multileague_v18_incoming_predictions.csv
+          if [ -f outputs/multileague_v18_incoming_predictions.csv ]; then
+            echo "predictions_generated=true" >> "$GITHUB_OUTPUT"
+            wc -l outputs/multileague_v18_incoming_predictions.csv
+          else
+            echo "predictions_generated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Append to monitoring ledger (optional)
+        if: ${{ inputs.append_to_ledger == true && steps.refresh.outputs.predictions_generated == 'true' }}
+        working-directory: baseline/multileague_validation_v1
+        run: |
+          CUTOFF=$(python -c "import pandas as pd; df=pd.read_csv('outputs/multileague_v18_incoming_predictions.csv'); print(df.date.max())")
+          SNAPSHOT_ID="v18-$(date -u +%Y%m%dT%H%M%SZ)"
+          python prospective_monitoring_v177.py \
+            --incoming outputs/multileague_v18_incoming_predictions.csv \
+            --snapshot-id "$SNAPSHOT_ID" \
+            --cutoff "$CUTOFF" \
+            --recorded-on "$(date -u +%Y-%m-%d)"
+
+      - name: Upload prediction snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longpan-v18-prospective-${{ github.run_id }}
+          path: |
+            baseline/multileague_validation_v1/outputs/multileague_v18_incoming_predictions.csv
+            baseline/multileague_validation_v1/outputs/multileague_v177_*.csv
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Commit updated ledger (optional)
+        if: ${{ inputs.append_to_ledger == true && steps.refresh.outputs.predictions_generated == 'true' }}
+        working-directory: baseline/multileague_validation_v1
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/multileague_v177_*.csv || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: append V1.8 prospective snapshot to monitoring ledger"
+            git push
+          fi

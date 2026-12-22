@@ -24,6 +24,18 @@
       "file_pattern": "bundesliga_{season}.json",
       "expected_matches_per_season": 306,
       "expected_teams": 18
+    },
+    "primeiraliga": {
+      "display_name": "Portuguese Primeira Liga",
+      "file_pattern": "primeiraliga_{season}.json",
+      "expected_matches_per_season": 306,
+      "expected_teams": 18
+    },
+    "seriea": {
+      "display_name": "Italian Serie A",
+      "file_pattern": "seriea_{season}.json",
+      "expected_matches_per_season": 380,
+      "expected_teams": 20
     }
   }
 }

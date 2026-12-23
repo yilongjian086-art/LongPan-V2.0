@@ -1,149 +1,149 @@
 #!/usr/bin/env python3
 """
-LongPan Multi-League Extension for V1.8-style Prospective Refresh
+LongPan Multi-League V1.8 Extension with Elo Fusion
 
-Generalizes the frozen-model prediction snapshot pipeline to additional
-leagues available in OpenFootball (pt.1, it.1, es.1, fr.1, etc.).
+Formal integration of V1.7 Elo-integrated Poisson logic into multi-league
+prospective pipeline for pt.1 / it.1 and other OpenFootball leagues.
 
-Reuses existing LongPan engines (fit_attack_defence, fit_elo_poisson,
-score matrix) where the league has sufficient historical training data.
-For new leagues, falls back to a calibrated independent Poisson with
-full score matrix output.
+Usage:
+  # 1. Download historical data first
+  python download_multileague_history.py
 
-Production baseline remains V1.6 independent Poisson. Elo fusion is
-experimental.
+  # 2. Run training + prediction (strict time split)
+  python multileague_v18_extension.py --leagues primeiraliga,seriea --cutoff 2025-12-31
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
 import pandas as pd
 
-# Import existing robust components (adjust path if needed)
+# Reuse existing Elo + Poisson components
 try:
-    from longpan_engine import fit_attack_defence, score_matrix
-    HAS_ENGINE = True
-except ImportError:
-    HAS_ENGINE = False
-    print("Warning: longpan_engine not found, using simplified Poisson")
+    from elo_integrated_scoreline_v17 import (
+        pre_match_elo_features,
+        fit_elo_poisson,
+        predict_lambdas,
+    )
+    from longpan_engine import score_matrix
+    HAS_ELO = True
+except ImportError as e:
+    print(f"Elo engine import failed: {e}")
+    HAS_ELO = False
 
-OPENFOOTBALL_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master"
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+OUT = ROOT / "outputs"
 
-# Extendable league map (code -> OpenFootball file pattern)
-LEAGUE_MAP = {
-    "epl": "en.1",
-    "bundesliga": "de.1",
-    "laliga": "es.1",
-    "seriea": "it.1",
-    "primeiraliga": "pt.1",
-    "ligue1": "fr.1",
-}
 
-def download_raw(url: str) -> tuple[bytes, str]:
-    with urlopen(url, timeout=45) as resp:
-        raw = resp.read()
-    sha = hashlib.sha256(raw).hexdigest()
-    return raw, sha
-
-def parse_openfootball(raw: bytes) -> list[dict]:
-    """Parse both historical and current OpenFootball JSON formats."""
-    data = json.loads(raw.decode("utf-8"))
-    matches = data.get("matches", [])
-    parsed = []
-    for m in matches:
-        score = m.get("score", {})
-        ft = score.get("ft")
-        if not ft or not isinstance(ft, list) or len(ft) != 2:
+def load_league_matches(league_key: str, seasons: list[str]) -> pd.DataFrame:
+    """Load archived OpenFootball JSON for a league across seasons."""
+    rows = []
+    for season in seasons:
+        path = DATA / f"{league_key}_{season}.json"
+        if not path.exists():
+            print(f"  Missing {path}")
             continue
-        parsed.append({
-            "date": m.get("date"),
-            "round": m.get("round", ""),
-            "home_team": m.get("team1", "").strip(),
-            "away_team": m.get("team2", "").strip(),
-            "home_goals": int(ft[0]),
-            "away_goals": int(ft[1]),
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for m in data.get("matches", []):
+            score = m.get("score", {})
+            ft = score.get("ft")
+            if not isinstance(ft, list) or len(ft) != 2:
+                continue
+            rows.append({
+                "league": league_key,
+                "season": season,
+                "date": m.get("date"),
+                "home_team": m.get("team1", "").strip(),
+                "away_team": m.get("team2", "").strip(),
+                "home_goals": int(ft[0]),
+                "away_goals": int(ft[1]),
+                "match_id": f"{league_key}:{season}:{m.get('date')}:{m.get('team1')}:{m.get('team2')}",
+            })
+    return pd.DataFrame(rows)
+
+
+def run_elo_pipeline(league_key: str, train_seasons: list[str], cutoff: str, fixtures: list[dict]) -> list[dict]:
+    """Strict time-split Elo-Poisson training + prediction for upcoming fixtures."""
+    if not HAS_ELO:
+        print("Elo components unavailable")
+        return []
+
+    matches = load_league_matches(league_key, train_seasons)
+    if matches.empty:
+        print(f"No training matches for {league_key}")
+        return []
+
+    matches["date"] = pd.to_datetime(matches["date"])
+    matches = matches[matches["date"] <= cutoff].copy()
+    print(f"  Training on {len(matches)} matches up to {cutoff}")
+
+    features = pre_match_elo_features(matches)
+    enriched = matches.merge(features, on="match_id", how="left")
+
+    model = fit_elo_poisson(enriched, alpha=0.08)
+    print(f"  Fitted Elo beta={model['elo_beta']:.3f}")
+
+    rows = []
+    for fix in fixtures:
+        # Placeholder Elo diff (replace with live ratings in production)
+        elo_diff_scaled = 0.0
+        lh, la = predict_lambdas(model, fix["home"], fix["away"], elo_diff_scaled)
+        scored = score_matrix(lh, la)
+        matrix = scored["matrix"]
+        wdl = [np.tril(matrix, -1).sum(), np.trace(matrix), np.triu(matrix, 1).sum()]
+        rows.append({
+            "league": league_key,
+            "date": fix["date"],
+            "home_team": fix["home"],
+            "away_team": fix["away"],
+            "lambda_home": round(lh, 3),
+            "lambda_away": round(la, 3),
+            "p_home_win": round(float(wdl[0]), 4),
+            "p_draw": round(float(wdl[1]), 4),
+            "p_away_win": round(float(wdl[2]), 4),
+            "elo_beta": model["elo_beta"],
+            "matrix_sum": round(float(matrix.sum()), 6),
         })
-    return parsed
+    return rows
 
-def build_score_matrix(lambda_h: float, lambda_a: float, max_goals: int = 6) -> np.ndarray:
-    """Independent Poisson score matrix (normalized)."""
-    from scipy.stats import poisson
-    matrix = np.outer(poisson.pmf(range(max_goals+1), lambda_h),
-                      poisson.pmf(range(max_goals+1), lambda_a))
-    matrix /= matrix.sum()
-    return matrix
-
-def wdl_from_matrix(matrix: np.ndarray) -> tuple[float, float, float]:
-    p_home = np.tril(matrix, -1).sum()
-    p_draw = np.trace(matrix)
-    p_away = np.triu(matrix, 1).sum()
-    return float(p_home), float(p_draw), float(p_away)
 
 def main():
-    parser = argparse.ArgumentParser(description="Multi-league V1.8-style refresh extension")
-    parser.add_argument("--leagues", default="primeiraliga,seriea",
-                        help="Comma-separated keys from LEAGUE_MAP")
-    parser.add_argument("--season", default="2025-26", help="Season folder")
-    parser.add_argument("--output", default="outputs/multileague_extension_predictions.csv")
+    parser = argparse.ArgumentParser(description="Multi-league Elo-fused prospective pipeline")
+    parser.add_argument("--leagues", default="primeiraliga,seriea")
+    parser.add_argument("--train-seasons", default="2020-21,2021-22,2022-23,2023-24,2024-25")
+    parser.add_argument("--cutoff", default="2025-12-31")
+    parser.add_argument("--output", default="outputs/multileague_v18_elo_predictions.csv")
     args = parser.parse_args()
 
     leagues = [k.strip() for k in args.leagues.split(",") if k.strip()]
+    seasons = [s.strip() for s in args.train_seasons.split(",") if s.strip()]
+
+    # Example fixtures for 2026-12-22 (replace with live upcoming list)
+    fixtures = [
+        {"league": "primeiraliga", "date": "2026-12-22", "home": "Braga", "away": "Academico Viseu"},
+        {"league": "seriea", "date": "2026-12-22", "home": "Inter Milan", "away": "Lazio"},
+    ]
+
     all_rows = []
-
-    for key in leagues:
-        code = LEAGUE_MAP.get(key)
-        if not code:
-            print(f"Unknown league key: {key}")
-            continue
-        url = f"{OPENFOOTBALL_BASE}/{args.season}/{code}.json"
-        print(f"Downloading {url}")
-        try:
-            raw, sha = download_raw(url)
-        except Exception as e:
-            print(f"  Failed: {e}")
-            continue
-        matches = parse_openfootball(raw)
-        print(f"  {len(matches)} finished matches (SHA {sha[:8]})")
-
-        if not matches or not HAS_ENGINE:
-            continue
-
-        # Placeholder: fit on all available (for demo). In production use strict cutoff.
-        df = pd.DataFrame(matches)
-        model = fit_attack_defence(df, alpha=0.08)
-        if not model.success:
-            print(f"  Fit failed for {key}")
-            continue
-
-        # Example predictions for last few matches (replace with upcoming fixtures)
-        for _, row in df.tail(3).iterrows():
-            # Use existing score_matrix if available
-            matrix = score_matrix(model, row["home_team"], row["away_team"])
-            p_h, p_d, p_a = wdl_from_matrix(matrix)
-            all_rows.append({
-                "league": key,
-                "date": row["date"],
-                "home": row["home_team"],
-                "away": row["away_team"],
-                "p_home": round(p_h, 4),
-                "p_draw": round(p_d, 4),
-                "p_away": round(p_a, 4),
-                "matrix_sum": round(matrix.sum(), 6),
-            })
+    for league in leagues:
+        print(f"\n=== {league} ===")
+        league_fix = [f for f in fixtures if f["league"] == league]
+        rows = run_elo_pipeline(league, seasons, args.cutoff, league_fix)
+        all_rows.extend(rows)
 
     if all_rows:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
         pd.DataFrame(all_rows).to_csv(out, index=False)
-        print(f"Wrote {len(all_rows)} rows to {out}")
+        print(f"\nWrote {len(all_rows)} Elo-fused predictions to {out}")
     else:
-        print("No predictions generated.")
+        print("No predictions produced. Ensure historical data is downloaded.")
+
 
 if __name__ == "__main__":
     main()

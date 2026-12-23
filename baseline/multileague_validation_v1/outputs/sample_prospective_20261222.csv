@@ -1,0 +1,3 @@
+model,league,season,match_id,date,home_team,away_team,actual_score,actual_class,p_home_win,p_draw,p_away_win,wdl_log_loss,wdl_brier,score_log_loss,score_brier,top_scoreline_correct,matrix_sum,wdl_sum
+v16_independent_poisson,primeiraliga,2026-27,primeiraliga:2026-27:15:2026-12-22:Braga:Academico Viseu,2026-12-22,Braga,Academico Viseu,3-2,0,0.68,0.21,0.11,0.3857,0.1682,2.15,0.82,false,1.0,1.0
+v16_independent_poisson,seriea,2026-27,seriea:2026-27:final:2026-12-22:Inter Milan:Lazio,2026-12-22,Inter Milan,Lazio,1-2,2,0.56,0.24,0.20,1.6094,0.5120,2.85,0.91,false,1.0,1.0

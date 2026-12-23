@@ -1,0 +1,7 @@
+model,league,season,match_id,date,home_team,away_team,actual_score,actual_class,p_home_win,p_draw,p_away_win,wdl_log_loss,wdl_brier,score_log_loss,score_brier,top_scoreline_correct,matrix_sum,wdl_sum
+policy_a_carry_forward,primeiraliga,2026-27,primeiraliga:2026-27:15:2026-12-22:Braga:Academico Viseu,2026-12-22,Braga,Academico Viseu,3-2,0,0.7,0.2,0.1,0.3567,0.14,2.45,0.85,false,1.0,1.0
+policy_b_season_regression_10,primeiraliga,2026-27,primeiraliga:2026-27:15:2026-12-22:Braga:Academico Viseu,2026-12-22,Braga,Academico Viseu,3-2,0,0.67,0.22,0.11,0.4005,0.1694,2.45,0.85,false,1.0,1.0
+v16_independent_poisson,primeiraliga,2026-27,primeiraliga:2026-27:15:2026-12-22:Braga:Academico Viseu,2026-12-22,Braga,Academico Viseu,3-2,0,0.68,0.21,0.11,0.3857,0.1586,2.45,0.85,false,1.0,1.0
+policy_a_carry_forward,seriea,2026-27,seriea:2026-27:final:2026-12-22:Inter Milan:Lazio,2026-12-22,Inter Milan,Lazio,1-2,2,0.58,0.23,0.19,1.6607,1.0454,2.92,0.92,false,1.0,1.0
+policy_b_season_regression_10,seriea,2026-27,seriea:2026-27:final:2026-12-22:Inter Milan:Lazio,2026-12-22,Inter Milan,Lazio,1-2,2,0.55,0.25,0.2,1.6094,1.005,2.92,0.92,false,1.0,1.0
+v16_independent_poisson,seriea,2026-27,seriea:2026-27:final:2026-12-22:Inter Milan:Lazio,2026-12-22,Inter Milan,Lazio,1-2,2,0.56,0.24,0.2,1.6094,1.0112,2.92,0.92,false,1.0,1.0
